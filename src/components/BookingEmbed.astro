@@ -1,0 +1,47 @@
+---
+import ContactAvailability from "./ContactAvailability.astro";
+import { BOOKING_URL } from "../consts";
+
+interface Props {
+  /** Emplacement pour le tracking Umami du lien de secours. */
+  location: string;
+  class?: string;
+}
+
+const { location, class: className } = Astro.props;
+---
+
+{/*
+  Module de réservation Perfactive intégré.
+  Les clics à l'intérieur de l'iframe ne sont pas mesurables par Umami ; seul le lien
+  de secours (ouverture dans un nouvel onglet) déclenche « Booking Click ».
+  data-booking-fab-hide : masque le bouton flottant tant que le module est à l'écran.
+
+  Hauteur : le contenu vient d'un autre domaine, sa hauteur ne peut pas être lue pour
+  ajuster l'iframe automatiquement. Les hauteurs ci-dessous couvrent la première étape
+  (choix du motif + fiche praticien, la plus haute) avec une marge, mesurées le 30/11/2026
+  pour une iframe de 288 px (écran de 320 px) à 672 px (colonne de contenu) :
+  ≈ 1 760 px à 288 px, ≈ 1 540 px à 328-382 px, ≈ 1 460 px de 448 à 672 px.
+  À revoir si Perfactive modifie sa page (barre de défilement interne qui réapparaît).
+*/}
+<div id="prendre-rendez-vous" class:list={["scroll-mt-24", className]} data-booking-fab-hide>
+  <ContactAvailability>
+    <iframe
+      src={BOOKING_URL}
+      title="Prise de rendez-vous en ligne avec Nicolas Devaux"
+      loading="lazy"
+      class="block h-[1800px] w-full rounded-[20px] border-0 min-[360px]:h-[1580px] sm:h-[1500px]"
+    ></iframe>
+  </ContactAvailability>
+  <p class="mt-3 text-sm text-ink-secondary">
+    Le module ne s'affiche pas correctement ?{" "}
+    <a
+      href={BOOKING_URL}
+      class="text-link"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-track-booking
+      data-track-location={location}
+    >Ouvrir la prise de rendez-vous dans un nouvel onglet</a>.
+  </p>
+</div>
