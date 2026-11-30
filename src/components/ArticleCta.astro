@@ -1,5 +1,5 @@
 ---
-import DoctolibBookingLink from "./DoctolibBookingLink.astro";
+import BookingLink from "./BookingLink.astro";
 import { buttonClasses } from "./ui/button";
 
 interface Props {
@@ -29,13 +29,13 @@ const secondaryCta = buttonClasses({
     </h2>
     <p class="typo-body-lg mb-10 text-ink-secondary">{description}</p>
     <div class="flex flex-col justify-center gap-4 sm:flex-row">
-      <DoctolibBookingLink
+      <BookingLink
         location="Article CTA"
         size="lg"
         class="w-full justify-center uppercase tracking-[0.15em] sm:w-auto"
       >
         Prendre rendez-vous
-      </DoctolibBookingLink>
+      </BookingLink>
       <a href="/consulter/" class={secondaryCta}>En savoir plus</a>
     </div>
   </div>

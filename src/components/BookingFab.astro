@@ -1,5 +1,5 @@
 ---
-import DoctolibBookingLink from "./DoctolibBookingLink.astro";
+import BookingLink from "./BookingLink.astro";
 import { BOOKING_FOR_EXISTING_PATIENTS_ONLY } from "../data/consultation-availability";
 ---
 
@@ -60,8 +60,8 @@ import { BOOKING_FOR_EXISTING_PATIENTS_ONLY } from "../data/consultation-availab
   x-transition.opacity.duration.200ms
   x-cloak
 >
-  <DoctolibBookingLink location="FAB" size="lg" class="shadow-lg">
+  <BookingLink location="FAB" size="lg" class="shadow-lg">
     Prendre rendez-vous
-  </DoctolibBookingLink>
+  </BookingLink>
 </div>
 </Fragment>)}

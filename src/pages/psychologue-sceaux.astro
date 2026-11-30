@@ -3,7 +3,7 @@ import { Picture } from "astro:assets";
 import { ChevronDown } from "lucide";
 import Layout from "../layouts/BlogPost.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import DoctolibBookingLink from "../components/DoctolibBookingLink.astro";
+import BookingLink from "../components/BookingLink.astro";
 import AuthorCard from "../components/AuthorCard.astro";
 import BookingFab from "../components/BookingFab.astro";
 import LucideIcon from "../components/LucideIcon.astro";
@@ -20,7 +20,6 @@ import cabinetSalon from "../assets/cabinet-2.webp";
 import { buttonClasses } from "../components/ui/button";
 import {
   CABINET_ADDRESS_LINE,
-  DOCTOLIB_PROFILE_URL,
   GOOGLE_MAPS_CABINET_URL,
   GOOGLE_MAPS_EMBED_URL,
   SERVED_CITIES_LABEL,
@@ -215,7 +214,7 @@ const secondaryCtaClasses = buttonClasses({
         {BOOKING_FOR_EXISTING_PATIENTS_ONLY && !CONSULTATION_AVAILABILITY.isFull && (
           <p>
             Pour une première demande, vous trouverez les coordonnées du cabinet sur
-            {" "}<a href={DOCTOLIB_PROFILE_URL} class="text-link">mon profil Doctolib</a>.
+            {" "}<a href="/mentions-legales/" class="text-link">la page des mentions légales</a>.
           </p>
         )}
         <p>
@@ -231,9 +230,9 @@ const secondaryCtaClasses = buttonClasses({
         </p>
         <div class="flex flex-col gap-3 pt-2 sm:flex-row">
           <div class="lg:hidden" data-booking-fab-hide>
-            <DoctolibBookingLink location="Psychologue Sceaux pratique" size="lg" class="w-full justify-center sm:w-auto">
+            <BookingLink location="Psychologue Sceaux pratique" size="lg" class="w-full justify-center sm:w-auto">
               Prendre rendez-vous
-            </DoctolibBookingLink>
+            </BookingLink>
           </div>
           <a href="/consulter/" class={secondaryCtaClasses}>Préparer votre première consultation</a>
         </div>

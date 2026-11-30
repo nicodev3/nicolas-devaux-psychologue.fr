@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/BlogPost.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import DoctolibBookingLink from "../components/DoctolibBookingLink.astro";
+import BookingEmbed from "../components/BookingEmbed.astro";
 import { BOOKING_SENTENCE } from "../data/consultation-availability";
 import {
   NEARBY_CITIES,
@@ -21,7 +21,7 @@ import {
   <section class="flex flex-col gap-8 xl:gap-10">
     <p>
       Cette page rassemble les informations utiles pour consulter au{" "}<a href="/psychologue-sceaux/" class="text-link">cabinet de psychologie à Sceaux</a> :
-      déroulement du premier rendez-vous, rythme des séances, tarifs et accès.
+      déroulement du premier rendez-vous, rythme des séances, tarifs, accès et{" "}<a href="#prendre-rendez-vous" class="text-link">prise de rendez-vous en ligne</a>.
     </p>
 
     <div>
@@ -116,15 +116,13 @@ import {
     </div>
 
     <div>
-      <SectionHeading class="mb-4" eyebrow="05 — Modalités" title="Modalités pratiques" />
+      <SectionHeading class="mb-4" eyebrow="05 — Rendez-vous" title="Modalités et prise de rendez-vous" />
       <ul>
         <li>Consultations sur rendez-vous uniquement.</li>
         <li>Cabinet à Sceaux et <a href="/psychologue-en-ligne/" class="text-link">téléconsultation</a> selon les situations.</li>
         <li>{BOOKING_SENTENCE}</li>
       </ul>
-      <DoctolibBookingLink location="Page Consulter" size="lg" class="mt-4 shrink-0">
-        Prendre rendez-vous
-      </DoctolibBookingLink>
+      <BookingEmbed location="Page Consulter" class="mt-6" />
     </div>
 
     <div class="border-l-4 border-border-strong bg-surface-muted py-4 pl-5 pr-2 md:pr-4">

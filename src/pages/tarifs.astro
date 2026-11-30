@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/BlogPost.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import DoctolibBookingLink from "../components/DoctolibBookingLink.astro";
+import BookingLink from "../components/BookingLink.astro";
 import { BOOKING_SENTENCE } from "../data/consultation-availability";
 import {
   LEGAL_ENTITY_NAME,
@@ -114,9 +114,9 @@ const tariffs: TariffRow[] = [
       <p class="mb-4">
         {BOOKING_SENTENCE}
       </p>
-      <DoctolibBookingLink location="Page Tarifs" size="lg" class="shrink-0">
+      <BookingLink location="Page Tarifs" size="lg" class="shrink-0">
         Prendre rendez-vous
-      </DoctolibBookingLink>
+      </BookingLink>
     </div>
 
     <p>

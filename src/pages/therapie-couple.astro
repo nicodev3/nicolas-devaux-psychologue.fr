@@ -4,7 +4,7 @@ import SectionHeading from "../components/SectionHeading.astro";
 import { Picture } from "astro:assets";
 import CoupleImage from "../assets/blog/magnific_therapie-de-couple-couple_2910666064.webp";
 import CoupleHeroImage from "../assets/locations/therapie-couple.png";
-import DoctolibBookingLink from "../components/DoctolibBookingLink.astro";
+import BookingLink from "../components/BookingLink.astro";
 import { buttonClasses } from "../components/ui/button";
 import { NEARBY_CITIES } from "../consts";
 
@@ -124,7 +124,7 @@ const coupleCtaSecondary = buttonClasses({
 <Layout
   title="Thérapie de couple à Sceaux"
   seoTitle="Thérapie de couple à Sceaux | Nicolas Devaux"
-  description="Thérapie de couple à Sceaux ou en ligne : conflits, communication, crises. Séance 1 h, 110 €. RDV Doctolib."
+  description="Thérapie de couple à Sceaux ou en ligne : conflits, communication, crises. Séance 1 h, 110 €. RDV en ligne."
   pubDate={new Date("August 30 2025")}
   showDate={false}
   blogPost={false}
@@ -318,17 +318,17 @@ const coupleCtaSecondary = buttonClasses({
       <SectionHeading class="mb-4" eyebrow="08 — Rendez-vous" title="Consulter en couple à Sceaux ou en ligne" />
       <p class="mb-4">
         Si vous souhaitez engager une démarche à deux, la prise de rendez-vous se fait
-        en ligne via Doctolib. En cas de doute sur la pertinence d'une thérapie de couple
+        en ligne. En cas de doute sur la pertinence d'une thérapie de couple
         dans votre situation, la première séance sert précisément à clarifier la demande.
       </p>
       <div class="flex flex-col gap-3 sm:flex-row">
-        <DoctolibBookingLink
+        <BookingLink
           location="Therapie couple CTA"
           size="lg"
           class="w-full justify-center sm:w-auto"
         >
           Prendre rendez-vous pour une consultation de couple
-        </DoctolibBookingLink>
+        </BookingLink>
         <a href="/psychologue-en-ligne/" class={coupleCtaSecondary}>
           Consulter en couple en ligne
         </a>

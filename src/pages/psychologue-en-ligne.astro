@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/BlogPost.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import DoctolibBookingLink from "../components/DoctolibBookingLink.astro";
+import BookingLink from "../components/BookingLink.astro";
 import { buttonClasses } from "../components/ui/button";
 import { NEARBY_CITIES } from "../consts";
 import { CABINET_SCHEMA_ID } from "../data/local-business-schema";
@@ -9,7 +9,7 @@ import { CABINET_SCHEMA_ID } from "../data/local-business-schema";
 const title = "Psychologue en ligne : consultations en visioconférence";
 const seoTitle = "Psychologue en ligne | Visio | Nicolas Devaux";
 const description =
-  "Psychologue en ligne : consultations en visioconférence (individuelle, MOSAIC, couple). Anxiété, stress, burn-out. RDV Doctolib.";
+  "Psychologue en ligne : consultations en visioconférence (individuelle, MOSAIC, couple). Anxiété, stress, burn-out. RDV en ligne.";
 
 const isProd = import.meta.env.PROD;
 const faqSchema = {
@@ -45,7 +45,7 @@ const faqSchema = {
       name: "Comment se déroule une première séance en ligne ?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "La prise de rendez-vous se fait via Doctolib. La première séance, comme au cabinet, sert à comprendre votre demande, à évaluer ce qui vous met en difficulté et à décider ensemble du cadre de travail le plus adapté. Une consultation vidéo dure 45 minutes.",
+        text: "La prise de rendez-vous se fait en ligne. La première séance, comme au cabinet, sert à comprendre votre demande, à évaluer ce qui vous met en difficulté et à décider ensemble du cadre de travail le plus adapté. Une consultation vidéo dure 45 minutes.",
       },
     },
     {
@@ -87,7 +87,7 @@ const serviceSchema = {
   },
   availableChannel: {
     "@type": "ServiceChannel",
-    serviceType: "Visioconférence sécurisée via Doctolib",
+    serviceType: "Visioconférence",
     serviceUrl: "https://nicolas-devaux-psychologue.fr/psychologue-en-ligne/",
   },
 };
@@ -124,13 +124,13 @@ const secondaryCtaClasses = buttonClasses({
         burn-out, difficultés relationnelles ou <a href="/therapie-couple/" class="text-link">thérapie de couple en ligne</a>.
       </p>
       <div class="flex flex-col gap-3 sm:flex-row">
-        <DoctolibBookingLink
+        <BookingLink
           location="Psychologue en ligne intro"
           size="lg"
           class="w-full justify-center sm:w-auto"
         >
           Prendre rendez-vous en visio
-        </DoctolibBookingLink>
+        </BookingLink>
         <a href="/tarifs/" class={secondaryCtaClasses}>Voir les tarifs</a>
       </div>
     </header>
@@ -202,8 +202,7 @@ const secondaryCtaClasses = buttonClasses({
       <SectionHeading class="mb-4" eyebrow="04 — Confidentialité" title="Un cadre confidentiel, comme au cabinet" />
       <p>
         Les consultations en ligne sont soumises au même <strong>secret
-        professionnel</strong> que les séances en cabinet. La prise de rendez-vous et
-        les échanges passent par la messagerie sécurisée de Doctolib.
+        professionnel</strong> que les séances en cabinet.
       </p>
       <p>
         De votre côté, quelques conditions simples aident à préserver ce cadre :
@@ -243,13 +242,13 @@ const secondaryCtaClasses = buttonClasses({
         alternance.
       </p>
       <div class="mt-2 flex flex-col gap-3 sm:flex-row">
-        <DoctolibBookingLink
+        <BookingLink
           location="Psychologue en ligne pratique"
           size="lg"
           class="w-full justify-center sm:w-auto"
         >
           Commencer une consultation en ligne
-        </DoctolibBookingLink>
+        </BookingLink>
         <a href="/consulter/" class={secondaryCtaClasses}>Préparer votre première consultation</a>
       </div>
     </div>
@@ -284,7 +283,7 @@ const secondaryCtaClasses = buttonClasses({
 
       <h3 class="font-display typo-display-md mt-5 text-ink-primary">Comment se déroule une première séance en ligne ?</h3>
       <p>
-        La prise de rendez-vous se fait via Doctolib. La première séance, comme au
+        La prise de rendez-vous se fait en ligne. La première séance, comme au
         cabinet, sert à comprendre votre demande, à évaluer ce qui vous met en
         difficulté et à décider ensemble du cadre de travail le plus adapté. Une
         consultation vidéo dure 45 minutes.

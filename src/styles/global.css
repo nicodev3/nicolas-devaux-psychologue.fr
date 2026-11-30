@@ -10,7 +10,7 @@
 /*
  * Icônes UI du site : trait uniforme 1,5px (attribut SVG stroke-width="1.5"),
  * tailles normalisées 16px · 20px · 24px (classes Tailwind w-4 h-4, w-5 h-5, w-6 h-6).
- * Exclus : glyphes de marque (ex. Doctolib), logos partenaires, illustrations SVG éditoriales / schémas.
+ * Exclus : glyphes de marque, logos partenaires, illustrations SVG éditoriales / schémas.
  */
 
 @import "@fontsource-variable/playfair-display/wght.css";

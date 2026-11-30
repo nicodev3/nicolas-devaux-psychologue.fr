@@ -126,4 +126,4 @@ Non. Elles peuvent la compléter lorsque l'évitement porte surtout sur les sens
 }
 </script>
 
-Si vous vous reconnaissez dans ce profil — comprendre sans pouvoir changer —, vous pouvez consulter la page dédiée aux [techniques d'activation de la conscience](/techniques-activation-conscience/) ou [prendre rendez-vous sur Doctolib](https://www.doctolib.fr/psychologue/sceaux/nicolas-devaux-sceaux) au cabinet de [Sceaux](/psychologue-sceaux/) ou en [visioconférence](/psychologue-en-ligne/).
+Si vous vous reconnaissez dans ce profil — comprendre sans pouvoir changer —, vous pouvez consulter la page dédiée aux [techniques d'activation de la conscience](/techniques-activation-conscience/) ou [prendre rendez-vous en ligne](https://perfactive.fr/nicolas-devaux/book) au cabinet de [Sceaux](/psychologue-sceaux/) ou en [visioconférence](/psychologue-en-ligne/).

@@ -125,4 +125,4 @@ Non. L'auto-hypnose vise surtout la relaxation et la modification de la relation
 }
 </script>
 
-Si cette distinction vous parle et que vous souhaitez explorer si les TAC correspondent à votre situation, vous pouvez [prendre rendez-vous sur Doctolib](https://www.doctolib.fr/psychologue/sceaux/nicolas-devaux-sceaux) — au cabinet de [Sceaux](/psychologue-sceaux/) ou en [visioconférence](/psychologue-en-ligne/).
+Si cette distinction vous parle et que vous souhaitez explorer si les TAC correspondent à votre situation, vous pouvez [prendre rendez-vous en ligne](https://perfactive.fr/nicolas-devaux/book) — au cabinet de [Sceaux](/psychologue-sceaux/) ou en [visioconférence](/psychologue-en-ligne/).

@@ -7,7 +7,7 @@ import EmotionRegionsImage from "../assets/blog/cerveau-regions-emotion-fr.webp"
 import MosaicFormationImage from "../assets/logo-mosaic.svg";
 import MosaicPractitionerPdf from "../assets/Ici-votre-praticien-MOSAIC.pdf?url";
 import modalitiesImage from "../assets/interior-modalities-stones.jpg";
-import DoctolibBookingLink from "../components/DoctolibBookingLink.astro";
+import BookingLink from "../components/BookingLink.astro";
 import InteriorQuote from "../components/InteriorQuote.astro";
 import LucideIcon from "../components/LucideIcon.astro";
 import { buttonClasses } from "../components/ui/button";
@@ -224,13 +224,13 @@ const mosaicCtaSecondary = buttonClasses({
         </div>
 
         <div class="flex flex-col gap-3 pt-2 sm:flex-row">
-          <DoctolibBookingLink
+          <BookingLink
             location="Therapie MOSAIC consultations"
             size="lg"
             class="w-full justify-center uppercase tracking-[0.15em] sm:w-auto"
           >
             Prendre rendez-vous
-          </DoctolibBookingLink>
+          </BookingLink>
           <a href="/consulter/" class={mosaicCtaSecondary}>
             Savoir si cette approche est adaptée
           </a>

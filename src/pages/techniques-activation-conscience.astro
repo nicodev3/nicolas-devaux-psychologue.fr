@@ -3,7 +3,7 @@ import Layout from "../layouts/BlogPost.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import { Picture } from "astro:assets";
 import TacImage from "../assets/blog/mindfulness_meditation.webp";
-import DoctolibBookingLink from "../components/DoctolibBookingLink.astro";
+import BookingLink from "../components/BookingLink.astro";
 import { NEARBY_CITIES } from "../consts";
 
 const isProd = import.meta.env.PROD;
@@ -303,15 +303,15 @@ const serviceSchema = {
     <div class="rounded-xl border border-border-strong bg-surface-muted p-6">
       <SectionHeading class="mb-4" eyebrow="08 — Rendez-vous" title="Consulter pour des séances TAC à Sceaux" />
       <p class="mb-4">
-        Si vous vous reconnaissez dans l'évitement émotionnel — savoir intellectuellement ce qui ne va pas, mais réagir toujours pareil —, les TAC peuvent constituer une piste pertinente. La prise de rendez-vous se fait en ligne via Doctolib, au cabinet de Sceaux ou en visioconférence.
+        Si vous vous reconnaissez dans l'évitement émotionnel — savoir intellectuellement ce qui ne va pas, mais réagir toujours pareil —, les TAC peuvent constituer une piste pertinente. La prise de rendez-vous se fait en ligne, au cabinet de Sceaux ou en visioconférence.
       </p>
-      <DoctolibBookingLink
+      <BookingLink
         location="TAC CTA"
         size="lg"
         class="w-full justify-center sm:w-auto"
       >
         Prendre rendez-vous
-      </DoctolibBookingLink>
+      </BookingLink>
     </div>
 
     <div>

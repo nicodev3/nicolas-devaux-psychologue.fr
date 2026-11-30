@@ -69,7 +69,7 @@ Le script de suivi n'est chargé qu'en production, et seulement si
 `PUBLIC_UMAMI_WEBSITE_ID` et `PUBLIC_UMAMI_URL` sont définies.
 
 Événements de conversion (`src/components/BaseHead.astro`) :
-`Doctolib Click`, `Consulter Click`, `Phone Click`, `Email Click`,
+`Booking Click` (réservation en ligne), `Consulter Click`, `Phone Click`, `Email Click`,
 `Maps Click`, `Contact Form Submit` — chacun avec la propriété `location`
 (chemin de la page, ou `data-track-location` si présent).
 

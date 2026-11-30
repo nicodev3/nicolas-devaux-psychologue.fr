@@ -116,11 +116,11 @@ const organizationSchema = {
         return window.location.pathname || "/";
       }
 
-      function isDoctolibLink(link) {
+      function isBookingLink(link) {
         if (!link || !link.href) return false;
-        if (link.hasAttribute("data-track-doctolib")) return true;
+        if (link.hasAttribute("data-track-booking")) return true;
         try {
-          return new URL(link.href, window.location.origin).hostname.indexOf("doctolib.fr") !== -1;
+          return new URL(link.href, window.location.origin).hostname.indexOf("perfactive.fr") !== -1;
         } catch (err) {
           return false;
         }
@@ -176,20 +176,20 @@ const organizationSchema = {
           }
 
           // Funnel soft : clics vers /consulter/
-          if (isConsulterLink(link) && !isDoctolibLink(link)) {
+          if (isConsulterLink(link) && !isBookingLink(link)) {
             umamiTrack("Consulter Click", { location: loc });
             return;
           }
 
-          // Conversion Doctolib (tous les liens, y compris articles markdown)
-          if (!isDoctolibLink(link)) return;
+          // Conversion réservation en ligne (tous les liens, y compris articles markdown)
+          if (!isBookingLink(link)) return;
           var availabilityMeta = document.querySelector('meta[name="consultation-availability"]');
           var bookingData = {
             location: loc,
             availability: availabilityMeta ? availabilityMeta.content : "unknown",
           };
           if (e.ctrlKey || e.metaKey || e.shiftKey) {
-            umamiTrack("Doctolib Click", bookingData);
+            umamiTrack("Booking Click", bookingData);
             return;
           }
 
@@ -202,7 +202,7 @@ const organizationSchema = {
             opened = true;
             window.open(href, "_blank", "noopener,noreferrer");
           }
-          var p = umamiTrack("Doctolib Click", bookingData);
+          var p = umamiTrack("Booking Click", bookingData);
           if (p && typeof p.then === "function") {
             p.then(go, go);
           } else {

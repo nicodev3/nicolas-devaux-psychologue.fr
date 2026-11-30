@@ -10,7 +10,6 @@ export default {
     hypnothérapie: "/blog/hypnotherapie/",
     EMDR: "/therapie-mosaic/",
     MOSAIC: "/therapie-mosaic/",
-    "Doctolib": "https://www.doctolib.fr/psychologue/sceaux/nicolas-devaux-sceaux",
 
     // Ajouts conditionnels (symptômes / besoins)
     "anxiété": "/blog/troubles-anxieux/",

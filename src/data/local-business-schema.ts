@@ -103,13 +103,12 @@ export function buildLocalBusinessSchema() {
       {
         "@type": "ContactPoint",
         contactType: "Prise de rendez-vous en ligne",
-        url: "https://www.doctolib.fr/psychologue/sceaux/nicolas-devaux-sceaux",
+        url: "https://perfactive.fr/nicolas-devaux/book",
         availableLanguage: ["fr-FR", "en-GB"],
         hoursAvailable: OPENING_HOURS_SCHEMA,
       },
     ],
     sameAs: [
-      "https://www.doctolib.fr/psychologue/sceaux/nicolas-devaux-sceaux",
       "https://www.linkedin.com/in/nicodev3/",
     ],
     makesOffer: [

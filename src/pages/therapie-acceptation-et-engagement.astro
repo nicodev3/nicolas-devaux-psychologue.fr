@@ -3,7 +3,7 @@ import Layout from "../layouts/BlogPost.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import { Picture } from "astro:assets";
 import ActImage from "../assets/act-therapy.webp";
-import DoctolibBookingLink from "../components/DoctolibBookingLink.astro";
+import BookingLink from "../components/BookingLink.astro";
 
 const isProd = import.meta.env.PROD;
 const faqSchema = {
@@ -68,7 +68,7 @@ const serviceSchema = {
 <Layout
   title="Thérapie ACT à Sceaux"
   seoTitle="Thérapie ACT | Nicolas Devaux"
-  description="Thérapie ACT à Sceaux ou en visio : anxiété, stress, évitement, ruminations et burn-out. Approche validée. RDV Doctolib."
+  description="Thérapie ACT à Sceaux ou en visio : anxiété, stress, évitement, ruminations et burn-out. Approche validée. RDV en ligne."
   pubDate={new Date("November 01 2024")}
   showDate={false}
   blogPost={false}
@@ -270,15 +270,15 @@ const serviceSchema = {
       <SectionHeading class="mb-4" eyebrow="09 — Rendez-vous" title="Commencer une thérapie ACT à Sceaux" />
       <p class="mb-4">
         Si vous souhaitez explorer si la thérapie ACT correspond à votre situation, la prise de rendez-vous
-        se fait en ligne via Doctolib — au cabinet de Sceaux ou en visioconférence.
+        se fait en ligne — au cabinet de Sceaux ou en visioconférence.
       </p>
-      <DoctolibBookingLink
+      <BookingLink
         location="Therapie ACT CTA"
         size="lg"
         class="w-full justify-center sm:w-auto"
       >
         Prendre rendez-vous
-      </DoctolibBookingLink>
+      </BookingLink>
     </div>
 
     <div>

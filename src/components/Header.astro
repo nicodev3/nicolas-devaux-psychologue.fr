@@ -1,7 +1,7 @@
 ---
 import HeaderLink from "./HeaderLink.astro";
 import ApproachesDropdown from "./ApproachesDropdown.tsx";
-import DoctolibBookingLink from "./DoctolibBookingLink.astro";
+import BookingLink from "./BookingLink.astro";
 import ConsultationAvailability from "./ConsultationAvailability.astro";
 import { buttonClasses } from "./ui/button";
 
@@ -54,13 +54,13 @@ const sheetLink =
       <HeaderLink class={desktopNavLink} href="/tarifs/">Tarifs</HeaderLink>
       <HeaderLink class={desktopNavLink} href="/blog/">Blog</HeaderLink>
       <HeaderLink class={desktopNavLink} href="/nicolas-devaux-psychologue/">À propos</HeaderLink>
-      <DoctolibBookingLink
+      <BookingLink
         location="Header Desktop"
         size="sm"
         class="ms-1 shrink-0 whitespace-nowrap 2xl:ms-2"
       >
         Prendre rendez-vous
-      </DoctolibBookingLink>
+      </BookingLink>
     </div>
 
     <button
@@ -157,9 +157,9 @@ const sheetLink =
         <HeaderLink class={sheetLink} href="/ressources/" x-on:click="open = false">Ressources</HeaderLink>
         <HeaderLink class={sheetLink} href="/outils/" x-on:click="open = false">Outils</HeaderLink>
         <div class="my-2 h-px bg-border-subtle" aria-hidden="true"></div>
-        <DoctolibBookingLink location="Menu mobile" size="md" fullWidth>
+        <BookingLink location="Menu mobile" size="md" fullWidth>
           Prendre rendez-vous
-        </DoctolibBookingLink>
+        </BookingLink>
       </div>
     </div>
   </div>
@@ -174,9 +174,9 @@ const sheetLink =
 {
   !suppressMobileBookingCta && (
     <nav aria-label="Prise de rendez-vous" class="px-4 pb-4 sm:px-6 lg:px-8 xl:hidden">
-      <DoctolibBookingLink location="Header Mobile" size="md" fullWidth>
+      <BookingLink location="Header Mobile" size="md" fullWidth>
         Prendre rendez-vous
-      </DoctolibBookingLink>
+      </BookingLink>
     </nav>
   )
 }

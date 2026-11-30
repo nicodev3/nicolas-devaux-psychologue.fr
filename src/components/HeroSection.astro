@@ -1,7 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import portrait from "../assets/nicolas-devaux.webp";
-import DoctolibBookingLink from "./DoctolibBookingLink.astro";
+import BookingLink from "./BookingLink.astro";
 import { buttonClasses } from "./ui/button";
 import { CONSULTATION_AVAILABILITY } from "../data/consultation-availability";
 
@@ -36,13 +36,13 @@ const { isFull } = CONSULTATION_AVAILABILITY;
         </p>
       )}
       <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-        <DoctolibBookingLink
+        <BookingLink
           location="Hero"
           size="lg"
           class={isFull ? "w-full sm:w-auto" : "shadow-(--shadow-button-primary)"}
         >
           Prendre rendez-vous
-        </DoctolibBookingLink>
+        </BookingLink>
         <a
           href="/psychologue-sceaux/"
           class={buttonClasses({ variant: "link", className: "inline-flex min-h-11 items-center text-sm" })}

@@ -154,4 +154,4 @@ Non. Ils peuvent la préparer ou la prolonger. Une séance TAC au cabinet ou en 
 }
 </script>
 
-Pour explorer si un accompagnement par les TAC correspond à votre situation, consultez la page [techniques d'activation de la conscience](/techniques-activation-conscience/) ou [prenez rendez-vous sur Doctolib](https://www.doctolib.fr/psychologue/sceaux/nicolas-devaux-sceaux) — au cabinet de [Sceaux](/psychologue-sceaux/) ou en ligne.
+Pour explorer si un accompagnement par les TAC correspond à votre situation, consultez la page [techniques d'activation de la conscience](/techniques-activation-conscience/) ou [prenez rendez-vous en ligne](https://perfactive.fr/nicolas-devaux/book) — au cabinet de [Sceaux](/psychologue-sceaux/) ou en ligne.

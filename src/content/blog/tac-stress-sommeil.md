@@ -147,4 +147,4 @@ Non. L'insomnie chronique mérite souvent une prise en charge globale (médicale
 }
 </script>
 
-Pour explorer un accompagnement par les TAC face au stress ou aux nuits difficiles, consultez la page [techniques d'activation de la conscience](/techniques-activation-conscience/) ou [prenez rendez-vous sur Doctolib](https://www.doctolib.fr/psychologue/sceaux/nicolas-devaux-sceaux).
+Pour explorer un accompagnement par les TAC face au stress ou aux nuits difficiles, consultez la page [techniques d'activation de la conscience](/techniques-activation-conscience/) ou [prenez rendez-vous en ligne](https://perfactive.fr/nicolas-devaux/book).
