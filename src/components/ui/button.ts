@@ -6,7 +6,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'link';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const transition =
-  'transition-[background-color,box-shadow,text-decoration-thickness,color,opacity] duration-[160ms] ease-[cubic-bezier(0.16,1,0.3,1)]';
+  'transition-[background-color,border-color,box-shadow,text-decoration-thickness,color,opacity] duration-[160ms] ease-[cubic-bezier(0.16,1,0.3,1)]';
 
 const motionPrimaryInteractive = 'motion-safe:active:scale-[0.99]';
 
@@ -47,7 +47,7 @@ export function buttonClasses(options: ButtonClassesOptions = {}): string {
     ),
     secondary: cn(
       'border border-border-strong bg-transparent text-ink-primary',
-      'hover:bg-surface-muted',
+      'hover:border-brand hover:bg-surface-muted',
       'motion-safe:active:scale-[0.99]',
       transition,
     ),

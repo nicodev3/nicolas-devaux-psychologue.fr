@@ -95,7 +95,8 @@
   --color-border-strong: #c2c7c6;
   /* Marque : gris-vert (primary Stitch). */
   --color-brand: #424f4e;
-  --color-brand-hover: #3d4948;
+  /* Survol : nettement plus sombre que brand pour rester perceptible (≈ -9 % de luminosité). */
+  --color-brand-hover: #2a3434;
   --color-brand-ink-on: #e5e2de;
   --color-info-surface: #d7e5e4;
   --color-info-border: #bcc9c8;
@@ -151,7 +152,7 @@
     --color-border-subtle: oklch(0.91 0.002 100);
     --color-border-strong: oklch(0.82 0.005 180);
     --color-brand: oklch(0.38 0.015 195);
-    --color-brand-hover: oklch(0.35 0.014 195);
+    --color-brand-hover: oklch(0.29 0.014 195);
     --color-brand-ink-on: oklch(0.92 0.006 90);
     --color-info-surface: oklch(0.92 0.015 195);
     --color-info-border: oklch(0.82 0.015 195);
