@@ -26,7 +26,7 @@
         "addressRegion": "Île-de-France",
         "addressCountry": "FR"
       },
-      "geo": { "@type": "GeoCoordinates", "latitude": 48.7764, "longitude": 2.2903 },
+      "geo": { "@type": "GeoCoordinates", "latitude": 48.7784, "longitude": 2.2919 },
       "hasMap": "https://www.google.com/maps?q=63+rue+Houdan+Sceaux+92330",
       "openingHoursSpecification": [
         {

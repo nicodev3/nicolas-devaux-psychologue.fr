@@ -43,8 +43,8 @@ export function buildLocalBusinessSchema() {
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 48.7764,
-      longitude: 2.2903,
+      latitude: 48.7784,
+      longitude: 2.2919,
     },
     hasMap: GOOGLE_MAPS_CABINET_URL,
     openingHoursSpecification: OPENING_HOURS_SCHEMA,
