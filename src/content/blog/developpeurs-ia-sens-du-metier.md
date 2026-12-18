@@ -14,7 +14,7 @@ Psychologue clinicien, je suis aussi développeur. Je vois donc cette transforma
 
 Il propose une distinction qui me paraît importante : la peur de perdre son emploi et la souffrance de perdre ce que l'on aimait faire ne sont pas la même chose. Vous trouverez ensuite des repères pour comprendre ce qui entretient ce malaise, puis des pistes inspirées de la thérapie d'acceptation et d'engagement, ou ACT, pour retrouver ce qui compte dans votre travail.
 
-**Dans cet article :** [ce qui change](#-je-ne-code-plus-je-relis---ce-qui-change-dans-le-quotidien-des-développeurs) · [perte de sens](#une-perte-de-sens-qui-ne-se-voit-pas-dans-les-chiffres) · [identité](#quand-le-métier-touche-à-lidentité-professionnelle) · [mécanismes](#ce-qui-entretient-le-malaise) · [ACT](#retrouver-du-sens-avec-lact) · [exercices](#trois-exercices-pour-se-reconnecter-à-ce-qui-compte) · [quand consulter](#quand-consulter-) · [FAQ](#faq)
+**Dans cet article :** [ce qui change](#-je-ne-code-plus-je-relis--ce-qui-change-dans-le-quotidien-des-développeurs) · [perte de sens](#une-perte-de-sens-qui-ne-se-voit-pas-dans-les-chiffres) · [identité](#quand-le-métier-touche-à-lidentité-professionnelle) · [mécanismes](#ce-qui-entretient-le-malaise) · [ACT](#retrouver-du-sens-avec-lact) · [exercices](#trois-exercices-pour-se-reconnecter-à-ce-qui-compte) · [quand consulter](#quand-consulter) · [FAQ](#faq)
 
 ## « Je ne code plus, je relis » : ce qui change dans le quotidien des développeurs
 
