@@ -174,7 +174,8 @@
 }
 
 .c-wysiwig h3 {
-  font-size: 1.5rem;
+  /* Reste sous la taille du h2, dont le plancher est 1.5rem sur mobile. */
+  font-size: clamp(1.25rem, 1vw + 1rem, 1.5rem);
   font-weight: 600;
   margin-top: 1.75rem;
   margin-bottom: 0.75rem;

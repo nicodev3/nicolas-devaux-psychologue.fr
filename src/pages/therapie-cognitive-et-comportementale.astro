@@ -1,180 +1,267 @@
 ---
+import { ChevronDown, RotateCcw } from "lucide";
 import Layout from "../layouts/BlogPost.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import { Picture } from "astro:assets";
-import TccImage from "../assets/tcc-landscape.webp";
+import BookingLink from "../components/BookingLink.astro";
+import BookingNote from "../components/BookingNote.astro";
+import BookingFab from "../components/BookingFab.astro";
+import CabinetSummaryCard from "../components/CabinetSummaryCard.astro";
+import LucideIcon from "../components/LucideIcon.astro";
+import { applyFrenchTypography } from "../utils/frenchTypography.js";
+
+const isProd = import.meta.env.PROD;
+
+/** Exemple volontairement quotidien : il montre le mécanisme sans citer de motif de consultation. */
+const circleSteps = [
+  { term: "Situation", detail: "Un message que vous avez envoyé reste sans réponse." },
+  { term: "Pensée", detail: "« J'ai dû dire quelque chose de travers. »" },
+  { term: "Émotion", detail: "L'inquiétude monte, l'estomac se noue." },
+  { term: "Comportement", detail: "Vous relisez la conversation dix fois et vous n'osez plus écrire." },
+] as const;
+
+/** Questions affichées en accordéon ; le JSON-LD est construit à partir de la même liste. */
+const faqItems = [
+  {
+    question: "Combien de séances faut-il ?",
+    answer:
+      "La durée dépend de la difficulté, de son ancienneté et de vos objectifs. Nous faisons régulièrement le point ensemble et nous ajustons le rythme et la suite du travail.",
+  },
+  {
+    question: "Et si je n'arrive pas à faire les exercices ?",
+    answer:
+      "Ce n'est pas un échec. Ce qui a bloqué nous renseigne souvent sur la difficulté elle-même. Nous en parlons à la séance suivante et nous adaptons l'exercice pour qu'il reste à votre portée.",
+  },
+  {
+    question: "Est-ce que l'on parle aussi de son histoire ?",
+    answer:
+      "Oui. Le travail part de ce qui se passe aujourd'hui, mais votre histoire aide à comprendre comment la difficulté s'est installée. Un temps lui est gardé lorsque c'est utile.",
+  },
+  {
+    question: "Peut-on suivre une TCC en visioconférence ?",
+    answer:
+      "Oui, selon votre situation. Les séances ont lieu au cabinet à Sceaux ou en visioconférence, et l'on peut alterner les deux.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
 ---
 
 <Layout
   title="Thérapie cognitive et comportementale à Sceaux"
   seoTitle="TCC à Sceaux | Nicolas Devaux"
-  description="Présentation de la thérapie cognitive et comportementale : principes, indications et liens avec les approches de 3e vague proposées au cabinet à Sceaux."
+  description="Thérapie cognitive et comportementale (TCC) à Sceaux : principes, déroulement des séances, indications et lien avec l'ACT. Au cabinet ou en visioconférence."
+  lede="Comprendre ce qui entretient vos difficultés aujourd'hui, et essayer pas à pas d'autres façons de faire."
   pubDate={new Date("November 01 2024")}
   showDate={false}
   blogPost={false}
   eyebrow="Approches thérapeutiques"
+  wideContent
 >
-  <section class="flex flex-col gap-8 xl:gap-10">
-    <div>
-      <p>
-        Au <a href="/psychologue-sceaux/" class="text-link"
-          >cabinet de psychologie de Sceaux</a
-        >, je propose une approche en thérapie cognitive et comportementale
-        (TCC), une méthode thérapeutique structurée et validée scientifiquement
-        qui s'est développée depuis les années 1960. Avec l'<a href="/therapie-acceptation-et-engagement/" class="text-link">ACT</a>, elle
-        forme le socle de la <a href="/psychotherapie/" class="text-link">psychothérapie intégrative</a> que je pratique.
-      </p>
-    </div>
-    <div>
-      <SectionHeading
-        class="mb-5"
-        eyebrow="01 — Définition"
-        title="Qu'est-ce que la thérapie cognitive et comportementale ?"
-      />
-      <p>
-        La TCC est une approche qui s'intéresse aux interactions entre nos
-        pensées, nos émotions et nos comportements. Contrairement à la
-        psychothérapie psychodynamique, qui explore davantage le passé, la TCC se concentre principalement sur
-        les difficultés actuelles et propose des stratégies concrètes pour les surmonter.
-      </p>
-      <div class="my-8">
-        <Picture
-          src={TccImage}
-          alt="Thérapie cognitive et comportementale"
-          formats={["avif", "webp"]}
-          fallbackFormat="webp"
-          loading="lazy"
-          decoding="async"
-        />
+  {isProd && <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+
+  <div class="grid gap-12 lg:grid-cols-[minmax(0,36rem)_minmax(17rem,21rem)] lg:justify-between lg:gap-x-16">
+    <div class="min-w-0 space-y-12 md:space-y-16">
+      <div class="space-y-4">
+        <p class="typo-body-lg text-ink-primary">
+          Je suis{" "}<a href="/nicolas-devaux-psychologue/" class="text-link">Nicolas Devaux</a>, psychologue
+          clinicien formé aux thérapies cognitives et comportementales (TCC).
+        </p>
+        <p>
+          Avec la{" "}<a href="/therapie-acceptation-et-engagement/" class="text-link"
+            >thérapie d'acceptation et d'engagement (ACT)</a
+          >, les TCC forment le socle de la{" "}<a href="/psychotherapie/" class="text-link"
+            >psychothérapie intégrative</a
+          >{" "}que je pratique au{" "}<a href="/psychologue-sceaux/" class="text-link">cabinet à Sceaux</a> et en{" "}<a
+            href="/psychologue-en-ligne/"
+            class="text-link">visioconférence</a
+          >.
+        </p>
       </div>
-      <p>
-        Cette approche permet d'identifier et de modifier les schémas de pensée
-        et les comportements qui maintiennent les difficultés psychologiques.
-        Elle s'appuie sur des exercices pratiques et un travail collaboratif
-        entre le thérapeute et le patient, tout en intégrant parfois des
-        techniques de <a href="/therapie-pleine-conscience/" class="text-link"
-          >pleine conscience</a
-        >.
-      </p>
+
+      <section class="space-y-4" aria-labelledby="definition-heading">
+        <SectionHeading id="definition-heading" title="Qu'est-ce qu'une TCC ?" />
+        <p>
+          Les TCC s'intéressent aux liens entre vos pensées, vos émotions et vos comportements. Elles partent de ce
+          qui entretient la difficulté aujourd'hui, sans ignorer votre histoire.
+        </p>
+        <figure class="my-8! rounded-xl bg-surface-accent p-6 sm:p-8" aria-labelledby="cercle-legende">
+          <figcaption id="cercle-legende" class="font-display typo-display-md text-ink-primary">
+            Un exemple de tous les jours
+          </figcaption>
+          <ol class="mt-4! mb-0! list-none! pl-0! font-ui">
+            {
+              circleSteps.map(({ term, detail }) => (
+                <li class="my-0! border-t border-ink-primary/15 py-3 sm:grid sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-4">
+                  <span class="block font-semibold text-ink-primary">{term}</span>
+                  <span class="block text-ink-secondary">{detail}</span>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="mb-0! flex items-start gap-3 border-t border-ink-primary/15 pt-4 text-ink-primary">
+            <LucideIcon icon={RotateCcw} size="lg" class="mt-0.5 shrink-0" />
+            <span>
+              Le silence dure, l'inquiétude se confirme, et le cercle recommence. La TCC cherche l'endroit où vous
+              pouvez en sortir.
+            </span>
+          </p>
+        </figure>
+      </section>
+
+      <section class="space-y-4" aria-labelledby="seances-heading">
+        <SectionHeading id="seances-heading" title="Que fait-on pendant les séances ?" />
+        <p>
+          Les premières séances servent à comprendre votre difficulté : quand elle apparaît, ce qui la déclenche et
+          ce qui la maintient. Nous fixons ensemble des objectifs concrets.
+        </p>
+        <p>Nous choisissons ensuite les outils qui vous conviennent, par exemple :</p>
+        <ul class="[&>li+li]:mt-3!">
+          <li>
+            <strong>Observer ses pensées :</strong> noter ce qui vous traverse l'esprit dans une situation difficile,
+            puis chercher d'autres façons de la regarder.
+          </li>
+          <li>
+            <strong>S'exposer progressivement :</strong> retrouver peu à peu ce que vous évitez, par étapes choisies
+            ensemble et à votre rythme.
+          </li>
+          <li>
+            <strong>Reprendre des activités :</strong> réintroduire dans la semaine ce qui a du sens ou fait du bien,
+            même en petite quantité.
+          </li>
+        </ul>
+        <p>
+          Entre les séances, vous essayez un exercice simple dans votre quotidien. Nous en reparlons la fois
+          suivante. Les dernières séances servent à consolider ce qui a changé et à prévenir les rechutes.
+        </p>
+      </section>
+
+      <section class="space-y-4" aria-labelledby="act-heading">
+        <SectionHeading id="act-heading" title="Comment j'associe TCC et ACT" />
+        <p>
+          Les TCC aident à agir directement sur une habitude ou un évitement. L'ACT change d'angle : elle apprend à ne
+          plus lutter contre ce qui ne se contrôle pas, et à avancer vers ce qui compte pour vous. Selon les moments du
+          suivi, nous nous appuyons davantage sur l'une ou sur l'autre.
+        </p>
+        <p>
+          L'ACT fait partie des{" "}<a href="/tcc-troisieme-vague/" class="text-link">TCC dites de troisième vague</a>{" "}:
+          des approches plus récentes, qui travaillent la relation à ses pensées plutôt que leur contenu. La{" "}<a
+            href="/therapie-pleine-conscience/"
+            class="text-link">thérapie basée sur la pleine conscience (MBCT)</a
+          >{" "}et la{" "}<a href="/therapie-fondee-compassion/" class="text-link">thérapie fondée sur la compassion</a
+          >{" "}en font aussi partie et peuvent compléter le travail.
+        </p>
+      </section>
+
+      <section class="space-y-4" aria-labelledby="indications-heading">
+        <SectionHeading id="indications-heading" title="Pour quelles difficultés ?" />
+        <p>
+          Les TCC comptent parmi les psychothérapies les plus étudiées.<sup
+            ><a href="#sources-heading" class="text-link" aria-label="Voir les sources">1, 2</a></sup
+          >{" "}Elles sont notamment utilisées pour :
+        </p>
+        <ul>
+          <li>les troubles anxieux : phobies, trouble panique, anxiété sociale ;</li>
+          <li>la dépression ;</li>
+          <li>les troubles obsessionnels compulsifs (TOC) ;</li>
+          <li>
+            l'insomnie chronique, avec un{" "}<a href="/blog/tcc-insomnie/" class="text-link">protocole spécifique</a>{" "};
+          </li>
+          <li>les troubles alimentaires.</li>
+        </ul>
+        <p>
+          Elles peuvent aussi aider à mieux faire face au stress, sans qu'il y ait de trouble particulier. Leurs effets
+          varient d'une difficulté et d'une personne à l'autre : le premier rendez-vous sert à voir si cette approche
+          vous convient.
+        </p>
+      </section>
+
+      <section class="space-y-4" aria-labelledby="faq-heading">
+        <SectionHeading id="faq-heading" title="Questions fréquentes" />
+        <div class="border-t border-border-subtle">
+          {
+            faqItems.map(({ question, answer }) => (
+              <details class="group border-b border-border-subtle">
+                <summary class="flex min-h-11 cursor-pointer list-none items-start justify-between gap-4 py-4 font-ui font-semibold leading-snug text-ink-primary transition-colors hover:text-brand [&::-webkit-details-marker]:hidden">
+                  <span>{applyFrenchTypography(question)}</span>
+                  <LucideIcon
+                    icon={ChevronDown}
+                    size="lg"
+                    class="mt-0.5 shrink-0 text-ink-secondary transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                  />
+                </summary>
+                <p class="pb-5 text-ink-secondary">{answer}</p>
+              </details>
+            ))
+          }
+        </div>
+        <p>
+          Vous hésitez encore ? Lisez{" "}<a href="/blog/pourquoi-consulter-psychologue/" class="text-link"
+            >Pourquoi consulter un psychologue</a
+          >.
+        </p>
+      </section>
+
+      <section
+        class="space-y-4 rounded-xl bg-surface-accent p-6 sm:p-8"
+        aria-labelledby="premier-rendez-vous-heading"
+      >
+        <SectionHeading class="mt-0!" id="premier-rendez-vous-heading" title="Votre premier rendez-vous" />
+        <p>
+          Vous n'avez pas besoin de savoir si la TCC est faite pour vous. Vous m'expliquez ce qui vous amène, nous
+          regardons ensemble les pistes possibles, et je vous propose un travail adapté à votre situation.
+        </p>
+        <div class="pt-2" data-booking-fab-hide>
+          <BookingLink location="TCC" size="lg">Prendre rendez-vous</BookingLink>
+          <BookingNote class="mt-4" />
+          <p class="mb-0 mt-1 text-sm"><a href="/tarifs/" class="tap-target text-link">Voir tous les tarifs</a></p>
+        </div>
+      </section>
+
+      <section class="space-y-4" aria-labelledby="sources-heading">
+        <SectionHeading id="sources-heading" title="Sources" />
+        <ol class="text-sm text-ink-secondary [&>li+li]:mt-3!">
+          <li>
+            Hofmann, S. G., Asnaani, A., Vonk, I. J. J., Sawyer, A. T., & Fang, A. (2012).{" "}<a
+              href="https://doi.org/10.1007/s10608-012-9476-1"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-link"
+              ><span lang="en">The Efficacy of Cognitive Behavioral Therapy: A Review of Meta-analyses</span><span
+                class="sr-only"> (en anglais, nouvel onglet)</span
+              ></a
+            >.{" "}<em lang="en">Cognitive Therapy and Research</em>, 36(5), 427-440.
+          </li>
+          <li>
+            Cuijpers, P., et al. (2023).{" "}<a
+              href="https://doi.org/10.1002/wps.21069"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-link"
+              ><span lang="en"
+                >Cognitive behavior therapy vs. control conditions, other psychotherapies, pharmacotherapies and
+                combined treatment for depression</span
+              ><span class="sr-only"> (en anglais, nouvel onglet)</span></a
+            >.{" "}<em lang="en">World Psychiatry</em>, 22(1), 105-115.
+          </li>
+        </ol>
+      </section>
     </div>
 
-    <div>
-      <SectionHeading class="mb-5" eyebrow="02 — Indications" title="Pour quelles difficultés consulter en TCC ?" />
-      <p>
-        Les TCC ont démontré leur efficacité dans le traitement de nombreuses
-        problématiques psychologiques :
-      </p>
-      <ul class="list-disc ml-6 mt-2">
-        <li>
-          Les troubles anxieux (phobies, trouble panique, anxiété sociale)
-        </li>
-        <li>La dépression</li>
-        <li>Les troubles obsessionnels compulsifs (TOC)</li>
-        <li>
-          Les troubles du sommeil, notamment via la{" "}
-          <a href="/blog/tcc-insomnie/" class="text-link">TCC-I</a> pour l'
-          <a href="/blog/insomnie-chronique/" class="text-link">insomnie chronique</a>
-        </li>
-        <li>Les troubles alimentaires</li>
-        <li>La gestion du stress</li>
-      </ul>
-      <p class="mt-4">
-        Cette approche peut être utilisée seule ou en complément d'autres
-        méthodes. Si vous cherchez plus précisément les approches proposées au
-        cabinet dans ce champ, consultez la page dédiée aux <a
-          href="/tcc-troisieme-vague/"
-          class="text-link">TCC de 3e vague</a
-        >.
-      </p>
-    </div>
+    {/* Sur mobile, le bloc « premier rendez-vous » et le bouton flottant suffisent. */}
+    <aside class="hidden lg:block" aria-labelledby="coordonnees-heading">
+      <CabinetSummaryCard trackingLocation="TCC encadre" />
+    </aside>
+  </div>
 
-    <div>
-      <SectionHeading class="mb-5" eyebrow="03 — 3e vague" title="Lien avec les approches de 3e vague" />
-      <p>
-        Les approches de 3e vague conservent le cadre des TCC tout en accordant
-        plus de place à la pleine conscience, à la relation aux pensées, à la
-        régulation émotionnelle et à la compassion :
-      </p>
-      <ul class="list-disc ml-6 mt-2">
-        <li>
-          <a href="/therapie-acceptation-et-engagement/" class="text-link">ACT</a> :
-          développement de la flexibilité psychologique, acceptation et engagement
-          dans des actions cohérentes avec vos valeurs.
-        </li>
-        <li>
-          <a href="/therapie-pleine-conscience/" class="text-link">MBCT/MBSR</a> :
-          protocoles basés sur la pleine conscience, utiles pour la régulation du
-          stress, des ruminations et des rechutes dépressives.
-        </li>
-        <li>
-          <a href="/therapie-fondee-compassion/" class="text-link">CFT</a> :
-          travail sur l'autocritique, la honte et la capacité à développer une
-          relation à soi plus stable et plus bienveillante.
-        </li>
-      </ul>
-    </div>
-
-    <div>
-      <SectionHeading class="mb-5" eyebrow="04 — Déroulement" title="Comment se déroulent les séances de TCC ?" />
-      <p>
-        La thérapie cognitive et comportementale suit un processus structuré :
-      </p>
-      <h3 class="font-display typo-display-md mb-3 mt-4 text-ink-primary">1. Phase d'évaluation</h3>
-      <p>
-        Les premières séances sont consacrées à l'analyse détaillée de vos
-        difficultés, de leur origine et des facteurs qui les maintiennent. Nous
-        définissons ensemble des objectifs thérapeutiques clairs et mesurables.
-      </p>
-
-      <h3 class="font-display typo-display-md mb-3 mt-4 text-ink-primary">2. Phase de traitement</h3>
-      <p>Les séances suivantes alternent entre :</p>
-      <ul class="list-disc ml-6 mt-2">
-        <li>L'apprentissage de techniques spécifiques</li>
-        <li>Des exercices pratiques en séance</li>
-        <li>Des "tâches à domicile" pour mettre en pratique les acquis</li>
-      </ul>
-
-      <h3 class="font-display typo-display-md mb-3 mt-4 text-ink-primary">3. Phase de consolidation</h3>
-      <p>
-        Les dernières séances visent à renforcer les progrès réalisés et à
-        prévenir les rechutes. La durée totale de la thérapie varie généralement
-        entre 12 et 25 séances, selon les problématiques abordées.
-      </p>
-    </div>
-
-    <div>
-      <SectionHeading class="mb-5" eyebrow="05 — Liens" title="Pages à consulter" />
-      <p>
-        Pour approfondir cette approche et voir comment elle s'intègre dans mon
-        accompagnement, vous pouvez également consulter :
-      </p>
-      <ul class="list-disc ml-6 mt-2">
-        <li>
-          <a href="/blog/insomnie-chronique/" class="text-link"
-            >Insomnie chronique : symptômes et mécanismes</a
-          >
-        </li>
-        <li>
-          <a href="/blog/tcc-insomnie/" class="text-link"
-            >TCC-I : traitement de l'insomnie chronique</a
-          >
-        </li>
-        <li>
-          <a href="/ressources/sommeil-insomnie/" class="text-link"
-            >Ressources sommeil et insomnie</a
-          >
-        </li>
-        <li>
-          <a href="/psychotherapie/" class="text-link"
-            >Psychothérapie : cadre général de l'accompagnement</a
-          >
-        </li>
-        <li>
-          <a href="/consulter/" class="text-link"
-            >Quand et pourquoi consulter un psychologue</a
-          >
-        </li>
-      </ul>
-    </div>
-  </section>
+  <div class="lg:hidden">
+    <BookingFab />
+  </div>
 </Layout>
