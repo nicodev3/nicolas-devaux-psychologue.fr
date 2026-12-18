@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { buttonClasses } from './ui/button';
 
 const LINKS = [
-  { href: '/psychotherapie/', label: 'Approche intégrative' },
+  { href: '/psychotherapie/', label: 'Psychothérapie intégrative' },
   { href: '/therapie-cognitive-et-comportementale/', label: 'TCC' },
   { href: '/therapie-acceptation-et-engagement/', label: 'Thérapie ACT' },
   { href: '/tcc-troisieme-vague/', label: 'TCC de 3e vague' },
@@ -67,7 +67,7 @@ function ApproachesDropdown() {
   });
 
   const linkClasses =
-    'font-ui mx-1 block rounded-lg px-3 py-2.5 text-sm text-ink-secondary outline-none transition-colors duration-150 hover:bg-surface-muted hover:text-ink-primary focus-visible:z-10 focus-visible:relative';
+    'font-ui mx-1 block rounded-lg px-3 py-2.5 text-sm text-ink-secondary transition-colors duration-150 hover:bg-surface-muted hover:text-ink-primary focus-visible:bg-surface-muted focus-visible:text-ink-primary focus-visible:-outline-offset-2';
 
   const variants = reduced
     ? {

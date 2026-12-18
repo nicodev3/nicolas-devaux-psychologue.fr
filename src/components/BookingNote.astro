@@ -1,0 +1,13 @@
+---
+import { SESSION_DURATION, SESSION_PRICE } from "../consts";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<p class:list={["font-ui mb-0 text-sm font-medium text-ink-primary", className]}>
+  {SESSION_DURATION} · {SESSION_PRICE} · au cabinet ou en visio
+</p>

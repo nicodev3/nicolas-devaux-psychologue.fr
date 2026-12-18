@@ -45,7 +45,7 @@ L'objectif n'est pas de « se calmer » sur commande. C'est de donner au corps u
 3. Portez l'attention sur l'expiration, un peu plus longue que l'inspiration, pendant une dizaine de souffles. Si une pensée d'alerte arrive (« je devrais vérifier »), notez-la comme une pensée, puis revenez au souffle ou aux pieds.
 4. À la fin, choisissez une seule action suivante, petite et visible : fermer l'onglet, boire un verre d'eau, ou reprendre un paragraphe. Pas la liste entière.
 
-Si la respiration consciente augmente l'angoisse, laissez le souffle de côté et restez sur les pieds et les sons. D'autres exercices d'ancrage, et la limite de ce qu'on peut faire seul, sont décrits dans le guide [pratiquer les TAC en autonomie](/blog/tac-pratique-autonome/).
+Si la respiration consciente augmente l'angoisse, laissez le souffle de côté et restez sur les pieds et les sons.
 
 Répété quelques minutes par jour, cet exercice n'efface pas l'habitude de scanner. Il entraîne le retour, au lieu de laisser l'alerte décider de toute la soirée.
 

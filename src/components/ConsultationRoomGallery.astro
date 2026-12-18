@@ -3,7 +3,8 @@ import { MapPin } from "lucide";
 import { Picture } from "astro:assets";
 import SectionHeading from "./SectionHeading.astro";
 import LucideIcon from "./LucideIcon.astro";
-import cabinet1 from "../assets/cabinet-1.webp";
+import cabinetSalon from "../assets/cabinet-salon.webp";
+import { CABINET_ADDRESS_LINE } from "../consts";
 ---
 
 <section
@@ -14,12 +15,12 @@ import cabinet1 from "../assets/cabinet-1.webp";
   <div class="grid grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16">
     <div class="relative">
       <Picture
-        src={cabinet1}
+        src={cabinetSalon}
         formats={["avif", "webp"]}
         fallbackFormat="webp"
         widths={[480, 720, 960]}
         sizes="(max-width: 767px) 100vw, 50vw"
-        alt="Cabinet Nicolas Devaux à Sceaux — espace de consultation"
+        alt="Cabinet de Nicolas Devaux à Sceaux : deux fauteuils bleus, un canapé et un tapis"
         loading="lazy"
         decoding="async"
         pictureAttributes={{ class: "block overflow-hidden rounded-xl shadow-xl" }}
@@ -35,18 +36,20 @@ import cabinet1 from "../assets/cabinet-1.webp";
         id="cabinet-gallery-heading"
       />
       <p class="typo-body-lg mb-6 text-ink-secondary">
-        Un espace simple et calme, pensé pour échanger en toute confidentialité. Adresse, accès RER et
-        communes desservies sont détaillés sur la page psychologue à Sceaux.
+        Un espace simple et calme, pensé pour échanger en toute confidentialité.
       </p>
-      <div class="mb-8 flex items-center gap-4 text-ink-primary">
-        <LucideIcon icon={MapPin} size="lg" class="text-ink-primary" />
-        <span>Sceaux — Accès RER B</span>
+      <div class="mb-8 flex items-start gap-4 text-ink-primary">
+        <LucideIcon icon={MapPin} size="lg" class="shrink-0 text-ink-primary" />
+        <p class="mb-0">
+          {CABINET_ADDRESS_LINE}<br />
+          <span class="text-ink-secondary">Accès RER B</span>
+        </p>
       </div>
       <a
         href="/psychologue-sceaux/"
         class="tap-target border-b border-ink-primary pb-1 font-bold text-ink-primary transition-opacity hover:opacity-70"
       >
-        Psychologue à Sceaux — accès au cabinet →
+        Cabinet à Sceaux
       </a>
     </div>
   </div>

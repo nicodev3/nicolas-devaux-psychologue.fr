@@ -9,11 +9,13 @@ import {
   OPENING_SATURDAY_LABEL,
   OPENING_WEEKDAYS_HOURS,
   OPENING_WEEKDAYS_LABEL,
+  SESSION_DURATION,
+  SESSION_PRICE,
 } from "../consts";
 
 const tariffs = [
-  { label: "Consultation individuelle", duration: "45 min", price: "80€" },
-  { label: "Consultation en visio", duration: "45 min", price: "80€" },
+  { label: "Consultation individuelle", duration: SESSION_DURATION, price: SESSION_PRICE },
+  { label: "Consultation en visio", duration: SESSION_DURATION, price: SESSION_PRICE },
 ] as const;
 ---
 

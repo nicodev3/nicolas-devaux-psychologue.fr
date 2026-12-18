@@ -244,8 +244,8 @@ const resolvedHeroImage = heroImage as ImageMetadata | undefined;
                 <h1 class="font-display typo-h1 mb-6 text-pretty text-ink-primary md:mb-8">
                   {formattedTitle}
                 </h1>
-                {description && (
-                  <p class="typo-body-lg max-w-2xl text-pretty text-ink-secondary">{description}</p>
+                {(lede ?? description) && (
+                  <p class="typo-body-lg max-w-2xl text-pretty text-ink-secondary">{lede ?? description}</p>
                 )}
               </header>
             )}

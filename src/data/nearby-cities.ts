@@ -44,10 +44,10 @@ export const NEARBY_CITIES_PAGES: NearbyCity[] = [
     nearLabel: "du Plessis-Robinson",
     seoTitle: "Psychologue près du Plessis-Robinson | Nicolas Devaux",
     description:
-      "Psychologue clinicien à Sceaux, voisin du Plessis-Robinson : cabinet rue Houdan, à quelques minutes de la gare RER B Robinson. Adultes et adolescents.",
+      "Psychologue clinicien à Sceaux, voisin du Plessis-Robinson : cabinet rue Houdan, à quelques minutes de la gare RER B Robinson. Cabinet et visio.",
     lede: "Le cabinet est à Sceaux, à quelques minutes à pied de la gare de Robinson : une adresse proche pour consulter quand on habite Le Plessis-Robinson.",
     intro:
-      "Le Plessis-Robinson et Sceaux sont deux communes voisines, reliées par la gare RER B de Robinson, terminus de la branche, située à Sceaux tout près du Plessis-Robinson. Le cabinet accueille des patients venant du Plessis-Robinson pour un suivi individuel d'adulte ou d'adolescent.",
+      "Le Plessis-Robinson et Sceaux sont deux communes voisines, reliées par la gare RER B de Robinson, terminus de la branche, située à Sceaux tout près du Plessis-Robinson. Le cabinet accueille des patients venant du Plessis-Robinson pour un suivi individuel.",
     access: [
       {
         label: "En RER B",
@@ -79,10 +79,10 @@ export const NEARBY_CITIES_PAGES: NearbyCity[] = [
     nearLabel: "de Bourg-la-Reine",
     seoTitle: "Psychologue près de Bourg-la-Reine | Nicolas Devaux",
     description:
-      "Psychologue clinicien à Sceaux, voisin de Bourg-la-Reine : une station de RER B depuis la gare de Bourg-la-Reine. Adultes et adolescents.",
+      "Psychologue clinicien à Sceaux, voisin de Bourg-la-Reine : une station de RER B depuis la gare de Bourg-la-Reine. Cabinet et visio.",
     lede: "Le cabinet est à Sceaux, à une station de RER B de Bourg-la-Reine : une adresse proche pour consulter un psychologue.",
     intro:
-      "Bourg-la-Reine et Sceaux sont limitrophes, et la gare de Bourg-la-Reine est le point où le RER B se divise vers Robinson et vers Saint-Rémy-lès-Chevreuse. Depuis Bourg-la-Reine, le cabinet est donc à une station de RER, ou accessible à pied selon votre quartier. Il accueille des patients de Bourg-la-Reine pour un suivi individuel d'adulte ou d'adolescent.",
+      "Bourg-la-Reine et Sceaux sont limitrophes, et la gare de Bourg-la-Reine est le point où le RER B se divise vers Robinson et vers Saint-Rémy-lès-Chevreuse. Depuis Bourg-la-Reine, le cabinet est donc à une station de RER, ou accessible à pied selon votre quartier. Il accueille des patients de Bourg-la-Reine pour un suivi individuel.",
     access: [
       {
         label: "En RER B",
@@ -114,10 +114,10 @@ export const NEARBY_CITIES_PAGES: NearbyCity[] = [
     nearLabel: "de Châtenay-Malabry",
     seoTitle: "Psychologue près de Châtenay-Malabry | Nicolas Devaux",
     description:
-      "Psychologue clinicien à Sceaux, voisin de Châtenay-Malabry : cabinet rue Houdan, accessible en bus ou en voiture. Adultes et adolescents.",
+      "Psychologue clinicien à Sceaux, voisin de Châtenay-Malabry : cabinet rue Houdan, accessible en bus ou en voiture. Cabinet et visio.",
     lede: "Le cabinet est à Sceaux, commune voisine de Châtenay-Malabry : une adresse proche pour consulter un psychologue.",
     intro:
-      "Châtenay-Malabry et Sceaux sont limitrophes. Le cabinet, situé dans le centre-ville de Sceaux, se rejoint en bus, en voiture ou par la gare RER B de Robinson. Il accueille des patients de Châtenay-Malabry pour un suivi individuel d'adulte ou d'adolescent.",
+      "Châtenay-Malabry et Sceaux sont limitrophes. Le cabinet, situé dans le centre-ville de Sceaux, se rejoint en bus, en voiture ou par la gare RER B de Robinson. Il accueille des patients de Châtenay-Malabry pour un suivi individuel.",
     access: [
       {
         label: "En bus",

@@ -4,7 +4,7 @@
 
 ## Cabinet et prise de rendez-vous
 
-Nicolas Devaux reçoit au 63 rue Houdan, 92330 Sceaux, pour des consultations destinées aux adultes et aux adolescents. Des consultations de couple sont également possibles. Les consultations ont lieu au cabinet ou, lorsque la situation s'y prête, en visioconférence.
+Nicolas Devaux reçoit au 63 rue Houdan, 92330 Sceaux, pour des consultations individuelles. Des consultations de couple sont également possibles. Les consultations ont lieu au cabinet ou, lorsque la situation s'y prête, en visioconférence.
 
 - Horaires : lundi et mardi de 8 h à 19 h ; vendredi de 14 h à 18 h ; un samedi matin sur deux.
 - Accès : centre-ville de Sceaux, à proximité des gares RER B Robinson et Sceaux ; parking Penthièvre à proximité.
@@ -54,7 +54,6 @@ Les thérapies cognitives et comportementales (TCC), l'ACT, les pratiques de ple
 
 - [Thérapie cognitive et comportementale](https://nicolas-devaux-psychologue.fr/therapie-cognitive-et-comportementale/)
 - [Thérapie d'acceptation et d'engagement (ACT)](https://nicolas-devaux-psychologue.fr/therapie-acceptation-et-engagement/)
-- [Techniques d'activation de la conscience](https://nicolas-devaux-psychologue.fr/techniques-activation-conscience/)
 - [TCC de troisième vague](https://nicolas-devaux-psychologue.fr/tcc-troisieme-vague/)
 - [Thérapie fondée sur la compassion](https://nicolas-devaux-psychologue.fr/therapie-fondee-compassion/)
 

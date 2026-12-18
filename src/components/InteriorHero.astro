@@ -38,6 +38,7 @@ const heroText = lede ?? description;
   class="relative flex min-h-[420px] items-end overflow-hidden md:min-h-[560px] lg:min-h-[640px]"
   aria-labelledby="interior-hero-heading"
 >
+  {/* « ! » : la règle globale img { height: auto; border-radius } est hors layer et bat les utilitaires. */}
   <div class="absolute inset-0 z-0">
     <Picture
       src={image}
@@ -50,7 +51,8 @@ const heroText = lede ?? description;
       loading="eager"
       decoding="async"
       fetchpriority="high"
-      class="h-full w-full object-cover object-center"
+      pictureAttributes={{ class: "block h-full w-full" }}
+      class="h-full! w-full rounded-none! object-cover object-center"
     />
     <div class="absolute inset-0 bg-brand/15" aria-hidden="true"></div>
     <div
