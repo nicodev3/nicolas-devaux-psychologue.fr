@@ -3,7 +3,7 @@ title: "Dermatillomanie : comprendre et réduire le grattage de la peau"
 seoTitle: "Dermatillomanie : comprendre et agir | Nicolas Devaux"
 description: "Dermatillomanie : comprendre le grattage compulsif, ses déclencheurs et les pistes de traitement par l'ACT et l'inversion d'habitude."
 pubDate: "Sep 30 2026"
-heroImage: "../../assets/blog/dermatillomanie-traitement-comment-arreter-square.jpg"
+heroImage: "../../assets/blog/dermatillomanie-traitement-comment-arreter-square.webp"
 tags: ["act", "pleine-conscience", "therapies"]
 ---
 

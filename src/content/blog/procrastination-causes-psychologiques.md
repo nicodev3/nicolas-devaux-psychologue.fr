@@ -3,7 +3,7 @@ title: "Procrastination : les causes psychologiques souvent ignorées"
 seoTitle: "Procrastination : causes psychologiques et solutions"
 description: "Procrastination et causes psychologiques : comprendre l'évitement émotionnel et découvrir des exercices ACT concrets pour commencer autrement."
 pubDate: "Sep 30 2026"
-heroImage: "../../assets/blog/procrastination-causes-psychologiques-square.jpg"
+heroImage: "../../assets/blog/procrastination-causes-psychologiques-square.webp"
 tags: ["etudiants", "act", "pleine-conscience"]
 ---
 

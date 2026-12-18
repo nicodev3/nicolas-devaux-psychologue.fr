@@ -3,8 +3,7 @@ title: "Je ne code plus, je relis : quand l'IA touche au sens du métier de dév
 seoTitle: "IA et développeurs : quand le métier perd son sens"
 description: "« Je ne code plus, je relis. » Perte de sens, identité professionnelle bousculée, anxiété : ce que l'IA change chez les développeurs, et des pistes ACT pour retrouver ce qui compte."
 pubDate: "Dec 18 2026"
-# heroImage à fournir avant publication : déposer l'image dans src/assets/blog/ puis décommenter la ligne suivante.
-# heroImage: "../../assets/blog/developpeurs-ia-sens-du-metier.webp"
+heroImage: "../../assets/blog/developpeurs-ia-sens-du-metier.webp"
 tags: ["act", "therapies"]
 ---
 
@@ -136,11 +135,6 @@ Un accompagnement peut être utile lorsque la perte de sens s'installe, que le t
 Une baisse durable de l'humeur, une perte d'intérêt pour ce qui comptait, un épuisement marqué ou des idées noires nécessitent une attention particulière. En cas de danger immédiat ou de risque de passage à l'acte, contactez les urgences au 15 ou au 112, ou le 3114, numéro national de prévention du suicide accessible en France.
 
 Un psychologue pourra vous aider à comprendre ce qui, dans votre situation, relève de la peur de perdre votre emploi, de la perte de sens, de la surcharge ou d'un doute sur votre légitimité. Si vous le souhaitez, le [CompACT](/outils/compact/) peut servir d'outil de réflexion sur la flexibilité psychologique, sans constituer un diagnostic. Cet article ne remplace pas une consultation. Vous pouvez consulter les informations pratiques pour [prendre rendez-vous](/consulter/).
-
-## Programme de psychoéducation
-
-> **[MARQUE-PAGE — programme à créer]**  
-> Cette section accueillera une présentation sobre du futur programme de psychoéducation, fondé sur les thérapies cognitives et comportementales et plus particulièrement sur l'ACT, destiné aux développeurs et aux personnes qui vivent de l'anxiété avec l'arrivée de l'IA : public concerné, objectifs, modules, durée indicative, modalités d'utilisation, données enregistrées et limites. Le programme devra être présenté comme un support d'apprentissage et non comme un traitement ou une garantie de résultat. Il ne remplacera pas une évaluation médicale ou psychologique.
 
 ## Questions fréquentes
 

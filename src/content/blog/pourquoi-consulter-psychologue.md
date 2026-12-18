@@ -25,7 +25,7 @@ On consulte seul, à deux, en famille ou en couple. Voici un panel non exhaustif
 
 
 
-![angoisses](../../assets/blog/angoisse.png)
+![angoisses](../../assets/blog/angoisse.webp)
 
 
 
@@ -37,7 +37,7 @@ Angoisse diffuse, troubles anxieux, attaques de panique, l'angoisse gâche votre
 
 
 
-![depression](../../assets/blog/depression.png)
+![depression](../../assets/blog/depression.webp)
 
 
 
@@ -49,7 +49,7 @@ Troubles du sommeil, irritabilité, manifestations psychosomatiques, et si vous 
 
 
 
-![phobies](../../assets/blog/peur.png)
+![phobies](../../assets/blog/peur.webp)
 
 
 
@@ -61,7 +61,7 @@ Conduire votre voiture est devenu un enfer ? Vous ne pouvez plus prendre le mét
 
 
 
-![souffrance au travail](../../assets/blog/detresse.png)
+![souffrance au travail](../../assets/blog/detresse.webp)
 
 
 
@@ -73,7 +73,7 @@ Au travail, dans vos relations, ou dans la vie en général, vous vous sentez d�
 
 
 
-![difficultés familiales](../../assets/blog/couple.png)
+![difficultés familiales](../../assets/blog/couple.webp)
 
 
 

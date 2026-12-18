@@ -4,7 +4,7 @@ seoTitle: "Syndrome de l'imposteur : test, signes et causes"
 description: "Syndrome de l'imposteur : test non diagnostique, définition, signes et causes possibles, puis exercices ACT pour agir malgré le doute."
 pubDate: "Sep 30 2026"
 updatedDate: "Sep 30 2026"
-heroImage: "../../assets/blog/syndrome-imposteur-square.jpg"
+heroImage: "../../assets/blog/syndrome-imposteur-square.webp"
 tags: ["etudiants", "act"]
 ---
 
