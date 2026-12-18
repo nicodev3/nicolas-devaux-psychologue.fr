@@ -7,6 +7,8 @@ export default {
     "pleine conscience": "/therapie-pleine-conscience/",
     psychothérapie: "/psychotherapie/",
     psychothérapies: "/psychotherapie/",
+    "psychothérapie intégrative": "/psychotherapie/",
+    "approche intégrative": "/psychotherapie/",
     hypnothérapie: "/blog/hypnotherapie/",
     EMDR: "/therapie-mosaic/",
     MOSAIC: "/therapie-mosaic/",

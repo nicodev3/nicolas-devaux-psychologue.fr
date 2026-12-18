@@ -28,12 +28,50 @@ const sheetLink =
   "font-ui block rounded-lg px-4 py-3 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-muted hover:text-ink-primary";
 ---
 
+<script is:inline>
+  document.addEventListener("alpine:init", () => {
+    Alpine.data("siteMenu", () => ({
+      open: false,
+      init() {
+        matchMedia("(min-width: 1280px)").addEventListener("change", (e) => {
+          if (e.matches) this.open = false;
+        });
+        this.$watch("open", (isOpen) => {
+          document.documentElement.classList.toggle("overflow-hidden", isOpen);
+          if (isOpen) this.focusPanel();
+          else this.$refs.toggle.focus();
+        });
+      },
+      /* Le panneau n'est affiché qu'après quelques images : on attend qu'il puisse recevoir le focus. */
+      focusPanel(tries = 20) {
+        if (!this.open) return;
+        this.$refs.close.focus();
+        if (document.activeElement !== this.$refs.close && tries > 0) {
+          setTimeout(() => this.focusPanel(tries - 1), 16);
+        }
+      },
+      /* Tab reste dans le menu tant qu'il est ouvert. */
+      trapFocus(e) {
+        const items = [...this.$refs.panel.querySelectorAll("a[href], button:not(:disabled)")];
+        const first = items[0];
+        const last = items[items.length - 1];
+        const current = document.activeElement;
+        if (e.shiftKey && (current === first || current === this.$refs.panel)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && current === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      },
+    }));
+  });
+</script>
+
 <header
   class="sticky top-0 z-60 border-none bg-surface-page/95 transition-shadow duration-300"
   data-site-header
-  x-data="{ open: false }"
-  x-init="matchMedia('(min-width: 1280px)').addEventListener('change', (e) => { if (e.matches) open = false })"
-  x-effect="document.documentElement.classList.toggle('overflow-hidden', open)"
+  x-data="siteMenu()"
   @keydown.escape.window="open = false"
 >
   <nav
@@ -42,7 +80,7 @@ const sheetLink =
   >
     <a
       href="/"
-      class="font-display shrink-0 text-xl leading-none tracking-tight text-ink-primary 2xl:text-[1.75rem]"
+      class="tap-target font-display shrink-0 text-xl leading-none tracking-tight text-ink-primary 2xl:text-[1.75rem]"
     >
       Nicolas Devaux
     </a>
@@ -66,6 +104,7 @@ const sheetLink =
     <button
       type="button"
       class={burgerBtn}
+      x-ref="toggle"
       x-on:click="open = !open"
       :aria-label="open ? 'Fermer le menu' : 'Ouvrir le menu'"
       :aria-expanded="open"
@@ -102,6 +141,8 @@ const sheetLink =
       aria-modal="true"
       aria-label="Menu du site"
       tabindex="-1"
+      x-ref="panel"
+      @keydown.tab="trapFocus($event)"
       x-show="open"
       x-cloak
       x-transition:enter="transition-transform duration-300 nav-sheet-ease"
@@ -120,8 +161,9 @@ const sheetLink =
           class={buttonClasses({
             variant: "ghost",
             size: "sm",
-            className: "min-h-9! text-ink-secondary hover:text-ink-primary",
+            className: "min-h-11! text-ink-secondary hover:text-ink-primary",
           })}
+          x-ref="close"
           x-on:click="open = false"
         >
           Fermer
@@ -130,19 +172,19 @@ const sheetLink =
 
       <div class="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-y-contain p-3 pb-10">
         <HeaderLink class={sheetLink} href="/psychotherapie/" x-on:click="open = false"
-          >Vue d’ensemble — Approches</HeaderLink
+          >Approche intégrative</HeaderLink
         >
-        <HeaderLink class={sheetLink} href="/therapie-mosaic/" x-on:click="open = false"
-          >Thérapie MOSAIC</HeaderLink
+        <HeaderLink class={sheetLink} href="/therapie-cognitive-et-comportementale/" x-on:click="open = false"
+          >TCC</HeaderLink
         >
-        <HeaderLink class={sheetLink} href="/therapie-couple/" x-on:click="open = false"
-          >Thérapie de couple</HeaderLink
-        >
-        <HeaderLink class={sheetLink} href="/psychologue-en-ligne/" x-on:click="open = false"
-          >Consultations en ligne</HeaderLink
+        <HeaderLink class={sheetLink} href="/therapie-acceptation-et-engagement/" x-on:click="open = false"
+          >Thérapie ACT</HeaderLink
         >
         <HeaderLink class={sheetLink} href="/tcc-troisieme-vague/" x-on:click="open = false"
           >TCC de 3e vague</HeaderLink
+        >
+        <HeaderLink class={sheetLink} href="/psychologue-en-ligne/" x-on:click="open = false"
+          >Consultations en ligne</HeaderLink
         >
         <div class="my-2 h-px bg-border-subtle" aria-hidden="true"></div>
         <HeaderLink class={sheetLink} href="/psychologue-sceaux/" x-on:click="open = false"

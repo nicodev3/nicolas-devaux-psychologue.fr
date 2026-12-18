@@ -3,17 +3,23 @@ import SectionHeading from "./SectionHeading.astro";
 import { OPENING_HOURS_TEXT } from "../consts";
 import { BOOKING_SENTENCE } from "../data/consultation-availability";
 
+/** Même phrase qu'ailleurs, avec un lien vers le module de réservation intégré à la page Consulter. */
+const bookingSentenceHtml = BOOKING_SENTENCE.replace(
+  "en ligne",
+  '<a href="/consulter/#prendre-rendez-vous" class="text-link">en ligne</a>',
+);
+
 const faqs = [
   {
     id: "faq-1",
     question: "Comment prendre rendez-vous ?",
-    answerHtml: `${BOOKING_SENTENCE} Les consultations ont lieu uniquement sur rendez-vous, ${OPENING_HOURS_TEXT}.`,
+    answerHtml: `${bookingSentenceHtml} Les consultations ont lieu uniquement sur rendez-vous, ${OPENING_HOURS_TEXT}.`,
   },
   {
     id: "faq-2",
     question: "Quelle est la durée d'une séance ?",
     answerHtml:
-      "Les consultations individuelles et les consultations vidéo durent <strong>45 minutes</strong>. Les consultations de couple et les séances MOSAIC durent <strong>1 heure</strong>.",
+      'Les consultations individuelles durent <strong>45 minutes</strong>, au cabinet comme en visio. Certaines consultations spécifiques durent 1 heure : le détail figure sur la page <a href="/tarifs/" class="text-link">Tarifs</a>.',
   },
   {
     id: "faq-3",
@@ -46,7 +52,7 @@ const faqs = [
     <div class="mb-12 text-center md:mb-16">
       <SectionHeading
         class="mb-0 [&_.section-heading-group]:items-center"
-        eyebrow="03 — FAQ"
+        eyebrow="04 — FAQ"
         title="Questions fréquentes"
         id="faq-heading"
       />
@@ -55,34 +61,34 @@ const faqs = [
     <div class="space-y-4">
       {
         faqs.map((faq) => (
-          <article
-            class="overflow-hidden rounded-lg bg-surface-raised p-6 shadow-sm transition-all duration-300"
-          >
-            <button
-              type="button"
-              class="flex w-full cursor-pointer items-center justify-between gap-4 text-start"
-              @click={`openId = openId === '${faq.id}' ? null : '${faq.id}'`}
-              :aria-expanded={`openId === '${faq.id}'`}
-              aria-controls={`${faq.id}-content`}
-              id={`${faq.id}-toggle`}
-            >
-              <h3 class="font-display text-lg text-ink-primary">{faq.question}</h3>
-              <svg
-                class="h-5 w-5 shrink-0 text-ink-tertiary transition-transform duration-300"
-                :class={`openId === '${faq.id}' && 'rotate-180'`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
+          <article class="rounded-lg bg-surface-raised shadow-sm">
+            <h3 class="font-display m-0 text-lg text-ink-primary">
+              <button
+                type="button"
+                class="flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg p-6 text-start"
+                @click={`openId = openId === '${faq.id}' ? null : '${faq.id}'`}
+                :aria-expanded={`openId === '${faq.id}'`}
+                aria-controls={`${faq.id}-content`}
+                id={`${faq.id}-toggle`}
               >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.5"
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </button>
+                <span>{faq.question}</span>
+                <svg
+                  class="h-5 w-5 shrink-0 text-ink-tertiary transition-transform duration-300"
+                  :class={`openId === '${faq.id}' && 'rotate-180'`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+            </h3>
             <div
               id={`${faq.id}-content`}
               role="region"
@@ -95,7 +101,7 @@ const faqs = [
               x-transition:leave-start="opacity-100"
               x-transition:leave-end="opacity-0"
             >
-              <div class="pt-4">
+              <div class="px-6 pb-6">
                 <p class="typo-body mb-0 text-ink-secondary" set:html={faq.answerHtml} />
               </div>
             </div>
@@ -107,7 +113,7 @@ const faqs = [
     <div class="mt-8 text-center">
       <a
         href="/consulter/"
-        class="border-b border-ink-primary font-ui text-sm font-medium tracking-wide text-ink-primary transition-opacity hover:opacity-70"
+        class="tap-target border-b border-ink-primary font-ui text-sm font-medium tracking-wide text-ink-primary transition-opacity hover:opacity-70"
       >
         Voir modalités →
       </a>

@@ -1,0 +1,48 @@
+---
+import BookingLink from "./BookingLink.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+const steps = [
+  "Vous expliquez vos difficultés.",
+  "Nous analysons ensemble les pistes possibles.",
+  "Je vous propose un travail adapté à votre situation.",
+] as const;
+---
+
+<section
+  id="premiere-seance"
+  class="py-16 md:py-[7.5rem]"
+  aria-labelledby="premiere-seance-heading"
+>
+  <div class="grid grid-cols-1 gap-y-8 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-16">
+    <div>
+      <SectionHeading
+        class="mb-6"
+        eyebrow="02 — Rencontre"
+        title="Comment se passe la première séance ?"
+        id="premiere-seance-heading"
+      />
+      <p class="typo-body-lg mb-0 max-w-md text-ink-secondary">
+        Je reçois des personnes pour des motifs très divers.
+      </p>
+    </div>
+
+    <ol class="md:col-start-2 md:row-span-2 md:row-start-1 md:self-center" role="list">
+      {
+        steps.map((step, i) => (
+          <li class="flex items-baseline gap-5 border-b border-border-strong py-5 first:pt-0 last:border-b-0 last:pb-0">
+            <span class="font-display w-5 shrink-0 text-[1.75rem] leading-none text-ink-secondary" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span class="typo-body-lg text-ink-primary">{step}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    {/* data-booking-fab-hide : le bouton flottant s'efface tant que celui-ci est à l'écran. */}
+    <div data-booking-fab-hide>
+      <BookingLink location="Première séance" size="lg">Prendre rendez-vous</BookingLink>
+    </div>
+  </div>
+</section>

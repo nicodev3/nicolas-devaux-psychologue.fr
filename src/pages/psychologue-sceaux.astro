@@ -30,7 +30,7 @@ const title = "Psychologue à Sceaux";
 /** Title ≤ 60 car. — requête principale « psychologue sceaux ». */
 const seoTitle = "Psychologue Sceaux (92330) | Nicolas Devaux";
 const description =
-  "Psychologue à Sceaux (92330), approche intégrative (TCC, thérapies brèves) : cabinet rue Houdan, proche RER Robinson. Adultes, adolescents, couples.";
+  "Psychologue à Sceaux (92330), psychothérapie intégrative (TCC, ACT) : cabinet rue Houdan, proche RER Robinson. Adultes et adolescents.";
 /** Accroche visible du hero : la meta description reste réservée aux moteurs de recherche. */
 const lede = "Un cabinet calme au cœur de Sceaux, à quelques minutes à pied des gares RER B Robinson et Sceaux.";
 
@@ -100,7 +100,7 @@ const secondaryCtaClasses = buttonClasses({
     <header class="space-y-6 lg:col-start-1 lg:row-start-1">
       <p class="typo-body-lg text-ink-secondary">
         Je suis <a href="/nicolas-devaux-psychologue/" class="text-link">Nicolas Devaux</a>, psychologue clinicien. Je
-        reçois les adultes, les adolescents et les couples au {CABINET_ADDRESS_LINE}, ainsi qu'en visioconférence
+        reçois les adultes et les adolescents au {CABINET_ADDRESS_LINE}, ainsi qu'en visioconférence
         selon la situation.
       </p>
       {BOOKING_FOR_EXISTING_PATIENTS_ONLY && !CONSULTATION_AVAILABILITY.isFull && (
@@ -123,24 +123,23 @@ const secondaryCtaClasses = buttonClasses({
             et des outils concrets à mettre en pratique entre les séances.
           </li>
           <li>
+            <strong>Évitement, épuisement et burn-out</strong>, avec la{" "}
+            <a href="/therapie-acceptation-et-engagement/" class="text-link">thérapie d'acceptation et d'engagement (ACT)</a>.
+          </li>
+          <li>
             <strong>Insomnie et troubles du sommeil</strong>, notamment avec la{" "}
             <a href="/blog/tcc-insomnie/" class="text-link">TCC de l'insomnie</a>.
           </li>
           <li>
-            <strong>Souvenirs douloureux et vécus traumatiques</strong>, avec la{" "}
+            <strong>Souvenirs douloureux et vécus traumatiques</strong>, avec, selon l'évaluation, la{" "}
             <a href="/therapie-mosaic/" class="text-link">thérapie MOSAIC</a>.
-          </li>
-          <li>
-            <strong>Conflits, crises et difficultés de communication dans le couple</strong>, en{" "}
-            <a href="/therapie-couple/" class="text-link">thérapie de couple</a>.
           </li>
         </ul>
         <p>
-          Plus largement, je propose une <a href="/psychotherapie/" class="text-link">psychothérapie individuelle</a>{" "}
-          adaptée à votre situation, à votre rythme et à vos objectifs. Mon approche est intégrative : les thérapies
-          cognitives et comportementales, y compris celles de{" "}
-          <a href="/tcc-troisieme-vague/" class="text-link">troisième vague</a>, associées aux thérapies brèves et
-          solutionnistes, selon ce dont vous avez besoin.
+          Plus largement, je propose une <a href="/psychotherapie/" class="text-link">psychothérapie intégrative</a>{" "}
+          adaptée à votre situation, à votre rythme et à vos objectifs. Elle s'appuie sur les thérapies cognitives et
+          comportementales et sur l'ACT, associées aux thérapies brèves et solutionnistes, selon ce dont vous avez
+          besoin.
         </p>
       </section>
 

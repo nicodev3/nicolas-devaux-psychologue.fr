@@ -3,7 +3,7 @@
 
 export const SITE_NAME = "Nicolas Devaux, psychologue clinicien";
 export const SITE_TITLE =
-  "Nicolas Devaux | Psychologue clinicien, TCC et thérapies";
+  "Nicolas Devaux | Psychologue clinicien, TCC et ACT";
 
 /** Adresse complète du cabinet (une ligne). */
 export const CABINET_ADDRESS_LINE = "63 rue Houdan, 92330 Sceaux";
@@ -32,7 +32,7 @@ export const SERVED_CITIES_LABEL =
 
 /** Meta homepage — marque + approches (le local SEO est sur /psychologue-sceaux/). */
 export const SITE_DESCRIPTION =
-  "Nicolas Devaux, psychologue clinicien : consultations pour adultes, adolescents et couples, en cabinet ou en visio. TCC, MOSAIC et thérapie de couple.";
+  "Nicolas Devaux, psychologue clinicien : psychothérapie intégrative (TCC et ACT) pour adultes et adolescents, en cabinet ou en visio.";
 
 /** URL unique « Prendre rendez-vous » (réservation en ligne Perfactive). */
 export const BOOKING_URL = "https://perfactive.fr/nicolas-devaux/book";

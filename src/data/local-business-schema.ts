@@ -62,14 +62,15 @@ export function buildLocalBusinessSchema() {
       { "@type": "AdministrativeArea", name: "Hauts-de-Seine" },
     ],
     knowsAbout: [
-      "Thérapie MOSAIC",
+      "Psychothérapie intégrative",
       "Thérapie cognitive et comportementale (TCC)",
       "Thérapie d'acceptation et d'engagement (ACT)",
       "Pleine conscience (MBCT, MBSR)",
       "Psychologie clinique",
-      "Thérapie de couple",
       "Gestion de l'anxiété",
       "Stress post-traumatique",
+      "Thérapie MOSAIC",
+      "Thérapie de couple",
     ],
     identifier: [
       {
@@ -122,6 +123,14 @@ export function buildLocalBusinessSchema() {
       },
       {
         "@type": "Offer",
+        name: "Consultation en visioconférence",
+        price: 80,
+        priceCurrency: "EUR",
+        url: "https://nicolas-devaux-psychologue.fr/tarifs/",
+        availability: "https://schema.org/InStock",
+      },
+      {
+        "@type": "Offer",
         name: "Séance MOSAIC",
         price: 90,
         priceCurrency: "EUR",
@@ -132,14 +141,6 @@ export function buildLocalBusinessSchema() {
         "@type": "Offer",
         name: "Consultation de couple",
         price: 110,
-        priceCurrency: "EUR",
-        url: "https://nicolas-devaux-psychologue.fr/tarifs/",
-        availability: "https://schema.org/InStock",
-      },
-      {
-        "@type": "Offer",
-        name: "Consultation en visioconférence",
-        price: 80,
         priceCurrency: "EUR",
         url: "https://nicolas-devaux-psychologue.fr/tarifs/",
         availability: "https://schema.org/InStock",

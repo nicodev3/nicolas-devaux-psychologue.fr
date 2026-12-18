@@ -1,4 +1,5 @@
 ---
+import BookingLink from "./BookingLink.astro";
 import SectionHeading from "./SectionHeading.astro";
 import {
   OPENING_APPOINTMENT_NOTE,
@@ -12,8 +13,7 @@ import {
 
 const tariffs = [
   { label: "Consultation individuelle", duration: "45 min", price: "80€" },
-  { label: "Consultation MOSAIC", duration: "1 h", price: "90€" },
-  { label: "Consultation de couple", duration: "1 h", price: "110€" },
+  { label: "Consultation en visio", duration: "45 min", price: "80€" },
 ] as const;
 ---
 
@@ -24,11 +24,12 @@ const tariffs = [
 >
   <div class="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
     <div>
-      <SectionHeading class="mb-8" eyebrow="04 — Pratique" id="horaires-tarifs-heading">
-        <a href="/tarifs/" class="text-inherit no-underline transition-opacity hover:opacity-70">
-          Horaires et tarifs
-        </a>
-      </SectionHeading>
+      <SectionHeading
+        class="mb-8"
+        eyebrow="05 — Pratique"
+        title="Horaires et tarifs"
+        id="horaires-tarifs-heading"
+      />
 
       <div class="space-y-6">
         <div class="rounded-lg bg-surface-muted p-6">
@@ -73,9 +74,9 @@ const tariffs = [
       </h3>
       {
         tariffs.map(({ label, duration, price }) => (
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-border-strong p-6 transition-colors hover:bg-surface-muted">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-border-strong p-6">
             <div class="min-w-0 flex-[1_1_10rem]">
-              <h4 class="typo-body-lg mb-0 font-bold text-ink-primary">{label}</h4>
+              <h4 class="typo-body-lg mb-0 text-ink-primary">{label}</h4>
               <span class="text-sm text-ink-secondary">{duration}</span>
             </div>
             <span class="font-display text-[1.75rem] leading-none text-ink-primary tabular-nums">
@@ -84,6 +85,15 @@ const tariffs = [
           </div>
         ))
       }
+      <p class="mt-6 px-6 text-sm text-ink-secondary">
+        <a href="/tarifs/" class="tap-target text-link">Voir tous les tarifs</a>
+      </p>
+      {/* Le bouton flottant se masque sur cette section : elle doit garder son propre bouton. */}
+      <div class="px-6 pt-2">
+        <BookingLink location="Horaires et tarifs" size="lg" class="w-full justify-center sm:w-auto">
+          Prendre rendez-vous
+        </BookingLink>
+      </div>
     </div>
   </div>
 </section>

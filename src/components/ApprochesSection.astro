@@ -1,32 +1,36 @@
 ---
-import { Sparkles, Users, Activity, Video } from "lucide";
+import { Layers, Activity, Compass, Video } from "lucide";
 import SectionHeading from "./SectionHeading.astro";
 import LucideIcon from "./LucideIcon.astro";
 import { applyFrenchTypography } from "../utils/frenchTypography.js";
 
-const featured = {
-  url: "/therapie-mosaic/",
-  title: "Thérapie MOSAIC",
-  content:
-    "La thérapie MOSAIC, une approche dérivée de l'EMDR, aide à retraiter les souvenirs douloureux et les vécus traumatiques. Séances au cabinet à Sceaux ou en visioconférence, selon la situation.",
-  icon: Sparkles,
-};
-
-const couple = {
-  url: "/therapie-couple/",
-  title: "Thérapie de couple",
-  content:
-    "Des consultations de couple pour travailler les conflits répétés, les difficultés de communication, les crises et l'éloignement, en s'appuyant sur les approches ACT et IBCT.",
-  icon: Users,
-};
-
 const cards = [
   {
-    url: "/tcc-troisieme-vague/",
+    url: "/psychotherapie/",
+    title: "Psychothérapie intégrative",
+    content:
+      "Un accompagnement qui part de votre situation plutôt que d'une méthode unique. Il associe un travail de compréhension et des outils concrets, issus des thérapies cognitives et comportementales et de l'ACT.",
+    icon: Layers,
+    featured: true,
+    class: "bg-surface-raised md:col-span-2",
+  },
+  {
+    url: "/therapie-cognitive-et-comportementale/",
     title: "Thérapies cognitives et comportementales (TCC)",
     content:
-      "Certaines approches TCC de 3e vague comme l'ACT et la CFT proposent des outils concrets pour travailler l'anxiété, les ruminations, le stress, l'autocritique ou l'évitement.",
+      "Une méthode structurée pour repérer les pensées et les comportements qui entretiennent l'anxiété, le stress ou l'insomnie, et les faire évoluer pas à pas.",
     icon: Activity,
+    featured: false,
+    class: "bg-surface-accent",
+  },
+  {
+    url: "/therapie-acceptation-et-engagement/",
+    title: "Thérapie d'acceptation et d'engagement (ACT)",
+    content:
+      "Pour sortir de la lutte contre ses pensées et ses émotions, et réengager ses actions vers ce qui compte vraiment pour soi.",
+    icon: Compass,
+    featured: false,
+    class: "bg-brand/5",
   },
   {
     url: "/psychologue-en-ligne/",
@@ -34,6 +38,9 @@ const cards = [
     content:
       "Des consultations en visioconférence, dans le même cadre de confidentialité qu'au cabinet, pour les personnes éloignées de Sceaux ou qui préfèrent ce format.",
     icon: Video,
+    featured: false,
+    /* Dernière carte élargie, en miroir de la première rangée. */
+    class: "bg-brand/5 md:col-span-2",
   },
 ] as const;
 ---
@@ -48,69 +55,45 @@ const cards = [
       <SectionHeading
         class="mb-4 md:mb-6 [&_.section-heading-group]:items-center"
         eyebrow="01 — Consultations"
-        title="Des consultations et des approches adaptées à votre situation"
+        title="Une approche intégrative, adaptée à votre situation"
         id="approches-heading"
       />
       <p class="typo-body text-ink-secondary">
-        Je propose plusieurs types de consultations : thérapie individuelle, thérapie MOSAIC, thérapie
-        de couple et consultations en ligne.
+        Les thérapies cognitives et comportementales et l'ACT forment le socle de mon travail. Nous
+        choisissons ensemble ce qui convient à votre situation.
       </p>
     </div>
 
     <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-      <div
-        class="group rounded-xl bg-surface-raised p-8 transition-all duration-500 hover:shadow-xl md:col-span-2 md:p-10"
-      >
-        <div class="flex h-full flex-col justify-between">
-          <div>
-            <LucideIcon icon={featured.icon} size="lg" class="mb-6 text-ink-primary" />
-            <h3 class="font-display typo-display-md mb-4 text-ink-primary">
-              {applyFrenchTypography(featured.title)}
-            </h3>
-            <p class="max-w-md text-ink-secondary">{featured.content}</p>
-          </div>
-          <a
-            href={featured.url}
-            class="mt-8 inline-flex items-center font-ui text-sm font-medium tracking-wide text-ink-primary transition-all group-hover:gap-2"
-          >
-            En savoir plus
-            <span class="ml-2" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-
-      <div
-        class="group rounded-xl bg-surface-accent p-8 transition-all duration-500 hover:shadow-xl md:p-10"
-      >
-        <LucideIcon icon={couple.icon} size="lg" class="mb-6 text-ink-secondary" />
-        <h3 class="font-display typo-display-md mb-4 text-ink-primary">
-          {applyFrenchTypography(couple.title)}
-        </h3>
-        <p class="text-sm text-ink-secondary">{couple.content}</p>
-        <a
-          href={couple.url}
-          class="mt-6 inline-flex items-center font-ui text-sm font-medium tracking-wide text-ink-primary transition-transform group-hover:translate-x-1"
-        >
-          En savoir plus →
-        </a>
-      </div>
-
       {
-        cards.map((card, i) => (
-          <a
-            href={card.url}
+        cards.map((card) => (
+          <div
             class:list={[
-              "group rounded-xl bg-brand/5 p-8 no-underline transition-colors hover:bg-brand/10 md:p-10",
-              /* Deux cartes sur trois colonnes : la dernière s'élargit, en miroir de la première rangée. */
-              cards.length % 3 === 2 && i === cards.length - 1 && "md:col-span-2",
+              "group relative flex flex-col items-start rounded-xl p-8 transition-shadow duration-500 hover:shadow-xl md:p-10",
+              card.class,
             ]}
           >
-            <LucideIcon icon={card.icon} size="lg" class="mb-4 text-ink-primary" />
-            <h4 class="mb-2 font-ui text-sm font-bold uppercase tracking-wide text-ink-primary">
-              {applyFrenchTypography(card.title)}
-            </h4>
-            <p class="text-sm text-ink-secondary">{card.content}</p>
-          </a>
+            <LucideIcon icon={card.icon} size="lg" class="mb-6 text-ink-primary" />
+            <h3 class="font-display typo-display-md mb-4 text-ink-primary">
+              {/* Le lien du titre s'étend à toute la carte. */}
+              <a
+                href={card.url}
+                class="text-inherit no-underline after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-3 focus-visible:after:outline-brand"
+              >
+                {applyFrenchTypography(card.title)}
+              </a>
+            </h3>
+            <p class:list={["text-ink-secondary", card.featured ? "max-w-md" : "text-sm"]}>
+              {card.content}
+            </p>
+            <span
+              class="mt-auto inline-flex items-center gap-2 pt-4 font-ui text-sm font-medium tracking-wide text-ink-primary"
+              aria-hidden="true"
+            >
+              En savoir plus
+              <span class="transition-transform group-hover:translate-x-1">→</span>
+            </span>
+          </div>
         ))
       }
     </div>
@@ -118,7 +101,7 @@ const cards = [
     <div class="mt-12 text-center">
       <a
         href="/psychotherapie/"
-        class="border-b border-ink-primary font-ui text-sm font-medium tracking-wide text-ink-primary transition-opacity hover:opacity-70"
+        class="tap-target border-b border-ink-primary font-ui text-sm font-medium tracking-wide text-ink-primary transition-opacity hover:opacity-70"
       >
         Toutes les approches
       </a>

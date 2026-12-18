@@ -5,13 +5,14 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import HeroSection from "../components/HeroSection.astro";
 import ApprochesSection from "../components/ApprochesSection.astro";
+import FirstSessionSection from "../components/FirstSessionSection.astro";
 import ConsultationRoomGallery from "../components/ConsultationRoomGallery.astro";
 import FAQSection from "../components/FAQSection.astro";
 import HorairesTarifsSection from "../components/HorairesTarifsSection.astro";
 import HomeLatestArticles from "../components/HomeLatestArticles.astro";
 import HomeProfessionNotice from "../components/HomeProfessionNotice.astro";
 import BookingFab from "../components/BookingFab.astro";
-import { SITE_TITLE, SITE_DESCRIPTION, NEARBY_CITIES, OPENING_HOURS_TEXT } from "../consts";
+import { SITE_TITLE, SITE_DESCRIPTION, OPENING_HOURS_TEXT } from "../consts";
 import { BOOKING_SENTENCE } from "../data/consultation-availability";
 
 const isProd = import.meta.env.PROD;
@@ -33,7 +34,7 @@ const faqSchema = {
       name: "Quelle est la durée d'une séance ?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Les consultations individuelles et vidéo durent 45 minutes. Les consultations de couple et les séances MOSAIC durent 1 heure.",
+        text: "Les consultations individuelles durent 45 minutes, au cabinet comme en visio. Certaines consultations spécifiques durent 1 heure : le détail figure sur la page Tarifs.",
       },
     },
     {
@@ -42,14 +43,6 @@ const faqSchema = {
       acceptedAnswer: {
         "@type": "Answer",
         text: "Les consultations de psychologie ne sont pas remboursées par la Sécurité Sociale, mais de nombreuses mutuelles proposent une prise en charge partielle ou totale. Le dispositif Mon Soutien Psy n'accepte plus de nouveaux patients au cabinet.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Comment choisir entre les différentes approches ?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Chaque approche a ses spécificités. Lors de notre premier entretien, nous déterminerons ensemble la méthode la plus adaptée à vos besoins. Mon approche intégrative me permet d'adapter le traitement à votre situation unique.",
       },
     },
     {
@@ -68,14 +61,6 @@ const faqSchema = {
         text: "Oui, je propose des consultations vidéo pour les personnes qui ne peuvent pas se déplacer ou préfèrent ce format. Les séances en ligne respectent la même confidentialité qu'au cabinet.",
       },
     },
-    {
-      "@type": "Question",
-      name: "Comment accéder au cabinet ?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: `Adresse, accès RER, parking et communes desservies (${NEARBY_CITIES}) sont détaillés sur la page Psychologue à Sceaux. Des consultations en visioconférence sont également possibles.`,
-      },
-    },
   ],
 };
 ---
@@ -88,15 +73,18 @@ const faqSchema = {
       <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
     )}
   </head>
-  <body class="bg-surface-page" data-home-reveal-page>
+  <body class="bg-surface-page">
     <SkipLink />
     <Header suppressMobileBookingCta hideAvailabilityBanner />
     <main id="contenu" tabindex="-1" class="w-full pb-8 pt-0 md:pb-12">
-      <div class={contentShell} data-home-reveal="hero">
+      <div class={contentShell}>
         <HeroSection />
       </div>
       <div data-home-reveal="approches">
         <ApprochesSection />
+      </div>
+      <div class={contentShell} data-home-reveal="premiere-seance">
+        <FirstSessionSection />
       </div>
       <div class={contentShell} data-home-reveal="cabinet">
         <ConsultationRoomGallery />

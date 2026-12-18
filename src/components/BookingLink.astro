@@ -34,7 +34,7 @@ const followUpLabel = size === "sm" ? CONSULTATION_AVAILABILITY.bookingLabelShor
     fullWidth,
     className,
   })}
-  aria-label={BOOKING_FOR_EXISTING_PATIENTS_ONLY ? "Patients déjà suivis : prendre rendez-vous en ligne" : ariaLabel}
+  aria-label={`${BOOKING_FOR_EXISTING_PATIENTS_ONLY ? "Patients déjà suivis : prendre rendez-vous en ligne" : ariaLabel} (nouvel onglet)`}
   data-track-booking
   data-track-location={location}
   data-booking-audience={BOOKING_FOR_EXISTING_PATIENTS_ONLY ? "suivis" : undefined}

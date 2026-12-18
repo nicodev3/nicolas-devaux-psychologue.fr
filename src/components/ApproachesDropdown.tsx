@@ -3,11 +3,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { buttonClasses } from './ui/button';
 
 const LINKS = [
-  { href: '/psychotherapie/', label: "Vue d'ensemble" },
-  { href: '/therapie-mosaic/', label: 'Thérapie MOSAIC' },
-  { href: '/therapie-couple/', label: 'Thérapie de couple' },
-  { href: '/psychologue-en-ligne/', label: 'Consultations en ligne' },
+  { href: '/psychotherapie/', label: 'Approche intégrative' },
+  { href: '/therapie-cognitive-et-comportementale/', label: 'TCC' },
+  { href: '/therapie-acceptation-et-engagement/', label: 'Thérapie ACT' },
   { href: '/tcc-troisieme-vague/', label: 'TCC de 3e vague' },
+  { href: '/psychologue-en-ligne/', label: 'Consultations en ligne' },
 ] as const;
 
 const easeMenu = [0.16, 1, 0.3, 1] as const;
@@ -16,6 +16,8 @@ function ApproachesDropdown() {
   const [open, setOpen] = useState(false);
   const reduced = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const mouseInside = useRef(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const cancelClose = useCallback(() => {
@@ -43,7 +45,10 @@ function ApproachesDropdown() {
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key !== 'Escape') return;
+      // Le lien qui a le focus va disparaître : on rend le focus au bouton.
+      if (rootRef.current?.contains(document.activeElement)) triggerRef.current?.focus();
+      setOpen(false);
     };
 
     document.addEventListener('mousedown', onDocMouseDown);
@@ -78,18 +83,32 @@ function ApproachesDropdown() {
     <div
       ref={rootRef}
       className="relative hidden md:block"
-      onMouseEnter={() => {
+      onPointerEnter={(e) => {
+        if (e.pointerType !== 'mouse') return;
+        mouseInside.current = true;
         cancelClose();
         setOpen(true);
       }}
-      onMouseLeave={() => scheduleClose()}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== 'mouse') return;
+        mouseInside.current = false;
+        scheduleClose();
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
     >
       <button
+        ref={triggerRef}
         type="button"
         className={`${triggerClasses} ${open ? 'text-ink-primary' : ''}`}
         aria-expanded={open}
         aria-haspopup="true"
-        onClick={() => setOpen((v) => !v)}
+        onClick={(e) => {
+          // À la souris, le survol a déjà ouvert le menu : le clic ne doit pas le refermer.
+          const isKeyboard = e.detail === 0;
+          setOpen((v) => (mouseInside.current && !isKeyboard ? true : !v));
+        }}
       >
         Approches
         <svg
@@ -119,8 +138,6 @@ function ApproachesDropdown() {
               animate="visible"
               exit="hidden"
               className="origin-top rounded-xl border border-border-subtle bg-surface-raised/92 py-1 shadow-[var(--shadow-menu-panel)] backdrop-blur-md"
-              onMouseEnter={cancelClose}
-              onMouseLeave={scheduleClose}
             >
               {LINKS.map(({ href, label }) => (
                 <a key={href} href={href} className={linkClasses}>

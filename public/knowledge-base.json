@@ -60,17 +60,18 @@
         { "@type": "AdministrativeArea", "name": "Île-de-France" }
       ],
       "knowsAbout": [
+        "Psychothérapie intégrative",
         "Thérapie cognitive et comportementale (TCC)",
         "Thérapie d'acceptation et d'engagement (ACT)",
         "Pleine conscience (MBCT, MBSR)",
         "Psychologie clinique",
-        "Thérapie de couple",
         "Psychologie de l'adolescent",
         "Gestion de l'anxiété",
         "Dépression",
         "Stress post-traumatique",
         "Troubles du comportement",
-        "Difficultés relationnelles"
+        "Difficultés relationnelles",
+        "Thérapie de couple"
       ],
       "employee": {
         "@type": "Person",
@@ -171,7 +172,7 @@
       "@id": "https://nicolas-devaux-psychologue.fr/#website",
       "url": "https://nicolas-devaux-psychologue.fr",
       "name": "Nicolas Devaux - Psychologue à Sceaux",
-      "description": "Site officiel du cabinet de psychologie de Nicolas Devaux (TCC, ACT, pleine conscience).",
+      "description": "Site officiel du cabinet de psychologie de Nicolas Devaux : psychothérapie intégrative (TCC et ACT).",
       "publisher": { "@id": "https://nicolas-devaux-psychologue.fr/#cabinet" },
       "inLanguage": ["fr-FR","en-GB"]
     }

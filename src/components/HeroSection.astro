@@ -1,6 +1,6 @@
 ---
 import { Picture } from "astro:assets";
-import portrait from "../assets/nicolas-devaux.webp";
+import portrait from "../assets/nicolas-devaux-portrait.webp";
 import BookingLink from "./BookingLink.astro";
 import { buttonClasses } from "./ui/button";
 import { CONSULTATION_AVAILABILITY } from "../data/consultation-availability";
@@ -22,11 +22,11 @@ const { isFull } = CONSULTATION_AVAILABILITY;
         Psychologue clinicien · cabinet et visio
       </p>
       <p class="typo-body-lg mb-8 max-w-xl text-ink-secondary md:mb-10">
-        Psychologue diplômé de l'Université Paris Cité, j'accompagne les adultes, adolescents et couples
-        dans un cadre bienveillant et confidentiel — en présentiel au cabinet ou en visioconférence. Je
-        propose des thérapies cognitives et comportementales (TCC), de la thérapie MOSAIC pour les
-        traumatismes, et de la thérapie de couple.<span class="hidden sm:inline">
-        Mon approche intégrative s'adapte à votre situation, à votre rythme et à vos objectifs.</span>
+        Psychologue diplômé de l'Université Paris Cité, j'accompagne les adultes et les adolescents dans un
+        cadre bienveillant et confidentiel — en présentiel au cabinet ou en visioconférence. Je pratique une
+        psychothérapie intégrative, qui s'appuie sur les thérapies cognitives et comportementales (TCC) et
+        la thérapie d'acceptation et d'engagement (ACT).<span class="hidden sm:inline">
+        {" "}Elle s'adapte à votre situation, à votre rythme et à vos objectifs.</span>
       </p>
       {/* Cabinet complet : l'état est annoncé ici, juste au-dessus du seul bouton qu'il concerne. */}
       {isFull && (
@@ -59,10 +59,10 @@ const { isFull } = CONSULTATION_AVAILABILITY;
         formats={["avif", "webp"]}
         fallbackFormat="webp"
         widths={[400, 560, 720]}
-        sizes="(max-width: 767px) 100vw, 40vw"
+        sizes="(max-width: 767px) 18rem, 21rem"
         loading="eager"
         fetchpriority="high"
-        pictureAttributes={{ class: "block overflow-hidden rounded-xl shadow-2xl" }}
+        pictureAttributes={{ class: "block max-w-72 overflow-hidden rounded-xl shadow-2xl md:ms-auto md:max-w-84" }}
         class="block h-auto w-full"
       />
     </div>

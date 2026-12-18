@@ -17,7 +17,7 @@ import {
 /** Nom / description déjà déclarés (WebSite JSON-LD dans BaseHead). */
 export const SITE_LLMS_NAME = 'Nicolas Devaux — Psychologue clinicien';
 export const SITE_LLMS_DESCRIPTION =
-  'Site officiel de Nicolas Devaux, psychologue clinicien (TCC, ACT, MOSAIC, pleine conscience).';
+  'Site officiel de Nicolas Devaux, psychologue clinicien : psychothérapie intégrative (TCC et ACT).';
 
 /**
  * @param {string} dir

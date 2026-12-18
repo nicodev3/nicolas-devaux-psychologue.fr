@@ -248,28 +248,40 @@ html {
   }
 }
 
-/* Révélations d’accueil : une fois déclenchées, classe .home-reveal-done (sessionStorage côté script). */
-body[data-home-reveal-page] [data-home-reveal] {
-  opacity: 0;
-  transform: translateY(12px);
+/*
+ * Révélations d’accueil : le contenu est visible par défaut. Le script ajoute .home-reveal-pending
+ * aux seules sections situées sous l'écran, puis la retire à leur arrivée. Sans JavaScript, rien n'est masqué.
+ */
+[data-home-reveal] {
   transition:
     opacity 400ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-body[data-home-reveal-page] [data-home-reveal].home-reveal-done {
-  opacity: 1;
-  transform: translateY(0);
+[data-home-reveal].home-reveal-pending {
+  opacity: 0;
+  transform: translateY(12px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body[data-home-reveal-page] [data-home-reveal] {
+@media print {
+  [data-home-reveal].home-reveal-pending {
+    opacity: 1;
     transform: none;
-    transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
+}
 
-  body[data-home-reveal-page] [data-home-reveal].home-reveal-done {
-    transform: none;
+/* Zone tactile d'au moins 44 px de haut autour d'un lien court, sans changer son apparence. */
+@utility tap-target {
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: max(100%, 2.75rem);
+    transform: translateY(-50%);
   }
 }
 
@@ -343,49 +355,55 @@ footer .footer-section-label {
   text-wrap: wrap;
 }
 
-.typo-display-xl {
-  font-size: var(--text-h1);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-weight: 400;
-  text-wrap: balance;
-}
+/*
+ * Styles typographiques dans @layer components : un utilitaire Tailwind posé sur le même élément
+ * (mb-0, font-bold, text-sm…) doit toujours pouvoir les surcharger.
+ */
+@layer components {
+  .typo-display-xl {
+    font-size: var(--text-h1);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    text-wrap: balance;
+  }
 
-/* Titres principaux (hero + pages) : Playfair display Stitch (~64px) */
-.hero-heading-display,
-.typo-h1 {
-  font-size: clamp(2rem, 4vw + 1rem, 4rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-weight: 400;
-  text-wrap: balance;
-}
+  /* Titres principaux (hero + pages) : Playfair display Stitch (~64px) */
+  .hero-heading-display,
+  .typo-h1 {
+    font-size: clamp(2rem, 4vw + 1rem, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    text-wrap: balance;
+  }
 
-.typo-display-lg {
-  font-size: var(--text-h2-section);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  font-weight: 400;
-  text-wrap: balance;
-}
+  .typo-display-lg {
+    font-size: var(--text-h2-section);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    text-wrap: balance;
+  }
 
-.typo-display-md {
-  font-size: var(--text-h3);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  font-weight: 400;
-  text-wrap: balance;
-}
+  .typo-display-md {
+    font-size: var(--text-h3);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    text-wrap: balance;
+  }
 
-/* Libellé de section au-dessus du H2 : sans serif, uppercase, tracking +6 % */
-.typo-eyebrow {
-  font-family: var(--font-family-ui);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-ink-primary);
+  /* Libellé de section au-dessus du H2 : sans serif, uppercase, tracking +6 % */
+  .typo-eyebrow {
+    font-family: var(--font-family-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-primary);
+  }
 }
 
 .section-heading-group {
@@ -400,40 +418,42 @@ footer .footer-section-label {
   }
 }
 
-.typo-body-lg {
-  font-size: var(--text-body-lg);
-  line-height: 1.65;
-  letter-spacing: -0.005em;
-  font-weight: 400;
-}
+@layer components {
+  .typo-body-lg {
+    font-size: var(--text-body-lg);
+    line-height: 1.65;
+    letter-spacing: -0.005em;
+    font-weight: 400;
+  }
 
-.typo-body {
-  font-size: var(--text-body);
-  line-height: 1.6;
-  letter-spacing: 0;
-  font-weight: 400;
-}
+  .typo-body {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    letter-spacing: 0;
+    font-weight: 400;
+  }
 
-.typo-meta {
-  font-size: var(--text-meta-sm);
-  line-height: 1.45;
-  letter-spacing: 0.01em;
-  font-weight: 500;
-  font-style: normal;
-}
+  .typo-meta {
+    font-size: var(--text-meta-sm);
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+    font-weight: 500;
+    font-style: normal;
+  }
 
-/*
- * Métadonnées « ruban » (RPPS, dates listées, etc.) : pas d’italique — hiérarchie par graisse + capitals.
- * Préféré aux petites capitales CSS seules (rendu Inter peu homogène).
- */
-.typo-meta-caps {
-  font-family: var(--font-family-ui);
-  font-size: var(--text-meta-sm);
-  line-height: 1.45;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-style: normal;
+  /*
+   * Métadonnées « ruban » (RPPS, dates listées, etc.) : pas d’italique — hiérarchie par graisse + capitals.
+   * Préféré aux petites capitales CSS seules (rendu Inter peu homogène).
+   */
+  .typo-meta-caps {
+    font-family: var(--font-family-ui);
+    font-size: var(--text-meta-sm);
+    line-height: 1.45;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-style: normal;
+  }
 }
 
 /* Hiérarchie hors classes utilitaires : H2 document ~24px, H3 ~24px (échelle interne) */
@@ -462,8 +482,11 @@ li {
   text-wrap: pretty;
 }
 
-p {
-  margin-bottom: 1em;
+/* Dans @layer base : les marges posées en classes (mb-0, mb-8…) l'emportent sur ce défaut. */
+@layer base {
+  p {
+    margin-bottom: 1em;
+  }
 }
 
 textarea {

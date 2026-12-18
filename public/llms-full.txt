@@ -4,7 +4,7 @@
 
 ## Cabinet et prise de rendez-vous
 
-Nicolas Devaux reçoit au 63 rue Houdan, 92330 Sceaux, pour des consultations destinées aux adultes, adolescents et couples. Les consultations ont lieu au cabinet ou, lorsque la situation s'y prête, en visioconférence.
+Nicolas Devaux reçoit au 63 rue Houdan, 92330 Sceaux, pour des consultations destinées aux adultes et aux adolescents. Des consultations de couple sont également possibles. Les consultations ont lieu au cabinet ou, lorsque la situation s'y prête, en visioconférence.
 
 - Horaires : lundi et mardi de 8 h à 19 h ; vendredi de 14 h à 18 h ; un samedi matin sur deux.
 - Accès : centre-ville de Sceaux, à proximité des gares RER B Robinson et Sceaux ; parking Penthièvre à proximité.
@@ -44,9 +44,19 @@ Page de référence : [Psychologue en ligne](https://nicolas-devaux-psychologue.
 
 ### Psychothérapie intégrative
 
-Le travail ne repose pas sur une méthode unique. Le cadre est adapté à la demande, à l'histoire et aux difficultés rencontrées, en articulant une compréhension clinique et des outils appropriés.
+Le travail ne repose pas sur une méthode unique. Le cadre est adapté à la demande, à l'histoire et aux difficultés rencontrées, en articulant une compréhension clinique et des outils issus principalement des thérapies cognitives et comportementales (TCC) et de la thérapie d'acceptation et d'engagement (ACT).
 
-Page de référence : [Approches thérapeutiques](https://nicolas-devaux-psychologue.fr/psychotherapie/).
+Page de référence : [Psychothérapie intégrative](https://nicolas-devaux-psychologue.fr/psychotherapie/).
+
+### TCC et approches de troisième vague
+
+Les thérapies cognitives et comportementales (TCC), l'ACT, les pratiques de pleine conscience et la thérapie fondée sur la compassion peuvent fournir des outils structurés pour travailler notamment l'anxiété, le stress, les ruminations, l'évitement et l'autocritique.
+
+- [Thérapie cognitive et comportementale](https://nicolas-devaux-psychologue.fr/therapie-cognitive-et-comportementale/)
+- [Thérapie d'acceptation et d'engagement (ACT)](https://nicolas-devaux-psychologue.fr/therapie-acceptation-et-engagement/)
+- [Techniques d'activation de la conscience](https://nicolas-devaux-psychologue.fr/techniques-activation-conscience/)
+- [TCC de troisième vague](https://nicolas-devaux-psychologue.fr/tcc-troisieme-vague/)
+- [Thérapie fondée sur la compassion](https://nicolas-devaux-psychologue.fr/therapie-fondee-compassion/)
 
 ### Thérapie MOSAIC
 
@@ -59,16 +69,6 @@ Page de référence : [Thérapie MOSAIC à Sceaux](https://nicolas-devaux-psycho
 La thérapie de couple concerne notamment les conflits répétés, les difficultés de communication, les crises relationnelles, la perte de confiance et les décisions importantes. Le travail peut s'appuyer sur des repères psychodynamiques, l'ACT et la thérapie intégrative comportementale de couple (IBCT). Les séances en présentiel sont généralement privilégiées ; la visio est possible dans certaines situations.
 
 Page de référence : [Thérapie de couple à Sceaux](https://nicolas-devaux-psychologue.fr/therapie-couple/).
-
-### TCC et approches de troisième vague
-
-Les thérapies cognitives et comportementales (TCC), l'ACT, les pratiques de pleine conscience et la thérapie fondée sur la compassion peuvent fournir des outils structurés pour travailler notamment l'anxiété, le stress, les ruminations, l'évitement et l'autocritique.
-
-- [Thérapie cognitive et comportementale](https://nicolas-devaux-psychologue.fr/therapie-cognitive-et-comportementale/)
-- [Thérapie d'acceptation et d'engagement (ACT)](https://nicolas-devaux-psychologue.fr/therapie-acceptation-et-engagement/)
-- [Techniques d'activation de la conscience](https://nicolas-devaux-psychologue.fr/techniques-activation-conscience/)
-- [TCC de troisième vague](https://nicolas-devaux-psychologue.fr/tcc-troisieme-vague/)
-- [Thérapie fondée sur la compassion](https://nicolas-devaux-psychologue.fr/therapie-fondee-compassion/)
 
 ## Ressources et limites
 

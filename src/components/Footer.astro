@@ -13,12 +13,10 @@ const siteMap = [
     links: [
       { href: "/", label: "Accueil" },
       { href: "/psychologue-sceaux/", label: "Psychologue à Sceaux" },
-      { href: "/therapie-couple/", label: "Thérapie de couple" },
       { href: "/psychologue-en-ligne/", label: "Psychologue en ligne" },
       { href: "/consulter/", label: "Consulter" },
       { href: "/tarifs/", label: "Tarifs" },
       { href: "/nicolas-devaux-psychologue/", label: "À propos" },
-      { href: "/psychotherapie/", label: "Approches thérapeutiques" },
       { href: "/ressources/", label: "Ressources par thème" },
       { href: "/blog/", label: "Articles" },
     ],
@@ -26,13 +24,13 @@ const siteMap = [
   {
     title: "Approches thérapeutiques",
     links: [
-      { href: "/therapie-mosaic/", label: "Thérapie MOSAIC" },
+      { href: "/psychotherapie/", label: "Psychothérapie intégrative" },
       {
         href: "/therapie-cognitive-et-comportementale/",
         label: "Thérapie cognitive et comportementale",
       },
+      { href: "/therapie-acceptation-et-engagement/", label: "Thérapie d'acceptation et d'engagement (ACT)" },
       { href: "/tcc-troisieme-vague/", label: "TCC de 3e vague" },
-      { href: "/therapie-acceptation-et-engagement/", label: "ACT (TCC de 3e vague)" },
       { href: "/therapie-pleine-conscience/", label: "MBCT/MBSR (TCC de 3e vague)" },
       { href: "/therapie-fondee-compassion/", label: "Thérapie fondée sur la compassion" },
     ],
@@ -51,10 +49,10 @@ const siteMap = [
   <div class="mx-auto max-w-[1140px] px-4 py-16 sm:px-6 lg:px-8">
     <div class="flex flex-col items-start justify-between gap-12 lg:flex-row">
       <div class="w-full min-w-0 max-w-sm lg:flex-1">
-        <h2 class="font-display mb-4 text-[1.75rem] leading-snug text-ink-primary">Nicolas Devaux</h2>
+        <p class="font-display mb-4! text-[1.75rem] leading-snug text-ink-primary">Nicolas Devaux</p>
         <p class="typo-body mb-6 text-ink-secondary">
           Psychologue clinicien diplômé de l'Université Paris Cité. Accompagnement psychothérapeutique
-          pour adultes, adolescents et couples.
+          pour adultes et adolescents.
         </p>
         <p class="text-sm italic text-ink-secondary">
           Les informations échangées dans le cadre des consultations sont protégées par le secret
@@ -66,13 +64,13 @@ const siteMap = [
         {
           siteMap.map((group) => (
             <div class="min-w-0">
-              <h3 class="footer-section-label mb-4">{group.title}</h3>
-              <ul class="space-y-2 font-ui text-xs tracking-wide">
+              <h2 class="footer-section-label mb-2">{group.title}</h2>
+              <ul class="font-ui text-sm">
                 {group.links.map((link) => (
                   <li>
                     <a
                       href={link.href}
-                      class="text-ink-secondary transition-colors hover:text-ink-primary"
+                      class="inline-block py-1.5 text-ink-secondary transition-colors hover:text-ink-primary"
                     >
                       {link.label}
                     </a>

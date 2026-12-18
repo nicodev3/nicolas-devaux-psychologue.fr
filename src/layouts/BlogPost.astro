@@ -122,7 +122,7 @@ const resolvedHeroImage = heroImage as ImageMetadata | undefined;
                   {tags.slice(0, 1).map((tag) => (
                     <a
                       href={`/blog/?tag=${tag}`}
-                      class="typo-eyebrow tracking-[0.2em] text-ink-tertiary transition-colors hover:text-ink-primary"
+                      class="typo-eyebrow"
                       data-tag-link={tag}
                     >
                       {articleKicker}
@@ -130,7 +130,7 @@ const resolvedHeroImage = heroImage as ImageMetadata | undefined;
                   ))}
                 </div>
               ) : (
-                <p class="typo-eyebrow mb-6 tracking-[0.2em] text-ink-tertiary">{articleKicker}</p>
+                <p class="typo-eyebrow mb-6">{articleKicker}</p>
               )}
 
               <h1 class="font-display hero-heading-display mb-8 text-pretty text-ink-primary">
