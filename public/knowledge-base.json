@@ -31,9 +31,15 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday","Tuesday","Friday"],
+          "dayOfWeek": ["Monday","Tuesday"],
           "opens": "08:00",
           "closes": "19:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Friday"],
+          "opens": "14:00",
+          "closes": "18:00"
         },
         {
           "@type": "OpeningHoursSpecification",
@@ -94,12 +100,20 @@
           "contactType": "Prise de rendez-vous en ligne",
           "url": "https://perfactive.fr/nicolas-devaux/book",
           "availableLanguage": ["fr-FR","en-GB"],
-          "hoursAvailable": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday","Tuesday","Friday"],
-            "opens": "08:00",
-            "closes": "19:00"
-          }
+          "hoursAvailable": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday","Tuesday"],
+              "opens": "08:00",
+              "closes": "19:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Friday"],
+              "opens": "14:00",
+              "closes": "18:00"
+            }
+          ]
         }
       ],
       "sameAs": [
@@ -110,7 +124,7 @@
           "@type": "AggregateOffer",
           "name": "Consultations de psychothérapie (fourchette tarifaire)",
           "priceCurrency": "EUR",
-          "lowPrice": 50,
+          "lowPrice": 80,
           "highPrice": 110,
           "url": "https://nicolas-devaux-psychologue.fr/tarifs/",
           "itemOffered": {

@@ -16,11 +16,13 @@ interface Props {
 	description: string;
 	/** Surcharge du fichier `/og/{slug}.png` (cas rare). */
 	ogImageSlug?: string;
+	/** Page hors index (404) : balise robots, sans URL canonique. */
+	noindex?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, ogImageSlug } = Astro.props;
+const { title, description, ogImageSlug, noindex = false } = Astro.props;
 const formattedTitle = applyFrenchTypography(title);
 const formattedDescription = applyFrenchTypography(description);
 const TITLE_BRAND = "Nicolas Devaux";
@@ -64,7 +66,7 @@ const organizationSchema = {
 <meta name="consultation-availability" content={CONSULTATION_AVAILABILITY.isFull ? "full" : "open"} />
 
 <!-- Canonical URL -->
-<link rel="canonical" href={canonicalURL} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
 
 <!-- Primary Meta Tags -->
 <title>{pageTitle}</title>
@@ -72,7 +74,7 @@ const organizationSchema = {
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content={canonicalURL.href} />
+{!noindex && <meta property="og:url" content={canonicalURL.href} />}
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={formattedDescription} />
 <meta property="og:image" content={ogImageAbsolute} />
