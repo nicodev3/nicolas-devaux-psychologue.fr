@@ -56,6 +56,12 @@ export const ADELI_NUMBER: string | null = null;
 /** Email de contact du cabinet (schema.org, mentions légales). */
 export const CONTACT_EMAIL = "ndevaux@gmail.com";
 
+/**
+ * Numéro WhatsApp Business, format international sans « + » ni espaces (ex. "33600000000").
+ * Tant qu'il vaut null, le formulaire WhatsApp n'est pas affiché.
+ */
+export const WHATSAPP_NUMBER: string | null = "33629341367";
+
 /** Jours d'ouverture en semaine (affichage). */
 export const OPENING_WEEKDAYS_LABEL = "Lundi et mardi";
 

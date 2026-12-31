@@ -1,5 +1,6 @@
 ---
 import BookingLink from "./BookingLink.astro";
+import { buttonClasses } from "./ui/button";
 import { BOOKING_SENTENCE } from "../data/consultation-availability";
 import {
   CABINET_ADDRESS_LINE,
@@ -11,6 +12,7 @@ import {
   OPENING_FRIDAY_HOURS,
   OPENING_SATURDAY_LABEL,
   OPENING_SATURDAY_HOURS,
+  WHATSAPP_NUMBER,
 } from "../consts";
 
 interface Props {
@@ -21,7 +23,7 @@ interface Props {
 const { trackingLocation } = Astro.props;
 ---
 
-<div class="rounded-xl border border-border-subtle bg-surface-muted/60 px-5 py-6 sm:px-6 lg:sticky lg:top-28">
+<div id={WHATSAPP_NUMBER ? undefined : "contact"} class="scroll-mt-6 rounded-xl border border-border-subtle bg-surface-muted/60 px-5 py-6 sm:px-6 lg:sticky lg:top-28">
   <h2 id="coordonnees-heading" class="font-display typo-display-md mt-0! mb-5! text-ink-primary">
     Le cabinet en bref
   </h2>
@@ -63,4 +65,9 @@ const { trackingLocation } = Astro.props;
     </BookingLink>
   </div>
   <p class="mt-3 text-center font-ui text-xs text-ink-secondary">{BOOKING_SENTENCE}</p>
+  {WHATSAPP_NUMBER && (
+    <a href="/psychologue-sceaux/#contact" class={buttonClasses({ variant: "secondary", fullWidth: true, className: "mt-4" })}>
+      Me contacter par WhatsApp
+    </a>
+  )}
 </div>

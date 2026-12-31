@@ -1,0 +1,112 @@
+---
+import ContactAvailability from "./ContactAvailability.astro";
+import { buttonClasses } from "./ui/button";
+import { WHATSAPP_NUMBER } from "../consts";
+
+interface Props {
+  /** Propriété `location` du suivi « Contact Form Submit » (aucune donnée saisie n'est suivie). */
+  trackingLocation: string;
+}
+
+const { trackingLocation } = Astro.props;
+
+/** Motifs pratiques, pas de motifs de consultation. */
+const reasons = [
+  "Première consultation au cabinet",
+  "Première consultation en visio",
+  "Thérapie de couple",
+  "Suivi en cours",
+  "Autre demande",
+];
+
+const labelClasses = "mb-2 block font-ui font-semibold text-ink-primary";
+const fieldClasses =
+  "block w-full min-h-12 rounded-lg border border-border-control bg-transparent px-3 py-2.5 font-ui text-[16px] text-ink-primary focus:border-brand";
+---
+
+{/*
+  Le formulaire n'envoie rien au site : il ouvre WhatsApp avec un message prérempli,
+  que la personne relit puis envoie elle-même.
+  Seul le champ « text » porte un `name` : sans JavaScript, le formulaire ouvre
+  WhatsApp avec le message libre, sans que les autres champs ne passent ailleurs.
+*/}
+{WHATSAPP_NUMBER && (
+  <ContactAvailability>
+    <form
+      action={`https://wa.me/${WHATSAPP_NUMBER}`}
+      method="get"
+      class="w-full space-y-5"
+      data-whatsapp-form
+      data-track-contact
+      data-track-location={trackingLocation}
+    >
+      <div>
+        <label for="whatsapp-nom" class={labelClasses}>Nom du patient</label>
+        <input id="whatsapp-nom" type="text" required maxlength="100" class={fieldClasses} />
+      </div>
+      <div>
+        <label for="whatsapp-naissance" class={labelClasses}>Date de naissance du patient</label>
+        <input id="whatsapp-naissance" type="date" required min="1900-01-01" class={fieldClasses} />
+      </div>
+      <div>
+        <label for="whatsapp-motif" class={labelClasses}>Motif de la demande</label>
+        <select id="whatsapp-motif" required class={fieldClasses}>
+          <option value="">Choisir un motif</option>
+          {reasons.map((reason) => <option>{reason}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for="whatsapp-message" class={labelClasses}>Votre message (facultatif)</label>
+        <textarea
+          id="whatsapp-message"
+          name="text"
+          rows="5"
+          maxlength="1000"
+          aria-describedby="whatsapp-note"
+          class={fieldClasses}></textarea>
+        <p id="whatsapp-note" class="mt-2 mb-0 font-ui text-base text-ink-secondary">
+          WhatsApp est un service extérieur au cabinet : n'y détaillez pas vos difficultés, nous en parlerons en séance.
+        </p>
+      </div>
+      <button type="submit" class={buttonClasses({ size: "lg", className: "w-full sm:w-auto" })}>
+        Continuer sur WhatsApp
+      </button>
+      <p class="mb-0 font-ui text-base text-ink-secondary">
+        WhatsApp s'ouvre avec votre message déjà rédigé. Rien n'est envoyé avant votre validation.
+      </p>
+    </form>
+  </ContactAvailability>
+)}
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-whatsapp-form]").forEach((form) => {
+    const birthDate = form.querySelector<HTMLInputElement>("#whatsapp-naissance");
+    const now = new Date();
+    const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+      .map((part) => String(part).padStart(2, "0"))
+      .join("-");
+    if (birthDate) birthDate.max = today;
+
+    /** « 2012-01-05 » → « 05/01/2012 (14 ans) » : l'âge signale les patients mineurs. */
+    const formatBirthDate = (iso: string) => {
+      const [year, month, day] = iso.split("-");
+      const age = Number(today.slice(0, 4)) - Number(year) - (today.slice(5) < iso.slice(5) ? 1 : 0);
+      return `${day}/${month}/${year} (${age} ${age > 1 ? "ans" : "an"})`;
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const value = (id: string) =>
+        (form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(id)?.value ?? "").trim();
+      const message = value("#whatsapp-message");
+      const text = [
+        "Demande depuis le site",
+        `Nom : ${value("#whatsapp-nom")}\nDate de naissance : ${formatBirthDate(value("#whatsapp-naissance"))}\nMotif : ${value("#whatsapp-motif")}`,
+        message,
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+      window.location.assign(`${form.action}?text=${encodeURIComponent(text)}`);
+    });
+  });
+</script>

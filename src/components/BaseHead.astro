@@ -198,11 +198,13 @@ const organizationSchema = {
           e.preventDefault();
           e.stopImmediatePropagation();
           var href = link.href;
+          var newTab = link.target === "_blank";
           var opened = false;
           function go() {
             if (opened) return;
             opened = true;
-            window.open(href, "_blank", "noopener,noreferrer");
+            if (newTab) window.open(href, "_blank", "noopener,noreferrer");
+            else window.location.assign(href);
           }
           var p = umamiTrack("Booking Click", bookingData);
           if (p && typeof p.then === "function") {

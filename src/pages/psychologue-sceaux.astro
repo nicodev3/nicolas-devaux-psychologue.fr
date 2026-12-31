@@ -7,6 +7,7 @@ import BookingLink from "../components/BookingLink.astro";
 import AuthorCard from "../components/AuthorCard.astro";
 import BookingFab from "../components/BookingFab.astro";
 import LucideIcon from "../components/LucideIcon.astro";
+import WhatsAppContact from "../components/WhatsAppContact.astro";
 import CabinetSummaryCard from "../components/CabinetSummaryCard.astro";
 import {
   BOOKING_FOR_EXISTING_PATIENTS_ONLY,
@@ -24,6 +25,7 @@ import {
   GOOGLE_MAPS_EMBED_URL,
   SERVED_CITIES_LABEL,
   OPENING_APPOINTMENT_NOTE,
+  WHATSAPP_NUMBER,
 } from "../consts";
 
 const title = "Psychologue à Sceaux";
@@ -235,6 +237,14 @@ const secondaryCtaClasses = buttonClasses({
           <a href="/consulter/" class={secondaryCtaClasses}>Préparer votre première consultation</a>
         </div>
       </section>
+
+      {WHATSAPP_NUMBER && (
+        <section id="contact" class="scroll-mt-6 space-y-4" aria-labelledby="contact-heading" data-booking-fab-hide>
+          <SectionHeading id="contact-heading" title="Me contacter" />
+          <p>Une question avant de prendre rendez-vous ? Écrivez-moi sur WhatsApp.</p>
+          <WhatsAppContact trackingLocation="Psychologue Sceaux contact" />
+        </section>
+      )}
 
       <section class="space-y-4" aria-labelledby="faq-heading">
         <SectionHeading id="faq-heading" title="Questions fréquentes" />

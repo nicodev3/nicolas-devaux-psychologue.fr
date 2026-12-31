@@ -29,15 +29,13 @@ const followUpLabel = size === "sm" ? CONSULTATION_AVAILABILITY.bookingLabelShor
 
 <a
   href={BOOKING_URL}
-  target="_blank"
-  rel="noopener noreferrer"
   class={buttonClasses({
     variant: onBoard ? "board" : BOOKING_FOR_EXISTING_PATIENTS_ONLY ? "secondary" : "primary",
     size,
     fullWidth,
     className,
   })}
-  aria-label={`${BOOKING_FOR_EXISTING_PATIENTS_ONLY ? "Patients déjà suivis : prendre rendez-vous en ligne" : ariaLabel} (nouvel onglet)`}
+  aria-label={`${BOOKING_FOR_EXISTING_PATIENTS_ONLY ? "Patients déjà suivis : prendre rendez-vous en ligne" : ariaLabel}`}
   data-track-booking
   data-track-location={location}
   data-booking-audience={BOOKING_FOR_EXISTING_PATIENTS_ONLY ? "suivis" : undefined}
