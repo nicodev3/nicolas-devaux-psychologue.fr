@@ -2,7 +2,6 @@
 import Layout from "../layouts/BlogPost.astro";
 import { Image, Picture } from "astro:assets";
 import MosaicImage from "../assets/emdr-therapie-mosaic.webp";
-import MosaicSchemaImage from "../assets/blog/infographie-mosaic.webp";
 import EmotionRegionsImage from "../assets/blog/cerveau-regions-emotion-fr.webp";
 import MosaicFormationImage from "../assets/logo-mosaic.svg";
 import MosaicPractitionerPdf from "../assets/Ici-votre-praticien-MOSAIC.pdf?url";
@@ -12,7 +11,7 @@ import InteriorQuote from "../components/InteriorQuote.astro";
 import LucideIcon from "../components/LucideIcon.astro";
 import { buttonClasses } from "../components/ui/button";
 import { NEARBY_CITIES } from "../consts";
-import { Brain, Leaf, MapPin, Video } from "lucide";
+import { MapPin, Video } from "lucide";
 
 const isProd = import.meta.env.PROD;
 const faqSchema = {
@@ -83,7 +82,6 @@ const mosaicCtaSecondary = buttonClasses({
   description="Une approche neuroscientifique pour libérer les traumatismes par le mouvement et la reconnexion aux ressources internes."
   pubDate={new Date("March 07 2026")}
   showDate={false}
-  eyebrow="Approches thérapeutiques"
   wideContent
   heroAlt="Espace de consultation calme — thérapie MOSAIC à Sceaux"
 >
@@ -134,18 +132,16 @@ const mosaicCtaSecondary = buttonClasses({
         </div>
 
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
-          <div class="bg-surface-footer p-8 md:p-10">
-            <LucideIcon icon={Brain} class="mb-4 !h-8 !w-8 text-ink-primary" />
-            <h4 class="typo-eyebrow mb-4">Neuroplasticité</h4>
-            <p class="m-0 text-sm leading-relaxed text-ink-secondary">
+          <div class="border-t border-border-strong pt-5">
+            <h4 class="typo-label mb-2">Neuroplasticité</h4>
+            <p class="m-0 text-ink-secondary">
               Utilisation des stimulations bilatérales pour favoriser le retraitement cérébral des
               informations bloquées.
             </p>
           </div>
-          <div class="border border-border-strong/40 bg-surface-muted p-8 md:p-10">
-            <LucideIcon icon={Leaf} class="mb-4 !h-8 !w-8 text-ink-primary" />
-            <h4 class="typo-eyebrow mb-4">Ressources</h4>
-            <p class="m-0 text-sm leading-relaxed text-ink-secondary">
+          <div class="border-t border-border-strong pt-5">
+            <h4 class="typo-label mb-2">Ressources</h4>
+            <p class="m-0 text-ink-secondary">
               Focus sur le développement de vos capacités d'auto-apaisement et de résilience
               immédiate.
             </p>
@@ -190,7 +186,7 @@ const mosaicCtaSecondary = buttonClasses({
             sizes="(max-width: 767px) 100vw, 50vw"
             loading="lazy"
             decoding="async"
-            class="h-full w-full object-cover grayscale transition-all duration-700 hover:grayscale-0"
+            class="h-full w-full object-cover"
           />
         </div>
       </div>
@@ -209,25 +205,25 @@ const mosaicCtaSecondary = buttonClasses({
         <div class="space-y-6">
           <div class="flex items-end justify-between border-b border-border-strong/30 pb-4">
             <div>
-              <h3 class="typo-eyebrow mb-1 text-ink-primary">Séance MOSAIC</h3>
-              <p class="m-0 text-xs uppercase tracking-widest text-ink-tertiary">Durée : 60 minutes</p>
+              <h3 class="typo-label mb-1 text-ink-primary">Séance MOSAIC</h3>
+              <p class="m-0 text-sm text-ink-tertiary">Durée : 60 minutes</p>
             </div>
             <span class="font-display typo-display-md text-ink-primary">90&nbsp;€</span>
           </div>
           <div class="flex items-end justify-between border-b border-border-strong/30 pb-4">
             <div>
-              <h3 class="typo-eyebrow mb-1 text-ink-primary">Consultation individuelle</h3>
-              <p class="m-0 text-xs uppercase tracking-widest text-ink-tertiary">Durée : 45 minutes</p>
+              <h3 class="typo-label mb-1 text-ink-primary">Consultation individuelle</h3>
+              <p class="m-0 text-sm text-ink-tertiary">Durée : 45 minutes</p>
             </div>
             <span class="font-display typo-display-md text-ink-primary">80&nbsp;€</span>
           </div>
         </div>
 
-        <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+        <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
           <BookingLink
             location="Therapie MOSAIC consultations"
             size="lg"
-            class="w-full justify-center uppercase tracking-[0.15em] sm:w-auto"
+            class="w-full shrink-0 justify-center sm:w-auto"
           >
             Prendre rendez-vous
           </BookingLink>
@@ -260,21 +256,20 @@ const mosaicCtaSecondary = buttonClasses({
       </div>
     </div>
 
-    <div class="my-2">
-      <Picture
-        src={MosaicImage}
-        alt="Thérapie MOSAIC"
-        formats={["avif", "webp"]}
-        fallbackFormat="webp"
-        loading="lazy"
-        decoding="async"
-        class="mx-auto w-full max-w-3xl"
-      />
-    </div>
-
     <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
       <div class="md:col-span-4">
         <h2 class="font-display typo-display-md text-ink-primary">Différence entre l'EMDR et MOSAIC</h2>
+        <Picture
+          src={MosaicImage}
+          alt="Thérapie MOSAIC"
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          widths={[220, 440, 660]}
+          sizes="13.75rem"
+          loading="lazy"
+          decoding="async"
+          class="mt-6 w-55"
+        />
       </div>
       <div class="md:col-span-8 space-y-4">
         <p>
@@ -291,13 +286,6 @@ const mosaicCtaSecondary = buttonClasses({
           <a href="/blog/therapie-mosaic/" class="text-link">MOSAIC ou EMDR</a>.
         </p>
       </div>
-    </div>
-
-    <div class="my-2">
-      <Image src={MosaicSchemaImage} alt="Schéma simplifié de la thérapie MOSAIC" class="w-full max-w-3xl" />
-      <p class="mt-2 text-sm text-ink-tertiary">
-        Illustration : modèle simplifié du fonctionnement de la thérapie MOSAIC.
-      </p>
     </div>
 
     <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
@@ -550,7 +538,7 @@ const mosaicCtaSecondary = buttonClasses({
     </div>
 
     <div class="mt-6 flex flex-col gap-4 border-t border-border-subtle pt-10 sm:flex-row sm:flex-wrap sm:items-center">
-      <p class="typo-meta uppercase text-ink-tertiary">Affiliations &amp; méthodes</p>
+      <p class="typo-meta text-ink-tertiary">Affiliations &amp; méthodes</p>
       <Image
         src={MosaicFormationImage}
         alt="Thérapie MOSAIC — référence de formation"

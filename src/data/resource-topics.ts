@@ -12,7 +12,6 @@ export interface ResourceTopic {
   title: string;
   seoTitle: string;
   description: string;
-  eyebrow: string;
   intro: string;
   perspective: string;
   questions: string[];
@@ -28,7 +27,6 @@ export const RESOURCE_TOPICS: ResourceTopic[] = [
     seoTitle: "Insomnie et TCC-I : ressources | Nicolas Devaux",
     description:
       "Comprendre l'insomnie, les réveils nocturnes et la TCC-I avec des articles et outils pratiques rédigés par un psychologue.",
-    eyebrow: "Sommeil · TCC-I",
     intro:
       "L'insomnie ne se résume pas à un manque de bonnes habitudes. Cette sélection aide à comprendre les mécanismes qui entretiennent les difficultés de sommeil, à observer ses nuits avec des repères fiables et à découvrir ce que propose la TCC-I.",
     perspective:
@@ -85,7 +83,6 @@ export const RESOURCE_TOPICS: ResourceTopic[] = [
     seoTitle: "ACT et ruminations : comprendre et agir | Nicolas Devaux",
     description:
       "Ruminations, défusion cognitive, évitement expérientiel et valeurs : ressources pour comprendre les principes de la thérapie ACT.",
-    eyebrow: "ACT · Flexibilité psychologique",
     intro:
       "Ruminer donne souvent l'impression de chercher une solution, tout en maintenant l'attention au même endroit. L'ACT propose de modifier la relation aux pensées et aux émotions afin de retrouver une marge de choix et de revenir vers des actions qui comptent.",
     perspective:
@@ -135,7 +132,6 @@ export const RESOURCE_TOPICS: ResourceTopic[] = [
     seoTitle: "Autocompassion et autocritique | Nicolas Devaux",
     description:
       "Comprendre l'autocompassion, l'autocritique et le perfectionnisme avec les apports de la thérapie fondée sur la compassion.",
-    eyebrow: "Compassion · Relation à soi",
     intro:
       "L'autocritique peut sembler nécessaire pour progresser, mais elle devient parfois une source durable de menace, de honte et d'épuisement. La compassion propose une manière plus stable de reconnaître une difficulté et d'y répondre avec courage.",
     perspective:
@@ -171,7 +167,6 @@ export const RESOURCE_TOPICS: ResourceTopic[] = [
     seoTitle: "TDAH et études : attention, organisation | Nicolas Devaux",
     description:
       "Procrastination, organisation, attention fluctuante et TDAH : repères et stratégies concrètes pour les étudiants.",
-    eyebrow: "Étudiants · Fonctions exécutives",
     intro:
       "Commencer une tâche, estimer sa durée ou maintenir un effort sans échéance immédiate peut être difficile, avec ou sans TDAH. Ces ressources s'intéressent aux mécanismes concrets du travail étudiant plutôt qu'aux injonctions à mieux se motiver.",
     perspective:

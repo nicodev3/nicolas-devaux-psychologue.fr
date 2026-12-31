@@ -61,7 +61,7 @@ const SCALE_OPTIONS = SCALE.map(([value, label]) => ({ value, label }));
     >
       <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
-          <SectionHeading class="mb-1" eyebrow="02 — Synthèse" title="Résultats" />
+          <SectionHeading class="mb-1" title="Résultats" />
           <p class="text-sm text-ink-tertiary">
             FSCRS — Autocritique et auto-apaisement<span x-show="completedOn" x-cloak><span x-text="` · ${completedOn}`"></span></span>
           </p>
@@ -101,7 +101,7 @@ const SCALE_OPTIONS = SCALE.map(([value, label]) => ({ value, label }));
         </div>
 
         <div class="rounded-xl border border-border-subtle p-4">
-          <p class="mb-1 text-xs font-medium uppercase tracking-wider text-ink-tertiary">Soi inadéquat</p>
+          <p class="mb-1 text-sm font-medium text-ink-tertiary">Soi inadéquat</p>
           <p class="mb-2 text-sm text-ink-secondary">Sentiment d'échec et d'insuffisance</p>
           <p class="font-display text-2xl text-ink-primary">
             <span x-text="isScore"></span><span class="text-base text-ink-tertiary">/36</span>
@@ -112,7 +112,7 @@ const SCALE_OPTIONS = SCALE.map(([value, label]) => ({ value, label }));
         </div>
 
         <div class="rounded-xl border border-border-subtle p-4">
-          <p class="mb-1 text-xs font-medium uppercase tracking-wider text-ink-tertiary">Soi haï</p>
+          <p class="mb-1 text-sm font-medium text-ink-tertiary">Soi haï</p>
           <p class="mb-2 text-sm text-ink-tertiary">Hostilité, dégoût ou désir de se punir</p>
           <p class="font-display text-2xl text-ink-primary">
             <span x-text="hsScore"></span><span class="text-base text-ink-tertiary">/20</span>
@@ -123,7 +123,7 @@ const SCALE_OPTIONS = SCALE.map(([value, label]) => ({ value, label }));
         </div>
 
         <div class="rounded-xl border border-border-subtle p-4 sm:col-span-2">
-          <p class="mb-1 text-xs font-medium uppercase tracking-wider text-ink-tertiary">Soi apaisé</p>
+          <p class="mb-1 text-sm font-medium text-ink-tertiary">Soi apaisé</p>
           <p class="mb-2 text-sm text-ink-secondary">Capacité à se rassurer et à se soutenir</p>
           <div class="mb-3 flex flex-wrap items-end gap-3">
             <p class="font-display text-2xl text-ink-primary">

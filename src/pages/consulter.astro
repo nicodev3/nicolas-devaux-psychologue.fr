@@ -16,7 +16,6 @@ import {
   description="Consulter au cabinet à Sceaux (63 rue Houdan) : accès RER B, premier rendez-vous et tarifs des consultations."
   pubDate={new Date("March 07 2026")}
   showDate={false}
-  eyebrow="Consultations"
 >
   <section class="flex flex-col gap-8 xl:gap-10">
     <p>
@@ -25,17 +24,17 @@ import {
     </p>
 
     <div>
-      <SectionHeading class="mb-4" eyebrow="01 — Début" title="Premier rendez-vous" />
+      <SectionHeading class="mb-4" title="Premier rendez-vous" />
       <p>
         Les premières séances permettent de clarifier votre demande, de comprendre
         ce que vous traversez et de définir ensemble le cadre de travail le plus
-        adapté. Je propose une{" "}<a href="/psychotherapie/" class="text-link">psychothérapie intégrative</a>, qui s'appuie sur les{" "}<a href="/therapie-cognitive-et-comportementale/" class="text-link">thérapies cognitives et comportementales (TCC)</a> et
+        adapté. Je propose une{" "}<a href="/psychotherapie/" class="text-link">psychothérapie intégrative</a>, qui s'appuie notamment sur les{" "}<a href="/therapie-cognitive-et-comportementale/" class="text-link">thérapies cognitives et comportementales (TCC)</a> et
         sur l'<a href="/therapie-acceptation-et-engagement/" class="text-link">ACT</a>, ajustées à votre situation.
       </p>
     </div>
 
     <div>
-      <SectionHeading class="mb-4" eyebrow="02 — Suivi" title="Déroulement de l'accompagnement" />
+      <SectionHeading class="mb-4" title="Déroulement de l'accompagnement" />
       <p>
         Le suivi est ajusté à vos besoins, à vos objectifs et à votre rythme. Il
         peut s'agir d'un travail bref et ciblé ou d'un accompagnement plus approfondi.
@@ -47,7 +46,7 @@ import {
     </div>
 
     <div>
-      <SectionHeading class="mb-4" eyebrow="03 — Tarifs" title="Tarifs et remboursement" />
+      <SectionHeading class="mb-4" title="Tarifs et remboursement" />
       <p>
         Pour le détail des tarifs et des horaires, consultez la page{" "}<a href="/tarifs/" class="text-link">Tarifs</a>.
       </p>
@@ -64,7 +63,7 @@ import {
     </div>
 
     <div>
-      <SectionHeading class="mb-4" eyebrow="04 — Accès" title="Adresse et accès au cabinet" />
+      <SectionHeading class="mb-4" title="Adresse et accès au cabinet" />
       <p>
         <strong>{CABINET_ADDRESS_LINE}</strong> — à proximité de {NEARBY_CITIES}. Voir aussi la page{" "}<a href="/psychologue-sceaux/" class="text-link">Psychologue à Sceaux</a> pour l'accès détaillé et la zone
         desservie.
@@ -116,7 +115,7 @@ import {
     </div>
 
     <div>
-      <SectionHeading class="mb-4" eyebrow="05 — Rendez-vous" title="Modalités et prise de rendez-vous" />
+      <SectionHeading class="mb-4" title="Modalités et prise de rendez-vous" />
       <ul>
         <li>Consultations sur rendez-vous uniquement.</li>
         <li>Cabinet à Sceaux et <a href="/psychologue-en-ligne/" class="text-link">téléconsultation</a> selon les situations.</li>
@@ -125,8 +124,8 @@ import {
       <BookingEmbed location="Page Consulter" class="mt-6" />
     </div>
 
-    <div class="border-l-4 border-border-strong bg-surface-muted py-4 pl-5 pr-2 md:pr-4">
-      <SectionHeading class="mb-4" eyebrow="06 — Information" title="Mon Soutien Psy" />
+    <div class="bg-surface-muted p-5 md:p-6">
+      <SectionHeading class="mb-4" title="Mon Soutien Psy" />
       <p class="mb-0 text-sm text-ink-secondary">
         Je ne prends plus de nouveaux patients dans ce dispositif. Les informations utiles pour les personnes déjà
         suivies sont sur la page{" "}<a href="/mon-soutien-psy/" class="text-link">Mon Soutien Psy</a>.

@@ -23,8 +23,7 @@ const meta = [`${questions} questions`, duration, "Réponses privées"];
 ---
 
 <header class="mb-10 md:mb-12" x-show="!submitted">
-  <p class="typo-eyebrow mb-3 md:mb-4">Le questionnaire</p>
-  <h2 class="font-display typo-h1 mb-2 text-pretty text-ink-primary md:mb-3">{title}</h2>
+  <h2 class="font-display typo-display-lg mb-2 text-ink-primary md:mb-3">{title}</h2>
   <p class="mb-5 text-sm text-ink-tertiary">{subtitle}</p>
 
   <ul class="mb-6 flex list-none flex-wrap gap-2 p-0">
@@ -38,11 +37,11 @@ const meta = [`${questions} questions`, duration, "Réponses privées"];
   </ul>
 
   <div class="rounded-xl border border-border-subtle bg-secondary/40 p-5 md:p-6">
-    <SectionHeading class="mb-4" eyebrow="01 — Consignes" title="Instructions" />
+    <SectionHeading class="mb-4" title="Instructions" />
     <div class="mb-5 space-y-3 text-sm leading-relaxed text-ink-secondary">
       <slot />
     </div>
-    <p class="font-ui mb-2 text-xs font-medium uppercase tracking-wider text-ink-tertiary">Échelle de réponse</p>
+    <p class="font-ui mb-2 text-sm font-medium text-ink-tertiary">Échelle de réponse</p>
     <ul class="grid list-none grid-cols-1 gap-2 p-0 text-sm sm:grid-cols-2">
       {
         scale.map(([value, label]) => (

@@ -2,8 +2,6 @@
 import type { CollectionEntry } from "astro:content";
 import { Picture } from "astro:assets";
 import { applyFrenchTypography } from "../utils/frenchTypography.js";
-import type { BlogTag } from "../consts";
-import { BLOG_TAG_LABELS } from "../consts";
 
 interface Props {
   posts: CollectionEntry<"blog">[];
@@ -11,17 +9,6 @@ interface Props {
 
 const { posts } = Astro.props;
 
-const TAG_KICKERS: Partial<Record<BlogTag, string>> = {
-  sommeil: "Sommeil",
-  act: "ACT",
-  compassion: "Compassion",
-  etudiants: "Études",
-  therapies: "Thérapies",
-  "pleine-conscience": "Pleine conscience",
-  couple: "Couple",
-  consulter: "Consulter",
-  outils: "Outils",
-};
 ---
 
 {
@@ -30,7 +17,7 @@ const TAG_KICKERS: Partial<Record<BlogTag, string>> = {
       class="relative left-1/2 w-screen -translate-x-1/2 bg-surface-muted py-16 md:py-[7.5rem]"
       aria-labelledby="related-articles-heading"
     >
-      <div class="mx-auto w-full max-w-[1140px] px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto w-full max-w-shell px-4 sm:px-6 lg:px-8">
         <div class="mb-10 flex flex-col items-start justify-between gap-6 md:mb-12 md:flex-row md:items-end">
           <div>
             <h2
@@ -53,10 +40,6 @@ const TAG_KICKERS: Partial<Record<BlogTag, string>> = {
 
         <div class="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-8">
           {posts.map((post) => {
-            const tag = post.data.tags?.[0] as BlogTag | undefined;
-            const kicker = tag
-              ? (TAG_KICKERS[tag] ?? BLOG_TAG_LABELS[tag] ?? "Article")
-              : "Article";
             return (
               <article class="group">
                 <a href={`/blog/${post.id}/`} class="block no-underline">
@@ -75,7 +58,6 @@ const TAG_KICKERS: Partial<Record<BlogTag, string>> = {
                       />
                     </div>
                   )}
-                  <p class="typo-eyebrow mb-3">{kicker}</p>
                   <h3 class="font-display typo-display-md mb-3 text-pretty text-ink-primary transition-colors group-hover:text-ink-secondary">
                     {applyFrenchTypography(post.data.title)}
                   </h3>

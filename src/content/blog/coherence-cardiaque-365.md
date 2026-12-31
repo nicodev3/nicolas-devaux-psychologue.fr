@@ -48,7 +48,7 @@ Installez-vous assis, les pieds posés au sol si possible, le dos soutenu ou red
 
 Commencez par observer votre respiration sans chercher à la modifier immédiatement. Puis installez progressivement un rythme simple :
 
-<div class="breathing-bubble" aria-label="Guide visuel de respiration : inspirez quand la bulle monte, expirez quand elle descend">
+<div class="breathing-bubble" role="group" aria-label="Guide visuel de respiration : inspirez quand la bulle monte, expirez quand elle descend">
   <div class="breathing-bubble__track" aria-hidden="true">
     <div class="breathing-bubble__orb"></div>
   </div>

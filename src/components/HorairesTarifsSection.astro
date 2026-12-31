@@ -13,88 +13,60 @@ import {
   SESSION_PRICE,
 } from "../consts";
 
+const hours = [
+  { label: OPENING_WEEKDAYS_LABEL, value: OPENING_WEEKDAYS_HOURS },
+  { label: OPENING_FRIDAY_LABEL, value: OPENING_FRIDAY_HOURS },
+  { label: OPENING_SATURDAY_LABEL, value: OPENING_SATURDAY_HOURS },
+  { label: "Autres jours", value: "Fermé" },
+] as const;
+
 const tariffs = [
   { label: "Consultation individuelle", duration: SESSION_DURATION, price: SESSION_PRICE },
   { label: "Consultation en visio", duration: SESSION_DURATION, price: SESSION_PRICE },
 ] as const;
 ---
 
-<section
-  id="horaires-tarifs"
-  class="py-16 md:py-[7.5rem]"
-  aria-labelledby="horaires-tarifs-heading"
->
-  <div class="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
-    <div>
-      <SectionHeading
-        class="mb-8"
-        eyebrow="05 — Pratique"
-        title="Horaires et tarifs"
-        id="horaires-tarifs-heading"
-      />
+<section id="horaires-tarifs" class="bg-surface-accent" aria-labelledby="horaires-tarifs-heading">
+  <div class="mx-auto max-w-shell px-4 py-16 sm:px-6 md:py-28 lg:px-8">
+    <SectionHeading class="mb-10 md:mb-14" title="Horaires et tarifs" id="horaires-tarifs-heading" />
 
-      <div class="space-y-6">
-        <div class="rounded-lg bg-surface-muted p-6">
-          <h3
-            class="mb-4 font-ui text-sm font-bold uppercase tracking-wider text-ink-primary"
-            id="horaires-heading"
-          >
-            Horaires d'ouverture
-          </h3>
-          <ul class="space-y-2 text-ink-secondary" role="list">
-            <li class="flex flex-wrap justify-between gap-x-4 gap-y-1">
-              <span>{OPENING_WEEKDAYS_LABEL}</span>
-              <span class="tabular-nums">{OPENING_WEEKDAYS_HOURS}</span>
-            </li>
-            <li class="flex flex-wrap justify-between gap-x-4 gap-y-1">
-              <span>{OPENING_FRIDAY_LABEL}</span>
-              <span class="tabular-nums">{OPENING_FRIDAY_HOURS}</span>
-            </li>
-            <li class="flex flex-wrap justify-between gap-x-4 gap-y-1">
-              <span>{OPENING_SATURDAY_LABEL}</span>
-              <span class="tabular-nums">{OPENING_SATURDAY_HOURS}</span>
-            </li>
-            <li class="flex flex-wrap justify-between gap-x-4 gap-y-1">
-              <span>Autres jours</span>
-              <span>Fermé</span>
-            </li>
-          </ul>
-          <p class="mt-3 font-ui text-sm text-ink-secondary">{OPENING_APPOINTMENT_NOTE}</p>
-        </div>
-        <p class="font-ui text-sm text-ink-secondary">
+    <div class="grid gap-x-16 gap-y-12 md:grid-cols-2">
+      <div role="group" aria-labelledby="horaires-heading">
+        <h3 class="font-ui mb-3 text-xl font-bold text-ink-primary" id="horaires-heading">Horaires d'ouverture</h3>
+        <ul class="font-ui text-xl leading-snug text-ink-primary" role="list">
+          {
+            hours.map(({ label, value }) => (
+              <li class="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-border-strong py-3.5">
+                <span>{label}</span>
+                <span class="tabular-nums">{value}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="font-ui mt-5 mb-0 text-lg leading-snug text-ink-secondary">{OPENING_APPOINTMENT_NOTE}</p>
+      </div>
+
+      <div role="group" aria-labelledby="tarifs-heading">
+        <h3 id="tarifs-heading" class="font-ui mb-3 text-xl font-bold text-ink-primary">Tarifs des consultations</h3>
+        {
+          tariffs.map(({ label, duration, price }) => (
+            <div class="flex items-center justify-between gap-4 border-b border-border-strong py-3.5">
+              <div class="min-w-0">
+                <h4 class="font-ui mb-0 text-xl leading-snug font-medium text-ink-primary">{label}</h4>
+                <span class="font-ui text-lg text-ink-secondary">{duration}</span>
+              </div>
+              <span class="font-display shrink-0 text-[2.25rem] leading-none text-ink-primary tabular-nums">{price}</span>
+            </div>
+          ))
+        }
+        <p class="font-ui mt-5 text-lg leading-snug text-ink-secondary">
           Paiement : chèques, espèces et virement bancaire. Cartes bancaires non acceptées.
         </p>
-      </div>
-    </div>
-
-    <div class="space-y-4" aria-labelledby="tarifs-heading">
-      <h3
-        id="tarifs-heading"
-        class="mb-4 font-ui text-sm font-bold uppercase tracking-wider text-ink-primary"
-      >
-        Tarifs des consultations
-      </h3>
-      {
-        tariffs.map(({ label, duration, price }) => (
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-border-strong p-6">
-            <div class="min-w-0 flex-[1_1_10rem]">
-              <h4 class="typo-body-lg mb-0 text-ink-primary">{label}</h4>
-              <span class="text-sm text-ink-secondary">{duration}</span>
-            </div>
-            <span class="font-display text-[1.75rem] leading-none text-ink-primary tabular-nums">
-              {price}
-            </span>
-          </div>
-        ))
-      }
-      <p class="mt-6 px-6 text-sm text-ink-secondary">
-        <a href="/tarifs/" class="tap-target text-link">Voir tous les tarifs</a>
-      </p>
-      {/* Le bouton flottant se masque sur cette section : elle doit garder son propre bouton. */}
-      <div class="px-6 pt-2">
-        <BookingLink location="Horaires et tarifs" size="lg" class="w-full justify-center sm:w-auto">
-          Prendre rendez-vous
-        </BookingLink>
+        <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+          {/* Le bouton flottant se masque sur cette section : elle doit garder son propre bouton. */}
+          <BookingLink location="Horaires et tarifs" size="lg" class="w-full sm:w-auto">Prendre rendez-vous</BookingLink>
+          <a href="/tarifs/" class="tap-target text-link font-ui text-lg font-bold">Voir tous les tarifs</a>
+        </div>
       </div>
     </div>
   </div>

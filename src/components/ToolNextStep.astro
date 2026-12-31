@@ -24,7 +24,6 @@ const nextStep = TOOLS.find((tool) => tool.href === currentPath)?.nextStep;
       x-show={gated ? "submitted" : undefined}
       x-cloak={gated ? true : undefined}
     >
-      <p class="typo-eyebrow mb-3">Pour aller plus loin</p>
       <h3 class="font-display typo-display-md mb-2 text-ink-primary">{nextStep.label}</h3>
       <p class="mb-6 max-w-2xl text-sm leading-relaxed text-ink-secondary">{nextStep.note}</p>
       <a

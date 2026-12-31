@@ -1,74 +1,62 @@
 ---
 import { Picture } from "astro:assets";
-import portrait from "../assets/nicolas-devaux-portrait.webp";
+import portrait from "../assets/nicolas-devaux.webp";
 import BookingLink from "./BookingLink.astro";
 import BookingNote from "./BookingNote.astro";
-import { buttonClasses } from "./ui/button";
 import { CONSULTATION_AVAILABILITY } from "../data/consultation-availability";
 
 const { isFull } = CONSULTATION_AVAILABILITY;
 ---
 
-<section
-  id="hero"
-  class="w-full py-16 md:py-[7.5rem]"
-  aria-labelledby="hero-heading"
->
-  <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 gap-y-6 md:grid-cols-12 md:gap-x-16">
-    <div class="min-w-0 self-center md:col-span-7 md:row-start-1 md:self-end">
-      <h1 id="hero-heading" class="font-display hero-heading-display mb-3 text-ink-primary md:mb-8">
-        Nicolas Devaux
+<section id="hero" class="w-full" aria-labelledby="hero-heading">
+  {/* Le titre raccorde son veinage à celui de l'en-tête (5rem de haut). */}
+  <div class="walnut [--walnut-shift:-5rem]">
+    <div class="mx-auto max-w-shell px-4 pt-10 pb-14 sm:px-6 md:pt-30 md:pb-34 lg:px-8">
+      <h1
+        id="hero-heading"
+        class="font-display mb-0 max-w-[14em] text-on-board text-[clamp(2.5rem,6vw,5.375rem)] leading-[1.08] tracking-[-0.015em] text-balance"
+      >
+        Nicolas Devaux, psychologue clinicien
       </h1>
-      <p class="font-display mb-0 text-xl text-ink-primary md:text-[1.75rem] md:leading-snug">
-        Psychologue clinicien<span class="hidden md:inline">{" ·"}</span>{" "}<br class="md:hidden" />cabinet et visio
-      </p>
     </div>
+  </div>
 
-    {/* Sous md, le portrait tient à côté du nom : le visage reste visible dès le premier écran. */}
-    <div class="w-28 sm:w-36 md:col-span-5 md:col-start-8 md:row-span-2 md:row-start-1 md:w-full md:self-center">
+  <div class="mx-auto grid max-w-shell gap-x-16 gap-y-8 px-4 pt-10 pb-16 sm:px-6 md:pt-16 md:pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:px-8">
+    <div>
       <Picture
         src={portrait}
         alt="Nicolas Devaux - Psychologue clinicien à Sceaux"
         formats={["avif", "webp"]}
         fallbackFormat="webp"
-        widths={[240, 400, 560, 720]}
-        sizes="(max-width: 639px) 7rem, (max-width: 767px) 9rem, 21rem"
+        widths={[112, 144, 224, 288, 432]}
+        sizes="(max-width: 767px) 7rem, 9rem"
         loading="eager"
         fetchpriority="high"
-        pictureAttributes={{ class: "block overflow-hidden rounded-xl shadow-lg md:ms-auto md:max-w-84 md:shadow-2xl" }}
+        pictureAttributes={{ class: "block w-28 shrink-0 md:w-36" }}
         class="block h-auto w-full"
       />
     </div>
 
-    <div class="col-span-2 min-w-0 md:col-span-7 md:row-start-2 md:self-start">
-      <p class="typo-body-lg mb-8 max-w-xl text-ink-secondary md:mb-10">
-        Psychologue diplômé de l'Université Paris Cité, je vous reçois dans un cadre bienveillant,
-        confidentiel et adapté. Je pratique la psychothérapie intégrative : elle associe plusieurs
-        approches, choisies avec vous selon vos besoins.
+    <div>
+      <p class="typo-body-lg mb-8 max-w-xl text-ink-secondary">
+        Psychologue diplômé de l'Université Paris Cité, je vous reçois dans un cadre bienveillant et
+        confidentiel. Je pratique la psychothérapie intégrative : elle associe plusieurs
+        approches, selon vos besoins.
       </p>
       {/* Cabinet complet : l'état est annoncé ici, juste au-dessus du seul bouton qu'il concerne. */}
       {isFull && (
-        <p class="font-ui mb-5 max-w-xl text-sm leading-relaxed text-ink-secondary" data-consultation-availability>
-          <strong class="font-semibold text-warning-ink">{CONSULTATION_AVAILABILITY.title}.</strong>
+        <p class="font-ui mb-5 max-w-xl text-lg leading-snug text-ink-secondary" data-consultation-availability>
+          <strong class="text-warning-ink">{CONSULTATION_AVAILABILITY.title}.</strong>
           {" "}{CONSULTATION_AVAILABILITY.message} {CONSULTATION_AVAILABILITY.followUpNote}
         </p>
       )}
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-        <BookingLink
-          location="Hero"
-          size="lg"
-          class={isFull ? "w-full sm:w-auto" : "shadow-(--shadow-button-primary)"}
-        >
-          Prendre rendez-vous
-        </BookingLink>
-        <a
-          href="/psychologue-sceaux/"
-          class={buttonClasses({ variant: "link", className: "inline-flex min-h-11 items-center text-sm" })}
-        >
-          Cabinet à Sceaux
-        </a>
+      <div class="flex flex-wrap items-center gap-x-7 gap-y-4">
+        <BookingLink location="Hero" size="lg" class="w-full sm:w-auto">Prendre rendez-vous</BookingLink>
+        <BookingNote />
       </div>
-      <BookingNote class="mt-4" />
+      <a href="/psychologue-sceaux/" class="tap-target text-link font-ui mt-6 text-lg font-medium">
+        Cabinet à Sceaux
+      </a>
     </div>
   </div>
 </section>

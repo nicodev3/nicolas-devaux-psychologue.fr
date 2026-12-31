@@ -7,7 +7,7 @@ import SectionHeading from "../components/SectionHeading.astro";
 import BookingLink from "../components/BookingLink.astro";
 import BookingNote from "../components/BookingNote.astro";
 import BookingFab from "../components/BookingFab.astro";
-import portrait from "../assets/nicolas-devaux-portrait.webp";
+import portrait from "../assets/nicolas-devaux.webp";
 import { RPPS_NUMBER } from "../consts";
 
 const introVideoPath = path.join(process.cwd(), "public", "media", "a-propos-intro.mp4");
@@ -27,12 +27,11 @@ const milestones = [
 <Layout
   title="Nicolas Devaux, psychologue clinicien"
   seoTitle="Nicolas Devaux | Psychologue clinicien à Sceaux"
-  description="Nicolas Devaux, psychologue clinicien à Sceaux : parcours, diplômes et approche intégrative en psychothérapie (TCC et ACT). Cabinet et visioconférence."
+  description="Nicolas Devaux, psychologue clinicien à Sceaux : parcours, diplômes et approche intégrative en psychothérapie (dont TCC et ACT). Cabinet et visioconférence."
   lede="Je vous propose un cadre de travail clair, sérieux et humain, pour mieux comprendre ce que vous traversez et avancer à votre rythme."
   pubDate={new Date("November 01 2024")}
   showDate={false}
   blogPost={false}
-  eyebrow="À propos"
   compactHero
   wideContent
 >
@@ -43,17 +42,17 @@ const milestones = [
       aria-label="Nicolas Devaux en bref"
       data-booking-fab-hide
     >
-      <div class="grid grid-cols-[8rem_minmax(0,1fr)] items-center gap-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8 lg:sticky lg:top-28 lg:grid-cols-1 lg:gap-6">
+      <div class="grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-8 lg:sticky lg:top-28 lg:grid-cols-1 lg:gap-6">
         <Picture
           src={portrait}
           alt="Nicolas Devaux, psychologue clinicien à Sceaux"
           formats={["avif", "webp"]}
           fallbackFormat="webp"
           widths={[256, 400, 576, 790]}
-          sizes="(max-width: 639px) 8rem, (max-width: 1023px) 11rem, 18rem"
+          sizes="(max-width: 639px) 6rem, (max-width: 1023px) 8rem, 10rem"
           loading="eager"
           fetchpriority="high"
-          pictureAttributes={{ class: "block overflow-hidden rounded-xl shadow-lg" }}
+          pictureAttributes={{ class: "block lg:w-40" }}
           class="block h-auto w-full"
         />
         <dl class="space-y-2 font-ui text-sm lg:order-3">
@@ -124,10 +123,10 @@ const milestones = [
         </p>
         <p>
           Je pratique une{" "}<a href="/psychotherapie/" class="text-link">psychothérapie intégrative</a>. Elle
-          s'appuie principalement sur les{" "}<a
+          inclut les avancées de divers champs de la psychologie, notamment les{" "}<a
             href="/therapie-cognitive-et-comportementale/"
             class="text-link">thérapies cognitives et comportementales (TCC)</a
-          >{" "}et sur la{" "}<a href="/therapie-acceptation-et-engagement/" class="text-link"
+          >{" "}et la{" "}<a href="/therapie-acceptation-et-engagement/" class="text-link"
             >thérapie d'acceptation et d'engagement (ACT)</a
           >, avec un éclairage psychodynamique. Cela me permet d'adapter le travail à votre situation plutôt que
           d'appliquer une méthode unique à tout le monde.

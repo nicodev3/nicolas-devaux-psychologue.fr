@@ -26,7 +26,6 @@ type Props = Omit<CollectionEntry<"blog">["data"], "tags" | "published"> & {
   showDate?: boolean;
   readingTimeMinutes?: number;
   hasFaq?: boolean;
-  eyebrow?: string;
   /** Accroche visible du hero intérieur (distincte de la meta description). */
   lede?: string;
   wideContent?: boolean;
@@ -49,7 +48,6 @@ const {
   showDate = true,
   readingTimeMinutes,
   hasFaq = false,
-  eyebrow,
   lede,
   wideContent = false,
   compactHero = false,
@@ -66,21 +64,6 @@ const isBlogArticle = blogPost && Astro.url.pathname.startsWith("/blog/");
 const readingTimeLabel = readingTimeMinutes ? `${readingTimeMinutes} min de lecture` : "Lecture";
 const articleUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
 
-const TAG_KICKERS: Record<string, string> = {
-  sommeil: "Psychologie & sommeil",
-  act: "ACT · Flexibilité psychologique",
-  compassion: "Compassion · Relation à soi",
-  etudiants: "Études · Attention",
-  therapies: "Psychothérapie · Approches",
-  "pleine-conscience": "Pleine conscience · Pratiques",
-  couple: "Thérapie de couple",
-  consulter: "Psychologie · Repères",
-  outils: "Santé mentale · Outils",
-};
-const articleKicker =
-  tags.length > 0 ? (TAG_KICKERS[tags[0]] ?? "Santé mentale · Article") : "Santé mentale · Article";
-
-const interiorEyebrow = eyebrow ?? "Cabinet de psychologie";
 const resolvedHeroImage = heroImage as ImageMetadata | undefined;
 ---
 
@@ -107,32 +90,16 @@ const resolvedHeroImage = heroImage as ImageMetadata | undefined;
       isBlogArticle ? (
         <main id="contenu" tabindex="-1">
           {/* Header article — centré, container 1140 */}
-          <header class="mx-auto max-w-[1140px] px-4 pt-12 text-center sm:px-6 md:pt-20 lg:px-8">
+          <header class="mx-auto max-w-shell px-4 pt-12 text-center sm:px-6 md:pt-20 lg:px-8">
             <a
               href="/blog/"
-              class="group mb-10 inline-flex items-center gap-2 font-ui text-sm font-medium tracking-widest text-ink-secondary uppercase transition-colors hover:text-ink-primary md:mb-12"
+              class="group mb-10 inline-flex items-center gap-2 font-ui text-lg font-medium text-ink-secondary transition-colors hover:text-ink-primary md:mb-12"
             >
               <span aria-hidden="true">←</span>
               <span>Retour au blog</span>
             </a>
 
             <div class="mx-auto max-w-3xl">
-              {tags.length > 0 ? (
-                <div class="mb-6 flex flex-wrap justify-center gap-2">
-                  {tags.slice(0, 1).map((tag) => (
-                    <a
-                      href={`/blog/?tag=${tag}`}
-                      class="typo-eyebrow"
-                      data-tag-link={tag}
-                    >
-                      {articleKicker}
-                    </a>
-                  ))}
-                </div>
-              ) : (
-                <p class="typo-eyebrow mb-6">{articleKicker}</p>
-              )}
-
               <h1 class="font-display hero-heading-display mb-8 text-pretty text-ink-primary">
                 {formattedTitle}
               </h1>
@@ -167,7 +134,7 @@ const resolvedHeroImage = heroImage as ImageMetadata | undefined;
 
           {/* Image featured — 1140, ratio 21/9 */}
           {heroImage && (
-            <div class="mx-auto max-w-[1140px] px-4 py-10 sm:px-6 md:py-16 lg:px-8">
+            <div class="mx-auto max-w-shell px-4 py-10 sm:px-6 md:py-16 lg:px-8">
               <figure class="aspect-[21/9] w-full overflow-hidden rounded-sm bg-surface-footer">
                 <Picture
                   src={heroImage}
@@ -192,7 +159,7 @@ const resolvedHeroImage = heroImage as ImageMetadata | undefined;
           {/* Corps — max-w-2xl centré */}
           <article class="mx-auto max-w-2xl px-4 pb-16 sm:px-6 md:pb-24">
             {description && (
-              <p class="article-lead mb-10 border-l-2 border-info-border pl-6 text-lg italic leading-relaxed text-ink-primary md:mb-12 md:text-[1.125rem]">
+              <p class="article-lead mb-10 typo-body-lg text-ink-primary md:mb-12">
                 {description}
               </p>
             )}
@@ -207,7 +174,7 @@ const resolvedHeroImage = heroImage as ImageMetadata | undefined;
                   {tags.map((tag) => (
                     <a
                       href={`/blog/?tag=${tag}`}
-                      class="rounded-full bg-surface-muted px-4 py-1 font-ui text-xs font-semibold tracking-wide text-ink-secondary uppercase transition-colors hover:bg-border-subtle hover:text-ink-primary"
+                      class="rounded-full bg-surface-muted px-4 py-1 font-ui text-sm font-medium text-ink-secondary transition-colors hover:bg-border-subtle hover:text-ink-primary"
                       data-tag-link={tag}
                     >
                       {BLOG_TAG_LABELS[tag]}
@@ -229,7 +196,6 @@ const resolvedHeroImage = heroImage as ImageMetadata | undefined;
               title={title}
               description={description}
               lede={lede}
-              eyebrow={interiorEyebrow}
               heroImage={resolvedHeroImage ?? undefined}
               heroAlt={heroAlt}
               heroCredit={heroCredit}
@@ -240,7 +206,6 @@ const resolvedHeroImage = heroImage as ImageMetadata | undefined;
             <Breadcrumb title={title} />
             {compactHero && (
               <header class="mb-10 md:mb-12">
-                <p class="typo-eyebrow mb-4">{interiorEyebrow}</p>
                 <h1 class="font-display typo-h1 mb-6 text-pretty text-ink-primary md:mb-8">
                   {formattedTitle}
                 </h1>

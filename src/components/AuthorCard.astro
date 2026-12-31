@@ -1,6 +1,6 @@
 ---
 import { Picture } from "astro:assets";
-import portrait from "../assets/nicolas_devaux.webp";
+import portrait from "../assets/nicolas-devaux.webp";
 import { RPPS_NUMBER } from "../consts";
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 const { class: className, linked = true } = Astro.props;
 
 const cardClasses = [
-  "flex max-w-md items-start gap-4 rounded-xl border border-border-subtle bg-surface-raised px-4 py-3.5 shadow-sm transition-colors",
+  "flex max-w-md items-start gap-4 rounded-xl border border-border-subtle bg-surface-raised px-4 py-3.5 transition-colors",
   linked ? "group no-underline hover:text-brand" : "",
   className,
 ];
@@ -21,22 +21,22 @@ const cardClasses = [
 {
   linked ? (
     <a href="/nicolas-devaux-psychologue/" class:list={cardClasses} aria-label="Nicolas Devaux — à propos">
-      <div class="relative size-19 shrink-0 overflow-hidden rounded-full bg-surface-muted ring-2 ring-surface-page shadow-sm md:size-20">
+      <div class="w-20 shrink-0">
         <Picture
           src={portrait}
           alt="Nicolas Devaux, psychologue clinicien à Sceaux"
           width={160}
-          height={160}
+          height={185}
           formats={["avif", "webp"]}
           fallbackFormat="webp"
           densities={[1, 2]}
           loading="eager"
           fetchpriority="high"
-          class="size-full object-contain object-center"
+          class="block h-auto w-full"
         />
       </div>
       <div class="min-w-0 flex flex-col gap-1 pt-0.5">
-        <p class="font-display text-lg font-semibold leading-tight tracking-tight text-ink-primary group-hover:text-brand md:text-xl">
+        <p class="font-display text-lg leading-tight text-ink-primary group-hover:text-brand md:text-xl">
           Nicolas Devaux
         </p>
         <p class="typo-meta-caps text-ink-secondary">Psychologue · Psychothérapeute</p>
@@ -49,22 +49,22 @@ const cardClasses = [
     </a>
   ) : (
     <aside class:list={cardClasses} aria-label="Présentation du praticien">
-      <div class="relative size-19 shrink-0 overflow-hidden rounded-full bg-surface-muted ring-2 ring-surface-page shadow-sm md:size-20">
+      <div class="w-20 shrink-0">
         <Picture
           src={portrait}
           alt="Nicolas Devaux, psychologue clinicien à Sceaux"
           width={160}
-          height={160}
+          height={185}
           formats={["avif", "webp"]}
           fallbackFormat="webp"
           densities={[1, 2]}
           loading="eager"
           fetchpriority="high"
-          class="size-full object-contain object-center"
+          class="block h-auto w-full"
         />
       </div>
       <div class="min-w-0 flex flex-col gap-1 pt-0.5">
-        <p class="font-display text-lg font-semibold leading-tight tracking-tight text-ink-primary md:text-xl">
+        <p class="font-display text-lg leading-tight text-ink-primary md:text-xl">
           Nicolas Devaux
         </p>
         <p class="typo-meta-caps text-ink-secondary">Psychologue · Psychothérapeute</p>

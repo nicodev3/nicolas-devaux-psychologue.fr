@@ -81,7 +81,7 @@ export function OpenGraphImage({
             inset: 0,
             display: "flex",
             backgroundImage:
-              "linear-gradient(90deg, rgba(249,249,249,0.98) 0%, rgba(249,249,249,0.94) 38%, rgba(249,249,249,0.38) 66%, rgba(249,249,249,0.04) 100%)",
+              "linear-gradient(90deg, rgba(241,235,223,0.98) 0%, rgba(241,235,223,0.94) 38%, rgba(241,235,223,0.38) 66%, rgba(241,235,223,0.04) 100%)",
           }}
         />
         <div
@@ -100,8 +100,6 @@ export function OpenGraphImage({
               fontSize: 21,
               fontWeight: 600,
               color: OG_TEXT_MUTED,
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
             }}
           >
             Outils psychologiques

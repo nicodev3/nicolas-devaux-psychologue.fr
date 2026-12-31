@@ -32,14 +32,12 @@ const posts = (await getCollection("blog"))
     <InteriorHero
       title={topic.title}
       description={topic.intro}
-      eyebrow={topic.eyebrow}
     />
     <main class="page-shell page-shell--flush-top">
       <Breadcrumb title={topic.title} />
       <p class="mb-12 max-w-2xl text-pretty text-ink-secondary md:mb-16">{topic.perspective}</p>
 
       <section class="mb-14 md:mb-18" aria-labelledby="questions-heading">
-        <p class="typo-eyebrow mb-3">Repères</p>
         <h2 id="questions-heading" class="font-display typo-display-lg mb-7 text-ink-primary">
           Questions abordées
         </h2>
@@ -54,7 +52,6 @@ const posts = (await getCollection("blog"))
       </section>
 
       <section class="mb-14 md:mb-18" aria-labelledby="articles-heading">
-        <p class="typo-eyebrow mb-3">Lecture</p>
         <h2 id="articles-heading" class="font-display typo-display-lg mb-7 text-ink-primary">Articles du parcours</h2>
         <div class="divide-y divide-border-subtle border-y border-border-subtle">
           {posts.map((post) => (
@@ -74,7 +71,6 @@ const posts = (await getCollection("blog"))
       </section>
 
       <section class="mb-14 md:mb-18" aria-labelledby="links-heading">
-        <p class="typo-eyebrow mb-3">Approches et outils</p>
         <h2 id="links-heading" class="font-display typo-display-lg mb-7 text-ink-primary">Pour approfondir</h2>
         <div class="grid gap-x-10 gap-y-7 md:grid-cols-2">
           {topic.links.map((link) => (
@@ -89,7 +85,7 @@ const posts = (await getCollection("blog"))
         </div>
       </section>
 
-      <aside class="border-l-2 border-border-strong py-2 pl-5 text-sm text-pretty text-ink-secondary">
+      <aside class="max-w-2xl text-sm text-pretty text-ink-secondary">
         {topic.scopeNote}
       </aside>
     </main>

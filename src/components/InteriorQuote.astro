@@ -24,15 +24,12 @@ const formattedAttribution = applyFrenchTypography(attribution);
   ]}
   aria-label="Citation"
 >
-  <div class="mx-auto max-w-[1140px] px-4 text-center sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-shell px-4 text-center sm:px-6 lg:px-8">
     <div class="mx-auto max-w-3xl space-y-6 md:space-y-8">
-      <span class="font-display block text-5xl leading-none text-ink-primary/40" aria-hidden="true"
-        >“</span
-      >
-      <blockquote class="font-display typo-display-lg text-pretty text-ink-primary">
+      <blockquote class="m-0! border-0! p-0! not-italic! font-display typo-display-lg text-pretty text-ink-primary">
         {formattedQuote}
       </blockquote>
-      <p class="typo-meta-caps text-ink-secondary">
+      <p class="typo-meta text-ink-secondary">
         {formattedAttribution}
       </p>
     </div>

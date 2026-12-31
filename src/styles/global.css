@@ -13,8 +13,14 @@
  * Exclus : glyphes de marque, logos partenaires, illustrations SVG éditoriales / schémas.
  */
 
-@import "@fontsource-variable/playfair-display/wght.css";
-@import "@fontsource-variable/manrope/wght.css";
+@import "@fontsource/castoro/latin-400.css";
+@import "@fontsource/castoro/latin-ext-400.css";
+@import "@fontsource/gentium-book-plus/latin-400.css";
+@import "@fontsource/gentium-book-plus/latin-400-italic.css";
+@import "@fontsource/gentium-book-plus/latin-700.css";
+@import "@fontsource/gentium-book-plus/latin-ext-400.css";
+@import "@fontsource/alegreya-sans/latin-500.css";
+@import "@fontsource/alegreya-sans/latin-700.css";
 
 [x-cloak] {
   display: none !important;
@@ -73,34 +79,33 @@
   --color-green-800: #166534;
 
   /*
-   * Thème Zen (Stitch V1) — gris-vert primaire, surfaces froides, beige secondaire.
-   * Les valeurs sRGB ci-dessous sont les fallbacks Safari/iOS plus anciens.
-   * Les valeurs OKLCH, plus précises, sont activées plus bas uniquement si le navigateur les supporte.
+   * Univers « reliure » : deux plats de noyer (en-tête, pied de page) tiennent des pages de papier.
    */
-  --color-surface-page: #f9f9f9;
-  --color-surface-raised: #ffffff;
-  --color-surface-muted: #f4f3f3;
-  /* Fond pied de page : beige secondaire (secondary-fixed Stitch). */
-  --color-surface-footer: #e9e2d3;
-  --color-surface-accent: #e9e2d3;
-  /* Libellés de section footer : lisibles sur beige. */
-  --color-footer-label: #4a463c;
-  /* Titres : gris-vert primaire Stitch. */
-  --color-ink-primary: #424f4e;
-  /* Corps de texte. */
-  --color-ink-secondary: #424847;
-  /* Méta, dates, notes UI. */
-  --color-ink-tertiary: #737877;
-  --color-border-subtle: #e2e2e2;
-  --color-border-strong: #c2c7c6;
-  /* Marque : gris-vert (primary Stitch). */
-  --color-brand: #424f4e;
-  /* Survol : nettement plus sombre que brand pour rester perceptible (≈ -9 % de luminosité). */
-  --color-brand-hover: #2a3434;
-  --color-brand-ink-on: #e5e2de;
-  --color-info-surface: #d7e5e4;
-  --color-info-border: #bcc9c8;
-  --color-info-ink: #121e1d;
+  --color-surface-page: #f1ebdf;
+  --color-surface-raised: #faf6ee;
+  --color-surface-muted: #e9e0cf;
+  /* Lin : aplats de section. */
+  --color-surface-accent: #e4d8c3;
+  --color-surface-footer: #e4d8c3;
+  /* Noyer : fond de la classe .walnut, sous la texture. */
+  --color-board: #684a30;
+  --color-on-board: #f6ecda;
+  /* Chêne : action posée sur le noyer. */
+  --color-oak: #d9b987;
+  --color-oak-hover: #e8cda2;
+  --color-ink-primary: #3d3022;
+  --color-ink-secondary: #4d3f2f;
+  --color-ink-tertiary: #6b5a45;
+  --color-border-subtle: #ddd0ba;
+  --color-border-strong: #bda98a;
+  /* Contour des champs, choix et boutons secondaires : 3:1 au moins sur papier et lin. */
+  --color-border-control: #86704f;
+  --color-brand: #4a3420;
+  --color-brand-hover: #2f2013;
+  --color-brand-ink-on: #f6ecda;
+  --color-info-surface: #e4d8c3;
+  --color-info-border: #bda98a;
+  --color-info-ink: #3d3022;
 
   /* États ponctuels (hors marque) */
   --color-danger: #93000a;
@@ -118,52 +123,33 @@
   --color-white: #ffffff;
 
   --width-container: 100%;
-  --max-width-container: 1140px;
+  --max-width-container: 80rem;
 
   --font-family-display:
-    "Playfair Display Variable", ui-serif, Georgia, "Times New Roman", serif;
-  --font-family-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-family-ui: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+    "Castoro", ui-serif, Georgia, "Times New Roman", serif;
+  --font-family-sans: "Gentium Book Plus", ui-serif, Georgia, serif;
+  --font-family-ui: "Alegreya Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Alegreya Sans et Gentium ont un petit œil : un cran au-dessus de l'échelle Tailwind. */
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.125rem;
+
+  /* Angles presque vifs, comme un plat de bois ou une page coupée. */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-2xl: 3px;
+
+  /* Largeur commune de l'en-tête, des sections et du pied de page. */
+  --container-shell: 80rem;
 
   /* Ombres réutilisables (évite rgba(#000) dans les composants). */
   --shadow-menu-panel:
     0 1px 0 rgb(0 0 0 / 0.03), 0 20px 40px -20px rgb(0 0 0 / 0.08);
   /* CTA : relief minimal (évite le look « gros drop shadow »). */
   --shadow-button-primary: 0 1px 2px rgb(0 0 0 / 0.06);
-}
-
-@supports (color: oklch(0 0 0)) {
-  :root {
-    /*
-     * Palette Zen Stitch — contraste sur surface-page #f9f9f9 :
-     * - ink-primary / brand (#424f4e) ≥ 7:1
-     * - ink-secondary (#424847) ≥ 7:1
-     * - brand-ink-on (#e5e2de) sur brand ≥ 4.5:1
-     */
-    --color-surface-page: oklch(0.975 0.002 100);
-    --color-surface-raised: oklch(1 0 0);
-    --color-surface-muted: oklch(0.96 0.002 100);
-    --color-surface-footer: oklch(0.91 0.02 95);
-    --color-surface-accent: oklch(0.91 0.02 95);
-    --color-footer-label: oklch(0.38 0.02 90);
-    --color-ink-primary: oklch(0.38 0.015 195);
-    --color-ink-secondary: oklch(0.36 0.01 180);
-    --color-ink-tertiary: oklch(0.54 0.008 180);
-    --color-border-subtle: oklch(0.91 0.002 100);
-    --color-border-strong: oklch(0.82 0.005 180);
-    --color-brand: oklch(0.38 0.015 195);
-    --color-brand-hover: oklch(0.29 0.014 195);
-    --color-brand-ink-on: oklch(0.92 0.006 90);
-    --color-info-surface: oklch(0.92 0.015 195);
-    --color-info-border: oklch(0.82 0.015 195);
-    --color-info-ink: oklch(0.2 0.015 195);
-    --color-danger: oklch(0.42 0.16 25);
-    --color-danger-surface: oklch(0.94 0.03 25);
-    --color-black: oklch(0 0 0);
-    --color-white: oklch(1 0 0);
-    --shadow-menu-panel:
-      0 1px 0 oklch(0 0 0 / 0.03), 0 20px 40px -20px oklch(0 0 0 / 0.08);
-  }
 }
 
 :root {
@@ -175,19 +161,19 @@
   --gray-dark: 69, 64, 56;
 
   /*
-     * Échelle modulaire : 56 / 36 / 24 / 18 / 16 / 14 (px),
+     * Échelle modulaire : 60 / 44 / 24 / 21 / 18 / 16 (px),
      * avec equivalents rem pour le clamp où utile.
      */
-  --text-h1: clamp(2.125rem, 1.75vw + 1.25rem, 3.5rem); /* → 56px desktop */
+  --text-h1: clamp(2.25rem, 2.4vw + 1.25rem, 3.75rem); /* → 60px desktop */
   --text-h2-section: clamp(
-    1.75rem,
-    1vw + 1.35rem,
-    2.25rem
-  ); /* → 36px desktop */
+    1.875rem,
+    1.4vw + 1.35rem,
+    2.75rem
+  ); /* → 44px desktop */
   --text-h3: 1.5rem; /* 24px */
-  --text-body-lg: 1.125rem; /* 18px */
-  --text-body: 1rem; /* 16px */
-  --text-meta-sm: 0.875rem; /* 14px — eyebrow, méta */
+  --text-body-lg: 1.3125rem; /* 21px */
+  --text-body: 1.125rem; /* 18px */
+  --text-meta-sm: 1rem; /* 16px — méta */
   /* Alias rétrocompat */
   --text-display-xl: var(--text-h1);
   --text-display-lg: var(--text-h2-section);
@@ -212,22 +198,10 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/*
- * Thème sombre : jetons réservés uniquement (pas d’activation visuelle — site reste clair).
- */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: light dark;
-    --color-dark-surface-page: oklch(0.2 0.015 55);
-    --color-dark-surface-raised: oklch(0.24 0.015 55);
-    --color-dark-surface-muted: oklch(0.28 0.018 54);
-    --color-dark-ink-primary: oklch(0.94 0.01 60);
-    --color-dark-ink-secondary: oklch(0.82 0.012 58);
-    --color-dark-ink-tertiary: oklch(0.68 0.014 55);
-    --color-dark-border-subtle: oklch(0.34 0.02 52);
-    --color-dark-brand: oklch(0.62 0.14 35);
-    --color-dark-brand-hover: oklch(0.58 0.15 35);
-  }
+/* Le site n'a qu'un thème clair : barres de défilement et champs natifs suivent. */
+:root {
+  color-scheme: light;
+  scrollbar-color: var(--color-border-strong) var(--color-surface-page);
 }
 
 :target {
@@ -249,25 +223,31 @@ html {
 }
 
 /*
- * Révélations d’accueil : le contenu est visible par défaut. Le script ajoute .home-reveal-pending
- * aux seules sections situées sous l'écran, puis la retire à leur arrivée. Sans JavaScript, rien n'est masqué.
+ * Plat de noyer : fond de l'en-tête, des bandeaux de titre et du pied de page.
+ * Le veinage est horizontal ; --walnut-shift raccorde deux plats posés l'un sous l'autre.
  */
-[data-home-reveal] {
-  transition:
-    opacity 400ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+.walnut {
+  background: var(--color-board) url("../assets/textures/noyer.webp") 0
+    var(--walnut-shift, 0) / 1920px 900px;
+  color: var(--color-on-board);
 }
 
-[data-home-reveal].home-reveal-pending {
-  opacity: 0;
-  transform: translateY(12px);
+.walnut :focus-visible {
+  outline-color: var(--color-on-board);
 }
 
-@media print {
-  [data-home-reveal].home-reveal-pending {
-    opacity: 1;
-    transform: none;
-  }
+/* Panneau de papier posé dans un plat de noyer (menus). */
+.walnut .on-paper {
+  color: var(--color-ink-secondary);
+}
+
+.walnut .on-paper :focus-visible {
+  outline-color: var(--color-brand);
+}
+
+::selection {
+  background: var(--color-oak);
+  color: var(--color-ink-primary);
 }
 
 /* Zone tactile d'au moins 44 px de haut autour d'un lien court, sans changer son apparence. */
@@ -289,16 +269,13 @@ html {
   font-family: var(--font-family-ui);
 }
 
-/* Libellés de colonnes pied de page : alignés sur les eyebrows (~12px UI), sans serif display. */
+/* Titres de colonnes du pied de page. */
 @utility footer-section-label {
   font-family: var(--font-family-ui);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 1.125rem;
+  font-weight: 700;
   line-height: 1.35;
-  text-transform: uppercase;
-  color: var(--color-footer-label);
-  text-wrap: wrap;
+  color: var(--color-on-board);
 }
 
 @layer base {
@@ -317,8 +294,16 @@ html {
 }
 
 body {
+  /* Les bandes en 100vw dépassent de la largeur de la barre de défilement. */
+  overflow-x: clip;
   font-family: var(--font-family-sans);
-  font-feature-settings: "kern";
+  font-size: var(--text-body);
+  /* Chiffres alignés : prix et horaires se lisent mieux qu'en elzéviriens. */
+  font-feature-settings: "kern", "lnum";
+  /* Castoro n'a qu'une graisse : pas de faux gras. */
+  font-synthesis-weight: none;
+  accent-color: var(--color-brand);
+  caret-color: var(--color-brand);
   color: var(--color-body);
 }
 
@@ -342,19 +327,8 @@ body {
 }
 
 /*
- * Pied de page beige : libellés en encre foncée (pas de contraste inversé).
+ * Pied de page en noyer : libellés crème.
  */
-footer .footer-section-label {
-  color: var(--color-footer-label);
-  font-family: var(--font-family-ui);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.35;
-  text-transform: uppercase;
-  text-wrap: wrap;
-}
-
 /*
  * Styles typographiques dans @layer components : un utilitaire Tailwind posé sur le même élément
  * (mb-0, font-bold, text-sm…) doit toujours pouvoir les surcharger.
@@ -368,10 +342,10 @@ footer .footer-section-label {
     text-wrap: balance;
   }
 
-  /* Titres principaux (hero + pages) : Playfair display Stitch (~64px) */
+  /* Titres principaux des pages (~60px). */
   .hero-heading-display,
   .typo-h1 {
-    font-size: clamp(2rem, 4vw + 1rem, 4rem);
+    font-size: var(--text-h1);
     line-height: 1.1;
     letter-spacing: -0.02em;
     font-weight: 400;
@@ -394,14 +368,12 @@ footer .footer-section-label {
     text-wrap: balance;
   }
 
-  /* Libellé de section au-dessus du H2 : sans serif, uppercase, tracking +6 % */
-  .typo-eyebrow {
+  /* Petit titre en Alegreya Sans, pour les blocs où un titre Castoro pèserait trop. */
+  .typo-label {
     font-family: var(--font-family-ui);
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
     color: var(--color-ink-primary);
   }
 }
@@ -449,9 +421,7 @@ footer .footer-section-label {
     font-family: var(--font-family-ui);
     font-size: var(--text-meta-sm);
     line-height: 1.45;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: 700;
     font-style: normal;
   }
 }
@@ -464,17 +434,17 @@ footer .footer-section-label {
   }
 
   h4 {
-    font-size: 1.563em;
+    font-size: 1.25rem;
   }
 
   h5 {
-    font-size: 1.25em;
+    font-size: 1.125rem;
   }
 }
 
 strong,
 b {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 p,
@@ -502,18 +472,20 @@ table {
   width: 100%;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
+/* Dans @layer base : h-*, max-w-* et rounded-* posés sur une image l'emportent. */
+@layer base {
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
 }
 
 .alert-box {
   background-color: var(--color-info-surface);
   border: 1px solid var(--color-info-border);
-  border-left: 4px solid var(--color-brand);
   padding: 1.25rem 1.5rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-lg);
   display: flex;
   gap: 0.875rem;
   align-items: flex-start;
@@ -600,14 +572,14 @@ abbr {
 }
 
 /*
- * Coquille de page alignée sur l’accueil : max 1140px + mêmes gutters.
+ * Coquille de page alignée sur l’accueil : max 1280px + mêmes gutters.
  * Articles de blog : variante `--article` (1120px) pour le header 2 colonnes.
  */
 .page-shell {
   margin-left: auto;
   margin-right: auto;
   width: 100%;
-  max-width: 1140px;
+  max-width: var(--container-shell);
   padding: 2rem 1rem 5rem;
 }
 
@@ -633,7 +605,7 @@ abbr {
 }
 
 .page-shell--wide {
-  max-width: 1140px;
+  max-width: var(--container-shell);
 }
 
 .page-shell--article {
@@ -641,13 +613,21 @@ abbr {
 }
 
 .page-shell--flush-top {
-  padding-top: 0;
+  padding-top: 1.5rem;
 }
 
 /* Mesure de lecture pour le corps des pages intérieures (hors grilles full-bleed). */
 .interior-prose {
+  font-size: 1.1875rem;
   max-width: 42rem;
   width: 100%;
+}
+
+/* Grand écran : le texte prend la colonne de droite de l'accueil (1/3 – 2/3, gouttière de 4rem). */
+@media (min-width: 1024px) {
+  .interior-prose {
+    margin-inline-start: calc((100% - 4rem) / 3 + 4rem);
+  }
 }
 
 /* — Questionnaires /outils : état des lignes de question — */

@@ -1,101 +1,66 @@
 ---
-import { Layers, Activity, Compass, Video } from "lucide";
 import SectionHeading from "./SectionHeading.astro";
-import LucideIcon from "./LucideIcon.astro";
 import { applyFrenchTypography } from "../utils/frenchTypography.js";
 
-const cards = [
+const approaches = [
   {
     url: "/psychotherapie/",
     title: "Psychothérapie intégrative",
     content:
-      "Un accompagnement qui ne se limite pas à une seule méthode. Il associe un travail de compréhension et des outils concrets, issus des thérapies cognitives et comportementales et de l'ACT.",
-    icon: Layers,
-    featured: true,
-    class: "bg-surface-raised md:col-span-2",
+      "Un accompagnement qui ne se limite pas à une seule méthode. Il associe un travail de compréhension et des outils concrets, issus notamment des thérapies cognitives et comportementales et de l'ACT.",
   },
   {
     url: "/therapie-cognitive-et-comportementale/",
     title: "Thérapies cognitives et comportementales (TCC)",
     content:
       "Une méthode structurée pour repérer les pensées et les comportements qui entretiennent l'anxiété, le stress ou l'insomnie, et les faire évoluer pas à pas.",
-    icon: Activity,
-    featured: false,
-    class: "bg-surface-accent",
   },
   {
     url: "/therapie-acceptation-et-engagement/",
     title: "Thérapie d'acceptation et d'engagement (ACT)",
     content:
       "Pour sortir de la lutte contre ses pensées et ses émotions, et réengager ses actions vers ce qui compte vraiment pour soi.",
-    icon: Compass,
-    featured: false,
-    class: "bg-brand/5",
   },
   {
     url: "/psychologue-en-ligne/",
     title: "Consultations en ligne",
     content:
       "Des consultations en visioconférence, dans le même cadre de confidentialité qu'au cabinet, pour les personnes éloignées de Sceaux ou qui préfèrent ce format.",
-    icon: Video,
-    featured: false,
-    /* Dernière carte élargie, en miroir de la première rangée. */
-    class: "bg-brand/5 md:col-span-2",
   },
 ] as const;
 ---
 
-<section
-  id="approches"
-  class="bg-surface-muted py-16 md:py-[7.5rem]"
-  aria-labelledby="approches-heading"
->
-  <div class="mx-auto w-full max-w-[1140px] px-4 sm:px-6 lg:px-8">
-    <div class="mx-auto mb-12 max-w-2xl text-center md:mb-16">
-      <SectionHeading
-        class="mb-4 md:mb-6 [&_.section-heading-group]:items-center"
-        eyebrow="01 — Consultations"
-        title="Une approche intégrative, adaptée à votre situation"
-        id="approches-heading"
-      />
-      <p class="typo-body text-ink-secondary">
-        Les thérapies cognitives et comportementales et l'ACT forment le socle de mon travail. Nous
-        choisissons ensemble ce qui vous convient.
+<section id="approches" class="border-t border-border-strong" aria-labelledby="approches-heading">
+  <div class="mx-auto grid max-w-shell gap-x-16 gap-y-10 px-4 py-16 sm:px-6 md:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:px-8">
+    <div>
+      <SectionHeading class="mb-5" title="Consultations" id="approches-heading" />
+      <p class="typo-body mb-0 max-w-md text-ink-secondary">
+        Mon approche est intégrative : elle inclut les avancées de divers champs de la psychologie.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+    <ul role="list">
       {
-        cards.map((card) => (
-          <div
-            class:list={[
-              "group relative flex flex-col items-start rounded-xl p-8 transition-shadow duration-500 hover:shadow-xl md:p-10",
-              card.class,
-            ]}
-          >
-            <LucideIcon icon={card.icon} size="lg" class="mb-6 text-ink-primary" />
-            <h3 class="font-display typo-display-md mb-4 text-ink-primary">
-              {/* Le lien du titre s'étend à toute la carte. */}
+        approaches.map((item) => (
+          <li class="group relative border-b border-border-strong py-8 first:pt-0 last:border-b-0 last:pb-0 md:grid md:grid-cols-2 md:gap-10">
+            <h3 class="font-display mb-3 text-[1.625rem] leading-tight text-ink-primary md:mb-0">
+              {/* Le lien du titre s'étend à toute la ligne. */}
               <a
-                href={card.url}
-                class="text-inherit no-underline after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-3 focus-visible:after:outline-brand"
+                href={item.url}
+                class="text-inherit decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-brand"
               >
-                {applyFrenchTypography(card.title)}
+                {applyFrenchTypography(item.title)}
               </a>
             </h3>
-            <p class:list={["text-ink-secondary", card.featured ? "max-w-md" : "text-sm"]}>
-              {card.content}
-            </p>
-            <span
-              class="mt-auto inline-flex items-center gap-2 pt-4 font-ui text-sm font-medium tracking-wide text-ink-primary"
-              aria-hidden="true"
-            >
-              En savoir plus
-              <span class="transition-transform group-hover:translate-x-1">→</span>
-            </span>
-          </div>
+            <div>
+              <p class="typo-body mb-3 text-ink-secondary">{item.content}</p>
+              <span class="text-link font-ui text-lg font-bold" aria-hidden="true">
+                En savoir plus
+              </span>
+            </div>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </section>

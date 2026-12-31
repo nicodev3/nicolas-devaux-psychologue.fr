@@ -63,11 +63,11 @@ function ApproachesDropdown() {
     variant: 'ghost',
     size: 'md',
     className:
-      '!h-auto !min-h-0 !font-medium normal-case rounded-md !px-1.5 !py-2 gap-1 tracking-wide text-ink-secondary hover:text-ink-primary whitespace-nowrap shrink-0 2xl:!px-2',
+      '!h-auto !min-h-[44px] !font-medium !text-lg !px-2 !py-2 gap-1 !text-on-board hover:!bg-transparent hover:underline hover:decoration-1 hover:underline-offset-8 whitespace-nowrap shrink-0 2xl:!px-3',
   });
 
   const linkClasses =
-    'font-ui mx-1 block rounded-lg px-3 py-2.5 text-sm text-ink-secondary transition-colors duration-150 hover:bg-surface-muted hover:text-ink-primary focus-visible:bg-surface-muted focus-visible:text-ink-primary focus-visible:-outline-offset-2';
+    'font-ui mx-1 block rounded-lg px-3 py-2.5 text-lg text-ink-secondary transition-colors duration-150 hover:bg-surface-muted hover:text-ink-primary focus-visible:bg-surface-muted focus-visible:text-ink-primary focus-visible:-outline-offset-2';
 
   const variants = reduced
     ? {
@@ -101,7 +101,7 @@ function ApproachesDropdown() {
       <button
         ref={triggerRef}
         type="button"
-        className={`${triggerClasses} ${open ? 'text-ink-primary' : ''}`}
+        className={triggerClasses}
         aria-expanded={open}
         aria-haspopup="true"
         onClick={(e) => {
@@ -128,7 +128,7 @@ function ApproachesDropdown() {
 
       {/* Alignement du panneau sur le bord gauche du conteneur (= bord gauche du bouton déclencheur) */}
       {/* Léger chevauchement pour éviter un trou mort souris entre le bouton et le panneau */}
-      <div className="absolute left-0 top-full z-50 -mt-1 w-52 pt-1">
+      <div className="absolute left-0 top-full z-50 -mt-1 w-64 pt-1">
         <AnimatePresence initial={false}>
           {open && (
             <motion.div
@@ -137,7 +137,7 @@ function ApproachesDropdown() {
               initial="hidden"
               animate="visible"
               exit="hidden"
-              className="origin-top rounded-xl border border-border-subtle bg-surface-raised/92 py-1 shadow-[var(--shadow-menu-panel)] backdrop-blur-md"
+              className="on-paper origin-top rounded-xl border border-border-strong bg-surface-raised py-1 shadow-[var(--shadow-menu-panel)]"
             >
               {LINKS.map(({ href, label }) => (
                 <a key={href} href={href} className={linkClasses}>

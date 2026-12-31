@@ -60,7 +60,7 @@ const SCALE_OPTIONS = SCALE.map(([value, label]) => ({ value, label }));
     >
       <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
         <div>
-          <SectionHeading class="mb-1" eyebrow="02 — Synthèse" title="Résultats" />
+          <SectionHeading class="mb-1" title="Résultats" />
           <p class="text-sm text-ink-tertiary">
             YSQ-L3 — Questionnaire des Schémas de Young<span x-show="completedOn" x-cloak
               ><span x-text="` · ${completedOn}`"></span></span
@@ -87,7 +87,7 @@ const SCALE_OPTIONS = SCALE.map(([value, label]) => ({ value, label }));
       <!-- Résultats par domaine -->
       <template x-for="domainName in uniqueDomains" :key="domainName">
         <div class="mb-8">
-          <h3 class="font-ui text-xs font-medium uppercase tracking-widest text-ink-tertiary mb-4 pb-2 border-b border-border-subtle" x-text="domainName"></h3>
+          <h3 class="font-ui text-sm font-medium text-ink-tertiary mb-4 pb-2 border-b border-border-subtle" x-text="domainName"></h3>
           <div class="space-y-4">
             <template x-for="schema in schemasInDomain(domainName)" :key="schema.code">
               <div class="flex items-center gap-3">
@@ -128,7 +128,7 @@ const SCALE_OPTIONS = SCALE.map(([value, label]) => ({ value, label }));
         <div class="mb-6 overflow-hidden rounded-xl border border-border-subtle">
           <!-- En-tête du schéma -->
           <div class="bg-secondary/50 px-6 py-4 border-b border-border-subtle">
-            <p class="text-xs font-medium text-ink-tertiary uppercase tracking-wider mb-0.5" x-text="schema.domain"></p>
+            <p class="text-sm font-medium text-ink-tertiary mb-0.5" x-text="schema.domain"></p>
             <div class="flex flex-wrap items-baseline justify-between gap-2">
               <h3 class="typo-display-md m-0 text-ink-primary" x-text="schema.name"></h3>
               <span

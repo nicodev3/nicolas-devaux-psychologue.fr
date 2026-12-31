@@ -10,35 +10,31 @@ const steps = [
 ] as const;
 ---
 
-<section
-  id="premiere-seance"
-  class="py-16 md:py-[7.5rem]"
-  aria-labelledby="premiere-seance-heading"
->
-  <div class="grid grid-cols-1 gap-y-8 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-16">
+<section id="premiere-seance" class="bg-surface-accent" aria-labelledby="premiere-seance-heading">
+  <div class="mx-auto max-w-shell px-4 py-16 sm:px-6 md:py-28 lg:px-8">
     <SectionHeading
-      eyebrow="02 — Rencontre"
+      class="max-w-2xl"
       title="Comment se passe la première séance ?"
       id="premiere-seance-heading"
     />
 
-    <ol class="md:col-start-2 md:row-span-2 md:row-start-1 md:self-center" role="list">
+    <ol class="my-10 grid gap-8 md:my-14 md:grid-cols-3 md:gap-12" role="list">
       {
         steps.map((step, i) => (
-          <li class="flex items-baseline gap-5 border-b border-border-strong py-5 first:pt-0 last:border-b-0 last:pb-0">
-            <span class="font-display w-5 shrink-0 text-[1.75rem] leading-none text-ink-secondary" aria-hidden="true">
+          <li class="flex gap-4 md:block">
+            <span class="font-display block w-7 shrink-0 text-[2.5rem] leading-none text-ink-secondary md:mb-4" aria-hidden="true">
               {i + 1}
             </span>
-            <span class="typo-body-lg text-ink-primary">{step}</span>
+            <span class="typo-body-lg block max-w-[17em] text-ink-primary">{step}</span>
           </li>
         ))
       }
     </ol>
 
     {/* data-booking-fab-hide : le bouton flottant s'efface tant que celui-ci est à l'écran. */}
-    <div data-booking-fab-hide>
-      <BookingLink location="Première séance" size="lg">Prendre rendez-vous</BookingLink>
-      <BookingNote class="mt-4" />
+    <div data-booking-fab-hide class="flex flex-wrap items-center gap-x-7 gap-y-4">
+      <BookingLink location="Première séance" size="lg" class="w-full sm:w-auto">Prendre rendez-vous</BookingLink>
+      <BookingNote />
     </div>
   </div>
 </section>

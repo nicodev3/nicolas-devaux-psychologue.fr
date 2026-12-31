@@ -17,14 +17,12 @@ export interface Tool {
 }
 
 export interface ToolSection {
-  eyebrow: string;
   title: string;
   tools: Tool[];
 }
 
 export const TOOL_SECTIONS: ToolSection[] = [
   {
-    eyebrow: "01 — Dépistage rapide",
     title: "Bien-être et symptômes courants",
     tools: [
       {
@@ -49,7 +47,6 @@ export const TOOL_SECTIONS: ToolSection[] = [
     ],
   },
   {
-    eyebrow: "02 — Thérapie des schémas",
     title: "Questionnaires de schémas",
     tools: [
       {
@@ -62,7 +59,6 @@ export const TOOL_SECTIONS: ToolSection[] = [
     ],
   },
   {
-    eyebrow: "03 — ACT et flexibilité psychologique",
     title: "Questionnaires ACT",
     tools: [
       {
@@ -92,7 +88,6 @@ export const TOOL_SECTIONS: ToolSection[] = [
     ],
   },
   {
-    eyebrow: "04 — Trauma et stress post-traumatique",
     title: "Évaluation des symptômes",
     tools: [
       {
@@ -110,7 +105,6 @@ export const TOOL_SECTIONS: ToolSection[] = [
     ],
   },
   {
-    eyebrow: "05 — Compassion et autocritique",
     title: "Relation à soi",
     tools: [
       {
@@ -128,7 +122,6 @@ export const TOOL_SECTIONS: ToolSection[] = [
     ],
   },
   {
-    eyebrow: "06 — Sommeil et insomnie",
     title: "Outils TCC-I",
     tools: [
       {

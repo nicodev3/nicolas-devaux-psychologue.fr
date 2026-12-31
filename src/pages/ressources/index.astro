@@ -20,16 +20,14 @@ import { RESOURCE_TOPICS } from "../../data/resource-topics";
     <InteriorHero
       title="Ressources par thème"
       description="Des parcours de lecture structurés pour comprendre une difficulté, découvrir les approches qui peuvent être utiles et accéder aux outils associés."
-      eyebrow="Psychoéducation"
     />
     <main class="page-shell page-shell--flush-top">
       <Breadcrumb title="Ressources" />
 
       <div class="divide-y divide-border-subtle border-y border-border-subtle">
         {
-          RESOURCE_TOPICS.map((topic, index) => (
-            <article class="grid gap-5 py-8 md:grid-cols-[140px_minmax(0,1fr)_auto] md:items-start md:gap-8 md:py-10">
-              <p class="typo-meta-caps text-brand">{String(index + 1).padStart(2, "0")}</p>
+          RESOURCE_TOPICS.map((topic) => (
+            <article class="grid gap-5 py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-8 md:py-10">
               <div class="min-w-0">
                 <h2 class="font-display typo-display-lg mb-3 text-pretty text-ink-primary">
                   <a href={`/ressources/${topic.slug}/`} class="transition-colors hover:text-brand">
@@ -49,7 +47,7 @@ import { RESOURCE_TOPICS } from "../../data/resource-topics";
         }
       </div>
 
-      <aside class="mt-12 border-l-2 border-border-strong py-2 pl-5 text-sm text-ink-secondary md:mt-16">
+      <aside class="mt-12 max-w-2xl text-sm text-ink-secondary md:mt-16">
         Ces contenus ont une visée informative. Ils ne permettent pas d'établir un diagnostic et ne remplacent pas un
         avis médical ou psychologique adapté à votre situation.
       </aside>

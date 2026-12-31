@@ -53,7 +53,7 @@ const SCALE_OPTIONS = SCALE.map(([value, label]) => ({ value, label }));
     >
       <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
-          <SectionHeading class="mb-1" eyebrow="02 — Synthèse" title="Résultats" />
+          <SectionHeading class="mb-1" title="Résultats" />
           <p class="text-sm text-ink-tertiary">
             PHQ-9 et GAD-7 — Dépistage dépression et anxiété<span x-show="completedOn" x-cloak><span x-text="` · ${completedOn}`"></span></span>
           </p>
@@ -137,7 +137,7 @@ const SCALE_OPTIONS = SCALE.map(([value, label]) => ({ value, label }));
       <template x-for="(section, si) in sections" :key="section.code">
         <div class="mb-6 overflow-hidden rounded-xl border border-border-subtle">
           <div class="border-b border-border-subtle bg-secondary/50 px-6 py-4">
-            <p class="mb-0.5 text-xs font-medium uppercase tracking-wider text-ink-tertiary" x-text="section.label"></p>
+            <p class="mb-0.5 text-sm font-medium text-ink-tertiary" x-text="section.label"></p>
             <h3 class="typo-display-md m-0 text-ink-primary" x-text="section.title"></h3>
           </div>
           <div class="divide-y divide-border-subtle">

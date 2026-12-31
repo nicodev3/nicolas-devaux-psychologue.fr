@@ -9,7 +9,7 @@ import { CABINET_SCHEMA_ID } from "../data/local-business-schema";
 const title = "Psychologue en ligne : consultations en visioconférence";
 const seoTitle = "Psychologue en ligne | Visio | Nicolas Devaux";
 const description =
-  "Psychologue en ligne : psychothérapie intégrative (TCC, ACT) en visioconférence. Anxiété, stress, burn-out. RDV en ligne.";
+  "Psychologue en ligne : psychothérapie intégrative (dont TCC et ACT) en visioconférence. Anxiété, stress, burn-out. RDV en ligne.";
 
 const isProd = import.meta.env.PROD;
 const faqSchema = {
@@ -58,7 +58,7 @@ const serviceSchema = {
   name: "Consultation avec un psychologue en ligne",
   serviceType: "Psychologue en visioconférence",
   description:
-    "Consultations psychologiques en ligne par visioconférence : psychothérapie intégrative individuelle (TCC et ACT), anxiété, stress et burn-out.",
+    "Consultations psychologiques en ligne par visioconférence : psychothérapie intégrative individuelle (dont TCC et ACT), anxiété, stress et burn-out.",
   url: "https://nicolas-devaux-psychologue.fr/psychologue-en-ligne/",
   provider: {
     "@type": ["LocalBusiness", "ProfessionalService"],
@@ -97,7 +97,6 @@ const secondaryCtaClasses = buttonClasses({
   description={description}
   pubDate={new Date("June 11 2026")}
   showDate={false}
-  eyebrow="Consultations"
 >
   {isProd && (
     <>
@@ -128,7 +127,7 @@ const secondaryCtaClasses = buttonClasses({
     </header>
 
     <div>
-      <SectionHeading class="mb-4" eyebrow="01 — Pour qui" title="À qui s'adressent les consultations en ligne ?" />
+      <SectionHeading class="mb-4" title="À qui s'adressent les consultations en ligne ?" />
       <p>
         Les consultations en visioconférence sont possibles, que vous habitiez près de Sceaux ({NEARBY_CITIES}) ou
         beaucoup plus loin. Elles peuvent être un choix par défaut — emploi du
@@ -144,13 +143,13 @@ const secondaryCtaClasses = buttonClasses({
     </div>
 
     <div>
-      <SectionHeading class="mb-4" eyebrow="02 — Indications" title="Pour quelles difficultés consulter en ligne ?" />
+      <SectionHeading class="mb-4" title="Pour quelles difficultés consulter en ligne ?" />
       <p>
         La visioconférence convient à la plupart des demandes rencontrées au
         cabinet : anxiété, stress, épuisement, période de vie difficile,
         difficultés relationnelles, questionnements personnels. Le travail est le
         même qu'à Sceaux : une <a href="/psychotherapie/" class="text-link">psychothérapie intégrative</a>, en
-        séances de 45 minutes, qui s'appuie sur :
+        séances de 45 minutes, qui s'appuie notamment sur :
       </p>
       <ul>
         <li>
@@ -165,7 +164,7 @@ const secondaryCtaClasses = buttonClasses({
     </div>
 
     <div>
-      <SectionHeading class="mb-4" eyebrow="03 — Confidentialité" title="Un cadre confidentiel, comme au cabinet" />
+      <SectionHeading class="mb-4" title="Un cadre confidentiel, comme au cabinet" />
       <p>
         Les consultations en ligne sont soumises au même <strong>secret
         professionnel</strong> que les séances en cabinet.
@@ -178,7 +177,7 @@ const secondaryCtaClasses = buttonClasses({
     </div>
 
     <div>
-      <SectionHeading class="mb-4" eyebrow="04 — Limites" title="Les limites de la visio" />
+      <SectionHeading class="mb-4" title="Les limites de la visio" />
       <p>
         La consultation en ligne est un format utile, mais elle n'est pas toujours
         le cadre le plus adapté. Certaines situations de crise, certaines
@@ -194,7 +193,7 @@ const secondaryCtaClasses = buttonClasses({
     </div>
 
     <div>
-      <SectionHeading class="mb-4" eyebrow="05 — Pratique" title="Déroulement et tarifs" />
+      <SectionHeading class="mb-4" title="Déroulement et tarifs" />
       <p>
         Une consultation vidéo individuelle dure <strong>45 minutes</strong> (80 €).
         Le détail des tarifs est disponible sur la page{" "}
@@ -218,7 +217,7 @@ const secondaryCtaClasses = buttonClasses({
     </div>
 
     <div>
-      <SectionHeading class="mb-4" eyebrow="06 — FAQ" title="Questions fréquentes" />
+      <SectionHeading class="mb-4" title="Questions fréquentes" />
 
       <h3 class="font-display typo-display-md text-ink-primary">Une consultation en ligne est-elle aussi confidentielle ?</h3>
       <p>
@@ -252,7 +251,7 @@ const secondaryCtaClasses = buttonClasses({
     </div>
 
     <div class="border border-border-strong rounded-xl bg-secondary/40 p-5">
-      <SectionHeading class="mb-4" eyebrow="07 — Liens" title="Pour aller plus loin" />
+      <SectionHeading class="mb-4" title="Pour aller plus loin" />
       <ul class="list-disc list-inside space-y-2">
         <li><a href="/psychotherapie/" class="text-link">Psychothérapie intégrative</a></li>
         <li><a href="/therapie-cognitive-et-comportementale/" class="text-link">Thérapie cognitive et comportementale (TCC)</a></li>

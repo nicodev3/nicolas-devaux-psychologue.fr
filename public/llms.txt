@@ -1,6 +1,6 @@
 # Nicolas Devaux — Psychologue clinicien à Sceaux
 
-> Site officiel de Nicolas Devaux, psychologue clinicien à Sceaux (Hauts-de-Seine). Consultations au cabinet et en visioconférence. Psychothérapie intégrative (TCC et ACT).
+> Site officiel de Nicolas Devaux, psychologue clinicien à Sceaux (Hauts-de-Seine). Consultations au cabinet et en visioconférence. Psychothérapie intégrative (dont TCC et ACT).
 
 Ce site présente les modalités de consultation, les approches thérapeutiques proposées, les informations pratiques du cabinet et des ressources sur la santé mentale. Les contenus sont informatifs et ne remplacent pas une consultation avec un professionnel de santé.
 
@@ -15,7 +15,7 @@ Ce site présente les modalités de consultation, les approches thérapeutiques 
 
 ## Approches thérapeutiques
 
-- [Psychothérapie intégrative](https://nicolas-devaux-psychologue.fr/psychotherapie/) : approche principale du cabinet, fondée sur les TCC et l'ACT.
+- [Psychothérapie intégrative](https://nicolas-devaux-psychologue.fr/psychotherapie/) : approche principale du cabinet, qui inclut les avancées de divers champs de la psychologie, dont les TCC et l'ACT.
 - [Thérapie cognitive et comportementale (TCC)](https://nicolas-devaux-psychologue.fr/therapie-cognitive-et-comportementale/).
 - [Thérapie d'acceptation et d'engagement (ACT)](https://nicolas-devaux-psychologue.fr/therapie-acceptation-et-engagement/).
 - [Thérapie de pleine conscience](https://nicolas-devaux-psychologue.fr/therapie-pleine-conscience/) : MBSR et MBCT à Sceaux.

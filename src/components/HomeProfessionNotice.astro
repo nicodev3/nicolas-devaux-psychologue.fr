@@ -3,30 +3,23 @@ import SectionHeading from "./SectionHeading.astro";
 import { LEGAL_ENTITY_NAME, RPPS_NUMBER, SIRET_NUMBER } from "../consts";
 ---
 
-<section class="py-16 md:py-[7.5rem]" aria-labelledby="profession-heading">
-  <SectionHeading
-    class="mb-8"
-    eyebrow="07 — Cadre"
-    title="Profession réglementée"
-    id="profession-heading"
-  />
-  <div class="grid grid-cols-1 gap-10 text-ink-secondary md:grid-cols-2 md:gap-12">
-    <div>
-      <p class="mb-4">
+<section class="border-t border-border-strong" aria-labelledby="profession-heading">
+  <div class="mx-auto grid max-w-shell gap-x-16 gap-y-8 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:px-8">
+    <SectionHeading title="Profession réglementée" id="profession-heading" />
+    <div class="typo-body max-w-2xl text-ink-secondary">
+      <p>
         En France, le titre de psychologue est réglementé et nécessite une formation universitaire
         complète en psychologie (licence, master, mémoire et stage professionnel).
       </p>
-      <p class="mb-0">
+      <p>
         Nicolas Devaux est diplômé de l'Université Paris Cité (anciennement Paris 7 Denis-Diderot) et
         exerce dans le respect du code de déontologie, garantissant confidentialité et cadre éthique.
       </p>
-    </div>
-    <div class="rounded-lg bg-surface-muted p-8">
-      <p class="mb-2">
-        Le cabinet est exploité sous la raison sociale <strong class="text-ink-primary">{LEGAL_ENTITY_NAME}</strong>
+      <p class="mb-0">
+        Le cabinet est exploité sous la raison sociale <strong class="text-ink-primary">{LEGAL_ENTITY_NAME}</strong><br />
+        SIRET : {SIRET_NUMBER}<br />
+        RPPS : {RPPS_NUMBER}
       </p>
-      <p class="mb-2">SIRET : {SIRET_NUMBER}</p>
-      <p class="mb-0">RPPS : {RPPS_NUMBER}</p>
     </div>
   </div>
 </section>

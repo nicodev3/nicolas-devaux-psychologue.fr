@@ -8,6 +8,8 @@ interface Props {
   location: string;
   size?: ButtonSize;
   fullWidth?: boolean;
+  /** Bouton posé sur un plat de noyer (en-tête, pied de page). */
+  onBoard?: boolean;
   class?: string;
   /** Libellé accessible si le texte visible diffère. */
   ariaLabel?: string;
@@ -17,6 +19,7 @@ const {
   location,
   size = "md",
   fullWidth = false,
+  onBoard = false,
   class: className,
   ariaLabel = "Prendre rendez-vous en ligne",
 } = Astro.props;
@@ -29,7 +32,7 @@ const followUpLabel = size === "sm" ? CONSULTATION_AVAILABILITY.bookingLabelShor
   target="_blank"
   rel="noopener noreferrer"
   class={buttonClasses({
-    variant: BOOKING_FOR_EXISTING_PATIENTS_ONLY ? "secondary" : "primary",
+    variant: onBoard ? "board" : BOOKING_FOR_EXISTING_PATIENTS_ONLY ? "secondary" : "primary",
     size,
     fullWidth,
     className,

@@ -1,0 +1,571 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T16:05:36.631Z",
+  "title": "Design System: Nicolas Devaux, psychologue",
+  "extensions": {
+    "colorMeta": {
+      "brand": {
+        "role": "primary",
+        "displayName": "Noyer foncé",
+        "canonical": "#4a3420",
+        "tonalRamp": [
+          "#120903",
+          "#322315",
+          "#543d29",
+          "#765e49",
+          "#9a816b",
+          "#bea691",
+          "#ddcab9",
+          "#f8ece2"
+        ]
+      },
+      "brand-hover": {
+        "role": "primary",
+        "displayName": "Noyer foncé, survol",
+        "canonical": "#2f2013",
+        "tonalRamp": [
+          "#100a05",
+          "#2f241a",
+          "#4f3f31",
+          "#715f51",
+          "#958273",
+          "#b9a799",
+          "#d9cbbf",
+          "#f5ede6"
+        ]
+      },
+      "brand-ink-on": {
+        "role": "primary",
+        "displayName": "Crème sur noyer foncé",
+        "canonical": "#f6ecda",
+        "tonalRamp": [
+          "#0e0b06",
+          "#2b261c",
+          "#494133",
+          "#6b6253",
+          "#8e8575",
+          "#b2aa9a",
+          "#d4cdc1",
+          "#f2eee7"
+        ]
+      },
+      "board": {
+        "role": "primary",
+        "displayName": "Noyer",
+        "canonical": "#684a30",
+        "tonalRamp": [
+          "#140802",
+          "#35210f",
+          "#583b21",
+          "#7b5c41",
+          "#a07f63",
+          "#c3a48b",
+          "#e2c9b4",
+          "#faebe0"
+        ]
+      },
+      "on-board": {
+        "role": "primary",
+        "displayName": "Crème sur noyer",
+        "canonical": "#f6ecda",
+        "tonalRamp": [
+          "#0e0b06",
+          "#2b261c",
+          "#494133",
+          "#6b6253",
+          "#8e8575",
+          "#b2aa9a",
+          "#d4cdc1",
+          "#f2eee7"
+        ]
+      },
+      "oak": {
+        "role": "secondary",
+        "displayName": "Chêne",
+        "canonical": "#d9b987",
+        "tonalRamp": [
+          "#140900",
+          "#352200",
+          "#583d06",
+          "#7b5e2e",
+          "#9f8150",
+          "#c2a67a",
+          "#e1caa8",
+          "#faedd9"
+        ]
+      },
+      "oak-hover": {
+        "role": "secondary",
+        "displayName": "Chêne, survol",
+        "canonical": "#e8cda2",
+        "tonalRamp": [
+          "#120900",
+          "#332307",
+          "#543e15",
+          "#775f37",
+          "#9b8259",
+          "#bfa782",
+          "#decbad",
+          "#f8eddc"
+        ]
+      },
+      "surface-page": {
+        "role": "neutral",
+        "displayName": "Papier",
+        "canonical": "#f1ebdf",
+        "tonalRamp": [
+          "#0d0b07",
+          "#29261f",
+          "#474238",
+          "#686358",
+          "#8b867b",
+          "#afaaa0",
+          "#d1cdc5",
+          "#f1eee9"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Papier clair",
+        "canonical": "#faf6ee",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282622",
+          "#45423c",
+          "#66635c",
+          "#89867f",
+          "#aeaaa4",
+          "#d0cdc8",
+          "#f0eeeb"
+        ]
+      },
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "Papier ombré",
+        "canonical": "#e9e0cf",
+        "tonalRamp": [
+          "#0e0b06",
+          "#2b261c",
+          "#494133",
+          "#6a6253",
+          "#8d8576",
+          "#b2aa9b",
+          "#d3cdc1",
+          "#f2eee7"
+        ]
+      },
+      "surface-accent": {
+        "role": "neutral",
+        "displayName": "Lin",
+        "canonical": "#e4d8c3",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2c2519",
+          "#4b412f",
+          "#6c624f",
+          "#908571",
+          "#b4a997",
+          "#d5cdbe",
+          "#f3eee5"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Encre",
+        "canonical": "#3d3022",
+        "tonalRamp": [
+          "#0f0a05",
+          "#2e251b",
+          "#4d4031",
+          "#6f6051",
+          "#938373",
+          "#b7a899",
+          "#d7ccbf",
+          "#f4ede6"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Encre du texte",
+        "canonical": "#4d3f2f",
+        "tonalRamp": [
+          "#100a05",
+          "#2e2419",
+          "#4e4030",
+          "#6f604f",
+          "#938371",
+          "#b7a897",
+          "#d8ccbe",
+          "#f4ede5"
+        ]
+      },
+      "ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Encre des précisions",
+        "canonical": "#6b5a45",
+        "tonalRamp": [
+          "#100a04",
+          "#2f2416",
+          "#4f3f2b",
+          "#71604b",
+          "#95836d",
+          "#b9a893",
+          "#d9cbbb",
+          "#f5ede3"
+        ]
+      },
+      "border-subtle": {
+        "role": "neutral",
+        "displayName": "Filet léger",
+        "canonical": "#ddd0ba",
+        "tonalRamp": [
+          "#0f0a04",
+          "#2d2518",
+          "#4b412e",
+          "#6d624e",
+          "#918470",
+          "#b5a996",
+          "#d6cdbd",
+          "#f3eee5"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Filet",
+        "canonical": "#bda98a",
+        "tonalRamp": [
+          "#110a02",
+          "#302411",
+          "#503f23",
+          "#726043",
+          "#968365",
+          "#baa88c",
+          "#daccb6",
+          "#f6ede0"
+        ]
+      },
+      "warning-surface": {
+        "role": "state",
+        "displayName": "Ambre, fond",
+        "canonical": "#fef3c7",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2d260b",
+          "#4c421b",
+          "#6d633c",
+          "#91865e",
+          "#b5ab86",
+          "#d5ceb1",
+          "#f3efde"
+        ]
+      },
+      "warning-border": {
+        "role": "state",
+        "displayName": "Ambre, filet",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "#200000",
+          "#4d0a00",
+          "#7a1c00",
+          "#a24200",
+          "#ca6728",
+          "#ed905c",
+          "#ffba92",
+          "#ffe4cd"
+        ]
+      },
+      "warning-ink": {
+        "role": "state",
+        "displayName": "Ambre, texte",
+        "canonical": "#92400e",
+        "tonalRamp": [
+          "#1e0100",
+          "#481100",
+          "#742400",
+          "#9b4819",
+          "#c26c40",
+          "#e5946d",
+          "#febd9e",
+          "#ffe5d3"
+        ]
+      },
+      "danger": {
+        "role": "state",
+        "displayName": "Rouge, texte",
+        "canonical": "#93000a",
+        "tonalRamp": [
+          "#250000",
+          "#550000",
+          "#860000",
+          "#b02b26",
+          "#da544a",
+          "#fd8174",
+          "#ffafa3",
+          "#ffded6"
+        ]
+      },
+      "danger-surface": {
+        "role": "state",
+        "displayName": "Rouge, fond",
+        "canonical": "#ffdad6",
+        "tonalRamp": [
+          "#130807",
+          "#34201f",
+          "#573a37",
+          "#7a5a57",
+          "#9e7d79",
+          "#c2a29f",
+          "#e0c7c4",
+          "#faeae9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "phrase": {
+        "displayName": "Phrase",
+        "purpose": "Le titre du bandeau de l'accueil : nom et profession, sans accroche."
+      },
+      "h1": {
+        "displayName": "H1",
+        "purpose": "Titre des pages intérieures, sur noyer."
+      },
+      "h2-section": {
+        "displayName": "H2 de section",
+        "purpose": "Un titre par section."
+      },
+      "row-title": {
+        "displayName": "Titre de ligne",
+        "purpose": "Approches, outils et articles."
+      },
+      "h3": {
+        "displayName": "H3",
+        "purpose": "Titres de second rang."
+      },
+      "body-lg": {
+        "displayName": "Texte d'introduction",
+        "purpose": "Un paragraphe par section."
+      },
+      "body": {
+        "displayName": "Texte courant",
+        "purpose": "Lecture."
+      },
+      "label": {
+        "displayName": "Libellé",
+        "purpose": "Menu, liens d'action, repères pratiques."
+      },
+      "button-lg": {
+        "displayName": "Grand bouton",
+        "purpose": "Action principale d'une section."
+      },
+      "button-md": {
+        "displayName": "Bouton moyen",
+        "purpose": "Menus et actions de second rang."
+      }
+    },
+    "shadows": [
+      {
+        "name": "Bouton",
+        "value": "0 1px 2px rgb(0 0 0 / 0.06)",
+        "purpose": "relief minimal du bouton noyer foncé. Le bouton de chêne n'a pas d'ombre."
+      },
+      {
+        "name": "Panneau de menu",
+        "value": "0 1px 0 rgb(0 0 0 / 0.03), 0 20px 40px -20px rgb(0 0 0 / 0.08)",
+        "purpose": "menu « Approches »."
+      },
+      {
+        "name": "En-tête défilé",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "en-tête collant après 50 px de défilement."
+      },
+      {
+        "name": "Bouton flottant",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "réservation sur mobile, une fois le haut de page dépassé."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Courbe des boutons, du menu et de l'en-tête."
+      },
+      {
+        "name": "bouton",
+        "value": "160ms",
+        "purpose": "Changement de couleur au survol."
+      },
+      {
+        "name": "en-tête",
+        "value": "240ms",
+        "purpose": "Apparition du nom et du bouton une fois le haut de l'accueil dépassé."
+      },
+      {
+        "name": "panneau mobile",
+        "value": "300ms",
+        "purpose": "Glissement depuis la droite ; 1 ms si les animations sont réduites."
+      },
+      {
+        "name": "réponse de FAQ",
+        "value": "200ms ease-out",
+        "purpose": "Fondu à l'ouverture."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton sur papier",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Réservation, sur papier ou lin uniquement.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\">Prendre rendez-vous</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:60px;padding:16px 32px;font-family:'Alegreya Sans',ui-sans-serif,system-ui,sans-serif;font-size:1.25rem;font-weight:700;line-height:1.375;text-decoration:none;border:0;border-radius:3px;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);background:var(--color-brand, #4a3420);color:var(--color-brand-ink-on, #f6ecda);box-shadow:0 1px 2px rgb(0 0 0 / .06);}.ds-btn-primary:hover{background:var(--color-brand-hover, #2f2013)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-brand, #4a3420);outline-offset:3px}@media (prefers-reduced-motion:no-preference){.ds-btn-primary:active{transform:scale(.99)}}"
+    },
+    {
+      "name": "Bouton sur noyer",
+      "kind": "button",
+      "refersTo": "button-board",
+      "description": "Réservation, sur un plat de noyer uniquement.",
+      "html": "<div class=\"ds-board\"><a href=\"#\" class=\"ds-btn-board\">Prendre rendez-vous</a></div>",
+      "css": ".ds-board{padding:2rem;background:var(--color-board, #684a30) url(\"/src/assets/textures/noyer.webp\") 0 0/1920px 900px;color:var(--color-on-board, #f6ecda);}.ds-btn-board{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:60px;padding:16px 32px;font-family:'Alegreya Sans',ui-sans-serif,system-ui,sans-serif;font-size:1.25rem;font-weight:700;line-height:1.375;text-decoration:none;border:0;border-radius:3px;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);background:var(--color-oak, #d9b987);color:var(--color-ink-primary, #3d3022);}.ds-btn-board:hover{background:var(--color-oak-hover, #e8cda2)}.ds-btn-board:focus-visible{outline:2px solid var(--color-on-board, #f6ecda);outline-offset:3px}@media (prefers-reduced-motion:no-preference){.ds-btn-board:active{transform:scale(.99)}}"
+    },
+    {
+      "name": "Bouton secondaire",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Action de second rang, sur papier.",
+      "html": "<a href=\"#\" class=\"ds-btn-secondary\">En savoir plus</a>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:60px;padding:16px 32px;font-family:'Alegreya Sans',ui-sans-serif,system-ui,sans-serif;font-size:1.25rem;font-weight:700;line-height:1.375;text-decoration:none;border:0;border-radius:3px;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);min-height:48px;padding:12px 20px;font-size:1.125rem;background:transparent;color:var(--color-ink-primary, #3d3022);border:1px solid var(--color-border-control, #86704f);}.ds-btn-secondary:hover{border-color:var(--color-brand, #4a3420);background:var(--color-surface-muted, #e9e0cf)}.ds-btn-secondary:focus-visible{outline:2px solid var(--color-brand, #4a3420);outline-offset:3px}@media (prefers-reduced-motion:no-preference){.ds-btn-secondary:active{transform:scale(.99)}}"
+    },
+    {
+      "name": "Bandeau de noyer",
+      "kind": "custom",
+      "refersTo": "walnut",
+      "description": "Titre crème sur le plat de noyer, en haut de page.",
+      "html": "<div class=\"ds-walnut\"><p class=\"ds-walnut-title\">Nicolas Devaux, psychologue clinicien</p></div>",
+      "css": ".ds-walnut{padding:4rem 2rem;background:var(--color-board, #684a30) url(\"/src/assets/textures/noyer.webp\") 0 0/1920px 900px;color:var(--color-on-board, #f6ecda);}.ds-walnut-title{margin:0;max-width:14em;font-family:Castoro,ui-serif,Georgia,serif;font-weight:400;font-size:clamp(2.5rem,6vw,5.375rem);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}"
+    },
+    {
+      "name": "Menu sur noyer",
+      "kind": "nav",
+      "refersTo": "walnut",
+      "description": "Liens de l'en-tête, crème, soulignés au survol.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Exemple\"><a href=\"#\">Consulter</a><a href=\"#\">Tarifs</a><a href=\"#\">Blog</a><a href=\"#\">À propos</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:18px 2rem;background:var(--color-board, #684a30) url(\"/src/assets/textures/noyer.webp\") 0 0/1920px 900px;color:var(--color-on-board, #f6ecda);}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-family:'Alegreya Sans',ui-sans-serif,system-ui,sans-serif;font-size:1.125rem;font-weight:500;color:inherit;text-decoration:none;text-underline-offset:8px}.ds-nav a:hover{text-decoration:underline;text-decoration-thickness:1px}.ds-nav a:focus-visible{outline:2px solid var(--color-on-board, #f6ecda);outline-offset:3px}.ds-nav a:active{text-decoration:underline}"
+    },
+    {
+      "name": "Ligne réglée",
+      "kind": "custom",
+      "description": "Une entrée de liste : titre, texte, filet. Le lien couvre toute la ligne.",
+      "html": "<div class=\"ds-row\"><h3><a href=\"#\">Psychothérapie intégrative</a></h3><div><p>Un accompagnement qui ne se limite pas à une seule méthode.</p><span aria-hidden=\"true\">En savoir plus</span></div></div>",
+      "css": ".ds-row{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px 40px;padding:2rem 0;border-bottom:1px solid var(--color-border-strong, #bda98a)}.ds-row h3{margin:0;font-family:Castoro,ui-serif,Georgia,serif;font-weight:400;font-size:1.625rem;line-height:1.25;color:var(--color-ink-primary, #3d3022)}.ds-row a{color:inherit;text-decoration:none;text-underline-offset:4px}.ds-row a::after{content:\"\";position:absolute;inset:0}.ds-row:hover a,.ds-row:active a{text-decoration:underline;text-decoration-thickness:1px}.ds-row a:focus-visible{outline:none}.ds-row a:focus-visible::after{outline:2px solid var(--color-brand, #4a3420)}.ds-row p{margin:0 0 12px;font-family:'Gentium Book Plus',ui-serif,Georgia,serif;font-size:1.125rem;line-height:1.6;color:var(--color-ink-secondary, #4d3f2f)}.ds-row span{font-family:'Alegreya Sans',ui-sans-serif,system-ui,sans-serif;font-size:1.125rem;font-weight:700;color:var(--color-brand, #4a3420);text-decoration:underline}"
+    },
+    {
+      "name": "Question fréquente",
+      "kind": "custom",
+      "description": "Ligne réglée qui s'ouvre, avec un chevron fonctionnel.",
+      "html": "<details class=\"ds-faq\"><summary><span>Quelle est la durée d'une séance ?</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 9l-7 7-7-7\"/></svg></summary><p>Les consultations individuelles durent 45 minutes, au cabinet comme en visio.</p></details>",
+      "css": ".ds-faq{border-block:1px solid var(--color-border-strong, #bda98a)}.ds-faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;list-style:none;cursor:pointer;font-family:Castoro,ui-serif,Georgia,serif;font-weight:400;font-size:1.375rem;line-height:1.375;color:var(--color-ink-primary, #3d3022);text-underline-offset:4px}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary:hover,.ds-faq summary:active{text-decoration:underline;text-decoration-thickness:1px}.ds-faq summary:focus-visible{outline:2px solid var(--color-brand, #4a3420);outline-offset:3px}.ds-faq svg{flex-shrink:0;transition:transform 300ms}.ds-faq[open] svg{transform:rotate(180deg)}.ds-faq p{margin:0;padding-bottom:24px;max-width:42rem;font-family:'Gentium Book Plus',ui-serif,Georgia,serif;font-size:1.125rem;line-height:1.6;color:var(--color-ink-secondary, #4d3f2f)}@media (prefers-reduced-motion:reduce){.ds-faq svg{transition:none}}"
+    },
+    {
+      "name": "Champ de saisie",
+      "kind": "input",
+      "description": "Champ des outils, fond transparent et filet.",
+      "html": "<label class=\"ds-field\">Heure du coucher<input type=\"time\" value=\"23:00\"></label>",
+      "css": ".ds-field{display:grid;gap:6px;max-width:16rem;font-family:'Alegreya Sans',ui-sans-serif,system-ui,sans-serif;font-size:1rem;font-weight:500;color:var(--color-ink-primary, #3d3022)}.ds-field input{box-sizing:border-box;width:100%;padding:10px 12px;font:inherit;color:inherit;background:transparent;border:1px solid var(--color-border-strong, #bda98a);border-radius:3px}.ds-field input:hover,.ds-field input:active{border-color:var(--color-border-strong, #bda98a)}.ds-field input:focus-visible{border-color:var(--color-brand, #4a3420);outline:none;box-shadow:0 0 0 2px rgb(74 52 32 / .2)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le livre relié en noyer",
+    "overview": "Deux plats de noyer veiné, l'en-tête et le pied de page, tiennent des pages de papier. Sur le bois, un titre et le menu ; sur le papier, tout ce qui se lit. Le matériau donne le caractère, le texte fait le reste.\n\nLe site est calme et contient peu d'éléments. Chaque section dit une chose, avec un titre, un texte et au plus un bouton de réservation. Les contenus répétés sont des lignes séparées par des filets, comme une table des matières, et le visage de Nicolas Devaux reste une petite vignette à côté de son nom.\n\nLe système refuse le grand portrait et les cartes à icônes habituels chez les psychologues en ligne. Il n'a qu'un thème, clair.",
+    "keyCharacteristics": [
+      "Noyer aux deux extrémités de la page, papier et lin entre les deux.",
+      "Un veinage discret, horizontal, qui se raccorde de l'en-tête au bandeau.",
+      "Trois voix : Castoro pour les titres, Gentium Book Plus pour lire, Alegreya Sans pour agir et pour les repères pratiques.",
+      "Des lignes réglées plutôt que des cartes.",
+      "Des angles presque vifs (2 à 3 px) et des surfaces à plat."
+    ],
+    "rules": [
+      {
+        "name": "La règle du bois et du papier",
+        "body": "Le bouton de chêne se pose uniquement sur le noyer, le bouton noyer foncé uniquement sur le papier ou le lin. Inversés, les deux disparaissent dans leur fond (1,5:1 et 1,6:1).",
+        "section": "colors"
+      },
+      {
+        "name": "La règle des deux plats",
+        "body": "Le noyer habille l'en-tête, le bandeau de titre qui le prolonge et le pied de page. Entre les deux, tout est papier ou lin.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle du titre seul",
+        "body": "Un titre se présente sans rien au-dessus : ni numéro, ni petit libellé, ni petites capitales. Les chiffres servent uniquement à ordonner de vraies étapes, comme les trois temps de la première séance.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle des chiffres alignés",
+        "body": "Prix, horaires et dates utilisent les chiffres alignés (`lnum`), et des chiffres tabulaires (`tabular-nums`) dans les colonnes.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle de l'espace fine",
+        "body": "Une espace fine insécable précède « : ; ? ! » et borde l'intérieur des guillemets français. `src/middleware.ts` la pose dans le texte de toutes les pages ; il suffit d'écrire une espace ordinaire. Les îlots React sont exclus : l'espace insécable s'y écrit à la main.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle du peu",
+        "body": "Chaque section porte une idée et au plus un bouton de réservation. Avant d'ajouter un élément, chercher celui qu'il remplace.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "**Garder le calme.** Peu d'éléments par écran, de grands espaces (7rem par section), une idée à la fois.",
+      "**Poser le bouton de chêne (#d9b987) sur le noyer** et le bouton noyer foncé (#4a3420) sur le papier ou le lin.",
+      "**Présenter toute liste en lignes réglées**, séparées par un filet d'un pixel (#bda98a).",
+      "**Garder le portrait en petite vignette** : 144 px sur l'accueil, 160 px au plus ailleurs, photo entière.",
+      "**Garder le veinage discret**, horizontal et raccordé entre l'en-tête et le bandeau.",
+      "**Passer par les jetons** de `src/styles/global.css` pour toute couleur, hors des trois exceptions listées dans Colors.",
+      "**Respecter la réduction des animations** : ni déplacement, ni défilement animé quand elle est demandée."
+    ],
+    "donts": [
+      "**Ne pas représenter de couture en chaîne**, ni fil, ni points, ni ligne qui l'évoque. Refus du propriétaire, sans exception.",
+      "**Ne pas charger les pages** pour les rendre plus riches.",
+      "**Ne pas agrandir le portrait**, ni en faire l'image principale d'une page.",
+      "**Ne pas placer de numéro, de petit libellé ou de petites capitales au-dessus d'un titre.**",
+      "**Ne pas ajouter d'icône décorative.** Une icône commande quelque chose ou n'existe pas.",
+      "**Ne pas enfermer une liste dans des cartes.**",
+      "**Ne pas poser le chêne sur le papier, ni le noyer foncé sur le noyer.**",
+      "**Ne pas mettre Castoro en gras** : la graisse n'existe pas dans le site."
+    ]
+  },
+  "seededFrom": {
+    "world": "craft-making-coptic-exposed-binding",
+    "name": "Book Bound"
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "a683ad6e4b1b5fbfac723cbc299170589a8f8ce5005c256737f86f1a12ad470e"
+  }
+}

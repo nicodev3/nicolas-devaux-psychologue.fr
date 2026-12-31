@@ -10,22 +10,24 @@ interface Props {
   suppressMobileBookingCta?: boolean;
   /** Masque le bandeau « Cabinet complet » quand la page l'affiche elle-même (ex. accueil, dans le hero). */
   hideAvailabilityBanner?: boolean;
+  /** Accueil : le nom et le bouton n'apparaissent qu'une fois #hero dépassé, car le haut de page les montre déjà. */
+  quiet?: boolean;
 }
 
-const { suppressMobileBookingCta = false, hideAvailabilityBanner = false } = Astro.props;
+const { suppressMobileBookingCta = false, hideAvailabilityBanner = false, quiet = false } = Astro.props;
 
 const burgerBtn = buttonClasses({
   variant: "ghost",
   size: "md",
   className:
-    "shrink-0 xl:hidden !h-11 !min-h-[44px] !w-11 !min-w-[44px] !rounded-lg !p-0 hover:bg-surface-muted",
+    "shrink-0 xl:hidden !h-11 !min-h-[44px] !w-11 !min-w-[44px] !p-0 !text-on-board hover:!bg-on-board/10",
 });
 
 const desktopNavLink =
-  "font-ui shrink-0 whitespace-nowrap rounded-md px-1.5 py-2 text-sm font-medium tracking-wide text-ink-secondary transition-colors duration-300 hover:text-ink-primary 2xl:px-2";
+  "font-ui inline-flex min-h-11 shrink-0 items-center whitespace-nowrap px-2 text-lg font-medium text-on-board decoration-1 underline-offset-8 hover:underline 2xl:px-3";
 
 const sheetLink =
-  "font-ui block rounded-lg px-4 py-3 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-muted hover:text-ink-primary";
+  "font-ui block rounded-lg px-4 py-2.5 text-lg font-medium text-ink-secondary transition-colors hover:bg-surface-muted hover:text-ink-primary";
 ---
 
 <script is:inline>
@@ -69,18 +71,19 @@ const sheetLink =
 </script>
 
 <header
-  class="sticky top-0 z-60 border-none bg-surface-page/95 transition-shadow duration-300"
+  class="walnut sticky top-0 z-60 transition-shadow duration-300"
   data-site-header
+  data-quiet={quiet ? "" : undefined}
   x-data="siteMenu()"
   @keydown.escape.window="open = false"
 >
   <nav
-    class="mx-auto flex h-20 max-w-[1140px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+    class="mx-auto flex h-20 max-w-shell items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
     aria-label="Navigation principale"
   >
     <a
       href="/"
-      class="tap-target font-display shrink-0 text-xl leading-none tracking-tight text-ink-primary 2xl:text-[1.75rem]"
+      class="header-quiet tap-target font-display shrink-0 text-[1.625rem] leading-none text-on-board"
     >
       Nicolas Devaux
     </a>
@@ -95,7 +98,8 @@ const sheetLink =
       <BookingLink
         location="Header Desktop"
         size="sm"
-        class="ms-1 shrink-0 whitespace-nowrap 2xl:ms-2"
+        onBoard
+        class="header-quiet header-booking ms-3 shrink-0 whitespace-nowrap"
       >
         Prendre rendez-vous
       </BookingLink>
@@ -129,7 +133,7 @@ const sheetLink =
       x-transition:leave="transition-opacity duration-300 nav-sheet-ease"
       x-transition:leave-start="opacity-100"
       x-transition:leave-end="opacity-0"
-      class="fixed inset-0 z-80 bg-ink-primary/40"
+      class="fixed inset-0 z-80 bg-ink-primary/50"
       aria-hidden="true"
       x-on:click="open = false"
     >
@@ -151,11 +155,11 @@ const sheetLink =
       x-transition:leave="transition-transform duration-300 nav-sheet-ease"
       x-transition:leave-start="translate-x-0"
       x-transition:leave-end="translate-x-full rtl:-translate-x-full"
-      class="nav-mobile-sheet fixed inset-y-0 end-0 z-90 flex h-dvh w-[min(20rem,calc(100%-1rem))] max-w-full flex-col border-s border-border-subtle bg-surface-raised shadow-2xl outline-none"
+      class="on-paper nav-mobile-sheet fixed inset-y-0 end-0 z-90 flex h-dvh w-[min(20rem,calc(100%-1rem))] max-w-full flex-col bg-surface-raised shadow-2xl outline-none"
       x-on:click.stop
     >
       <div class="flex shrink-0 items-center justify-between border-b border-border-subtle px-4 py-3">
-        <span class="font-ui text-sm font-semibold text-ink-primary">Menu</span>
+        <span class="font-ui text-lg font-bold text-ink-primary">Menu</span>
         <button
           type="button"
           class={buttonClasses({
@@ -208,15 +212,15 @@ const sheetLink =
 </header>
 {
   !hideAvailabilityBanner && (
-    <div class="mx-auto w-full max-w-[1140px] px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto w-full max-w-shell px-4 sm:px-6 lg:px-8">
       <ConsultationAvailability class="my-3 w-full" />
     </div>
   )
 }
 {
   !suppressMobileBookingCta && (
-    <nav aria-label="Prise de rendez-vous" class="px-4 pb-4 sm:px-6 lg:px-8 xl:hidden">
-      <BookingLink location="Header Mobile" size="md" fullWidth>
+    <nav aria-label="Prise de rendez-vous" class="walnut px-4 pt-1 pb-5 [--walnut-shift:-5rem] sm:px-6 lg:px-8 xl:hidden">
+      <BookingLink location="Header Mobile" size="md" fullWidth onBoard>
         Prendre rendez-vous
       </BookingLink>
     </nav>
@@ -229,12 +233,43 @@ const sheetLink =
     const onScroll = () => {
       header.classList.toggle("shadow-md", window.scrollY > 50);
     };
+    const hero = document.getElementById("hero");
+    if (header.hasAttribute("data-quiet") && hero) {
+      new IntersectionObserver(
+        ([entry]) => header.toggleAttribute("data-quiet", entry.isIntersecting),
+        { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` },
+      ).observe(hero);
+    }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
 </script>
 
 <style>
+  :global(.header-quiet) {
+    transition:
+      opacity 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 240ms;
+  }
+
+  /* visibility : hors écran, ces liens ne prennent pas le focus. */
+  :global([data-quiet] .header-quiet) {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* Bouton masqué : le menu rejoint le bord droit, et reprend sa place quand il revient. */
+  :global(.header-booking) {
+    transition:
+      margin-inline-end 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 240ms;
+  }
+
+  :global([data-quiet] .header-booking) {
+    margin-inline-end: -12.25rem;
+  }
+
   .nav-burger {
     position: relative;
     display: block;
@@ -248,7 +283,7 @@ const sheetLink =
     width: 100%;
     height: 2px;
     border-radius: 1px;
-    background-color: var(--color-ink-secondary);
+    background-color: currentColor;
     transition:
       transform 0.3s ease,
       opacity 0.2s ease,

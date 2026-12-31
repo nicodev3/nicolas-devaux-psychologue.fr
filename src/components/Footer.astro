@@ -45,22 +45,22 @@ const siteMap = [
 ];
 ---
 
-<footer class="border-none bg-surface-footer text-ink-secondary">
-  <div class="mx-auto max-w-[1140px] px-4 py-16 sm:px-6 lg:px-8">
+<footer class="walnut">
+  <div class="mx-auto max-w-shell px-4 pt-16 pb-6 sm:px-6 lg:px-8">
     <div class="flex flex-col items-start justify-between gap-12 lg:flex-row">
       <div class="w-full min-w-0 max-w-sm lg:flex-1">
-        <p class="font-display mb-4! text-[1.75rem] leading-snug text-ink-primary">Nicolas Devaux</p>
-        <p class="typo-body mb-6 text-ink-secondary">
+        <p class="font-display mb-4! text-[2rem] leading-snug">Nicolas Devaux</p>
+        <p class="typo-body mb-6">
           Psychologue clinicien diplômé de l'Université Paris Cité. Psychothérapie
           intégrative, au cabinet à Sceaux ou en visio.
         </p>
-        <p class="text-sm italic text-ink-secondary">
+        <p class="text-base italic">
           Les informations échangées dans le cadre des consultations sont protégées par le secret
           professionnel.
         </p>
-        <p class="mt-4 text-sm text-ink-secondary">
-          En cas de détresse, appelez le{" "}<a href="tel:3114" class="tap-target font-semibold text-ink-primary underline underline-offset-2">3114</a>{" "}(numéro
-          national de prévention du suicide, 24h/24) ou le{" "}<a href="tel:15" class="tap-target font-semibold text-ink-primary underline underline-offset-2">15</a>{" "}(SAMU).
+        <p class="mt-4 text-base">
+          En cas de détresse, appelez le{" "}<a href="tel:3114" class="tap-target font-bold underline underline-offset-2">3114</a>{" "}(numéro
+          national de prévention du suicide, 24h/24) ou le{" "}<a href="tel:15" class="tap-target font-bold underline underline-offset-2">15</a>{" "}(SAMU).
         </p>
       </div>
 
@@ -69,12 +69,12 @@ const siteMap = [
           siteMap.map((group) => (
             <div class="min-w-0">
               <h2 class="footer-section-label mb-2">{group.title}</h2>
-              <ul class="font-ui text-sm">
+              <ul class="font-ui text-lg leading-snug">
                 {group.links.map((link) => (
                   <li>
                     <a
                       href={link.href}
-                      class="inline-block py-1.5 text-ink-secondary transition-colors hover:text-ink-primary"
+                      class="inline-block py-2 decoration-1 underline-offset-4 hover:underline"
                     >
                       {link.label}
                     </a>
@@ -87,31 +87,30 @@ const siteMap = [
       </div>
     </div>
 
-    <div class="mt-12 flex justify-center border-t border-ink-primary/10 pt-10">
+    <div class="mt-14 border-b border-on-board/25 pb-10">
       <BookingLink
         location="Footer"
         size="lg"
-        class="inline-flex w-full max-w-sm items-center justify-center normal-case md:w-auto md:min-w-[240px]"
+        onBoard
+        class="w-full sm:w-auto"
       >
         Prendre rendez-vous
       </BookingLink>
     </div>
   </div>
 
-  <div
-    class="mx-auto max-w-[1140px] border-t border-ink-primary/10 px-4 py-8 text-center sm:px-6 md:text-left lg:px-8"
-  >
-    <p class="font-ui text-xs tracking-wide text-ink-secondary">
+  <div class="mx-auto max-w-shell px-4 pb-10 sm:px-6 lg:px-8">
+    <p class="font-ui text-sm">
       © {new Date().getFullYear()} {LEGAL_ENTITY_NAME} · Psychologue à Sceaux. Tous droits réservés.
       SIRET : {SIRET_NUMBER} · RPPS : {RPPS_NUMBER}
       {ADELI_NUMBER ? ` · ADELI : ${ADELI_NUMBER}` : ""}
     </p>
-    <p class="mt-2 font-ui text-xs tracking-wide text-ink-secondary">
+    <p class="mt-2 font-ui text-sm">
       Site réalisé par{" "}
       <a
         href="https://nicodev.fr/"
-        class="underline underline-offset-2 transition-colors hover:text-ink-primary"
-        >Nicolas Devaux, développeur web</a
+        class="underline underline-offset-2 hover:decoration-2"
+        >Nicolas Devaux</a
       >.
     </p>
   </div>

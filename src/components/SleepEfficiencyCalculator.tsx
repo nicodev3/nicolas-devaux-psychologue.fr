@@ -136,7 +136,7 @@ function NumberInput({ id, label, hint, value, onChange }: NumberInputProps) {
           aria-describedby={tooLong ? `${id}-hint ${id}-error` : `${id}-hint`}
           aria-invalid={tooLong || undefined}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full rounded-lg border border-border-strong bg-transparent py-2.5 pl-3 pr-12 text-sm text-ink-primary placeholder:text-ink-tertiary focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+          className="w-full rounded-lg border border-border-control bg-transparent py-2.5 pl-3 pr-12 text-sm text-ink-primary placeholder:text-ink-tertiary focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
         />
         <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-ink-tertiary">
           min
@@ -271,7 +271,7 @@ export default function SleepEfficiencyCalculator() {
                 type="time"
                 value={inputs.bedtime}
                 onChange={(e) => handleChange("bedtime", e.target.value)}
-                className="w-full rounded-lg border border-border-strong bg-transparent px-3 py-2.5 text-sm text-ink-primary focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                className="w-full rounded-lg border border-border-control bg-transparent px-3 py-2.5 text-sm text-ink-primary focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
               />
             </div>
             <div>
@@ -283,7 +283,7 @@ export default function SleepEfficiencyCalculator() {
                 type="time"
                 value={inputs.waketime}
                 onChange={(e) => handleChange("waketime", e.target.value)}
-                className="w-full rounded-lg border border-border-strong bg-transparent px-3 py-2.5 text-sm text-ink-primary focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                className="w-full rounded-lg border border-border-control bg-transparent px-3 py-2.5 text-sm text-ink-primary focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
               />
             </div>
           </div>
@@ -404,13 +404,13 @@ export default function SleepEfficiencyCalculator() {
           {/* Summary stats */}
           <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="rounded-lg border border-border-subtle bg-secondary/30 px-5 py-4">
-              <p className="mb-1 text-xs font-medium uppercase tracking-wide text-ink-tertiary">
+              <p className="mb-1 text-xs font-medium text-ink-tertiary">
                 Temps au lit
               </p>
               <p className="font-display text-2xl text-ink-primary">{formatDuration(results.timeInBed)}</p>
             </div>
             <div className="rounded-lg border border-border-subtle bg-secondary/30 px-5 py-4">
-              <p className="mb-1 text-xs font-medium uppercase tracking-wide text-ink-tertiary">
+              <p className="mb-1 text-xs font-medium text-ink-tertiary">
                 Temps de sommeil estimé
               </p>
               <p className="font-display text-2xl text-ink-primary">

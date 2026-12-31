@@ -31,3 +31,12 @@ pnpm-debug.log*
 
 # Stitch design export (local reference)
 stitch-export/
+
+# Impeccable : fichiers de travail (captures, maquettes, audits) ; les fiches de design sont suivies
+.impeccable/*
+!.impeccable/design.json
+!.impeccable/surfaces/
+!.impeccable/build/
+.impeccable/build/*
+!.impeccable/build/noyer.mjs
+!.impeccable/build/noyer.txt

@@ -32,7 +32,7 @@ export const SERVED_CITIES_LABEL =
 
 /** Meta homepage — marque + approches (le local SEO est sur /psychologue-sceaux/). */
 export const SITE_DESCRIPTION =
-  "Nicolas Devaux, psychologue clinicien : psychothérapie intégrative (TCC et ACT), au cabinet à Sceaux ou en visioconférence.";
+  "Nicolas Devaux, psychologue clinicien : psychothérapie intégrative (dont TCC et ACT), au cabinet à Sceaux ou en visioconférence.";
 
 /** URL unique « Prendre rendez-vous » (réservation en ligne Perfactive). */
 export const BOOKING_URL = "https://perfactive.fr/nicolas-devaux/book";

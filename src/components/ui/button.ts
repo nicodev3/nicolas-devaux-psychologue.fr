@@ -2,7 +2,7 @@ function cn(...parts: Array<string | undefined | false>): string {
   return parts.filter(Boolean).join(' ');
 }
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'link';
+export type ButtonVariant = 'primary' | 'board' | 'secondary' | 'ghost' | 'link';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const transition =
@@ -13,11 +13,11 @@ const motionPrimaryInteractive = 'motion-safe:active:scale-[0.99]';
 /** Ombre discrète — jeton `--shadow-button-primary` (@theme). */
 const primaryShadow = 'shadow-[var(--shadow-button-primary)]';
 
-/** Primaire : 44px min height, rayon 8px (Stitch), libellé ~14px medium. */
+/** Hauteur tactile d'au moins 44px ; libellé 16 à 20px en Alegreya Sans gras. */
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'min-h-[44px] px-4 py-3 text-sm leading-snug tracking-wide',
-  md: 'min-h-[44px] px-5 py-3 text-sm leading-snug tracking-wide',
-  lg: 'min-h-[48px] px-8 py-3.5 text-sm leading-snug tracking-wide',
+  sm: 'min-h-[44px] px-4 py-2.5 text-sm leading-snug',
+  md: 'min-h-[48px] px-5 py-3 text-base leading-snug',
+  lg: 'min-h-[60px] px-8 py-4 text-xl leading-snug',
 };
 
 export interface ButtonClassesOptions {
@@ -31,7 +31,7 @@ export function buttonClasses(options: ButtonClassesOptions = {}): string {
   const { variant = 'primary', size = 'md', fullWidth, className } = options;
 
   const base = cn(
-    'inline-flex max-w-full items-center justify-center gap-2 font-ui font-medium select-none whitespace-normal text-center [overflow-wrap:anywhere]',
+    'inline-flex max-w-full items-center justify-center gap-2 font-ui font-bold select-none whitespace-normal text-center [overflow-wrap:anywhere]',
     variant === 'link' ? 'rounded-[inherit]' : 'rounded-lg',
     variant === 'link' ? 'no-underline [text-decoration-skip-ink:none]' : 'no-underline',
   );
@@ -45,8 +45,15 @@ export function buttonClasses(options: ButtonClassesOptions = {}): string {
       'disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none disabled:motion-safe:hover:scale-100',
       transition,
     ),
+    /** Sur un plat de noyer (.walnut) : chêne clair, encre foncée. */
+    board: cn(
+      'bg-oak text-ink-primary',
+      'hover:bg-oak-hover',
+      motionPrimaryInteractive,
+      transition,
+    ),
     secondary: cn(
-      'border border-border-strong bg-transparent text-ink-primary',
+      'border border-border-control bg-transparent text-ink-primary',
       'hover:border-brand hover:bg-surface-muted',
       'motion-safe:active:scale-[0.99]',
       transition,

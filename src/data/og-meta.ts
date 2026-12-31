@@ -43,7 +43,7 @@ export const OG_TITLES: Record<(typeof STATIC_OG_SLUGS)[number], string> = {
   "psychologue-plessis-robinson": "Près du Plessis-Robinson\nPsychologue, cabinet à Sceaux",
   "psychologue-bourg-la-reine": "Près de Bourg-la-Reine\nPsychologue, cabinet à Sceaux",
   "psychologue-chatenay-malabry": "Près de Châtenay-Malabry\nPsychologue, cabinet à Sceaux",
-  psychotherapie: "Psychothérapie intégrative\nTCC et ACT",
+  psychotherapie: "Psychothérapie intégrative\nà Sceaux",
   "therapie-mosaic": "Thérapie MOSAIC\nSceaux et visio",
   "tcc-troisieme-vague": "TCC de 3e vague à Sceaux",
   "therapie-acceptation-et-engagement": "Thérapie ACT à Sceaux",

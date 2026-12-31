@@ -4,7 +4,7 @@
   width: 100%;
 }
 
-/* Stitch article : H2 Playfair sans barre terracotta, espacement généreux */
+/* Stitch article : H2 en Castoro, espacement généreux */
 .article-prose--stitch.c-prose h2 {
   border-left: 0;
   color: var(--color-ink-primary);
@@ -23,7 +23,7 @@
 }
 
 .article-prose--stitch.c-prose p {
-  font-size: 1.0625rem;
+  font-size: 1.1875rem;
   line-height: 1.7;
   margin-bottom: 2rem;
 }
@@ -41,7 +41,7 @@
 .article-prose--stitch .stitch-callout {
   background: var(--color-surface-footer);
   border: 0;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-lg);
   margin: 3rem 0;
   padding: 2rem 2.25rem;
 }
@@ -63,13 +63,11 @@
   color: var(--color-ink-tertiary);
   display: inline-flex;
   font-family: var(--font-family-ui);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 700;
   gap: 0.4rem;
-  letter-spacing: 0.08em;
   line-height: 1.2;
   margin: 0;
-  text-transform: uppercase;
 }
 
 .article-share__list {
@@ -92,8 +90,8 @@
   cursor: pointer;
   display: inline-flex;
   font-family: var(--font-family-ui);
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 500;
   gap: 0.35rem;
   line-height: 1.2;
   min-height: 2rem;
@@ -111,7 +109,7 @@
 
 .c-wysiwig h2 {
   font-size: clamp(1.5rem, 1vw + 1.2rem, 2.25rem);
-  font-weight: 600;
+  font-weight: 400;
   margin-top: 2rem;
   margin-bottom: 1rem;
 }
@@ -145,38 +143,10 @@
   margin-top: 0;
 }
 
-.c-prose h2#faq {
-  align-items: center;
-  border-left: 0;
-  color: var(--color-brand);
-  display: flex;
-  font-family: var(--font-family-ui);
-  font-size: 0.82rem;
-  font-weight: 700;
-  gap: 0.9rem;
-  justify-content: center;
-  letter-spacing: 0.08em;
-  line-height: 1.35;
-  margin-top: 4rem;
-  margin-bottom: 1.5rem;
-  padding-left: 0;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.c-prose h2#faq::before,
-.c-prose h2#faq::after {
-  background: var(--color-border-strong);
-  content: "";
-  flex: 1 1 4rem;
-  height: 1px;
-  max-width: 8rem;
-}
-
 .c-wysiwig h3 {
   /* Reste sous la taille du h2, dont le plancher est 1.5rem sur mobile. */
   font-size: clamp(1.25rem, 1vw + 1rem, 1.5rem);
-  font-weight: 600;
+  font-weight: 400;
   margin-top: 1.75rem;
   margin-bottom: 0.75rem;
 }
@@ -196,7 +166,7 @@
   background: var(--color-surface-raised);
   border: 1px solid var(--color-border-subtle);
   border-bottom: 0;
-  border-radius: 0.5rem 0.5rem 0 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   font-family: var(--font-family-ui);
   font-size: 1.15rem;
   line-height: 1.35;
@@ -209,7 +179,7 @@
   background: var(--color-surface-raised);
   border: 1px solid var(--color-border-subtle);
   border-top: 0;
-  border-radius: 0 0 0.5rem 0.5rem;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   color: var(--color-ink-secondary);
   line-height: 1.72;
   margin-top: 0;
@@ -220,6 +190,17 @@
 .c-prose h2#faq ~ h3:nth-of-type(even),
 .c-prose h2#faq ~ h3:nth-of-type(even) + p {
   background: var(--color-surface-muted);
+}
+
+/* Questions sous un h3 : même voix que l'interface, un cran sous le titre du groupe. */
+.c-prose h4 {
+  color: var(--color-ink-primary);
+  font-family: var(--font-family-ui);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .c-wysiwig h2,
@@ -264,7 +245,7 @@
 
 .c-prose strong {
   color: var(--color-tertiary);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .c-prose ul,
@@ -272,6 +253,13 @@
 .c-mentions-legales ul {
   list-style: disc;
   padding-left: 1.25rem;
+}
+
+/* Listes présentées en lignes (tarifs, horaires) : ni puce ni retrait. */
+.c-wysiwig ul[role="list"] {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
 }
 
 .c-prose ol,
@@ -301,7 +289,7 @@
   background: var(--color-surface-muted);
   background: color-mix(in srgb, var(--color-surface-muted) 72%, white);
   border: 1px solid var(--color-border-subtle);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-lg);
   margin: 1.75rem 0 1.5rem;
   padding: 1.4rem clamp(1rem, 4vw, 1.5rem) 1.15rem;
 }
@@ -314,7 +302,7 @@
       rgb(255 255 255 / 0.72),
       rgb(255 255 255 / 0.18)
     ),
-    linear-gradient(to bottom, rgb(139 58 42 / 0.08), rgb(80 112 102 / 0.12));
+    linear-gradient(to bottom, rgb(217 185 135 / 0.18), rgb(74 52 32 / 0.1));
   border: 1px solid var(--color-border-subtle);
   border-radius: 999px;
   display: flex;
@@ -349,7 +337,7 @@
     radial-gradient(
       circle at 50% 52%,
       rgb(118 162 148 / 0.95),
-      rgb(139 58 42 / 0.9)
+      rgb(74 52 32 / 0.9)
     );
   border-radius: 999px;
   box-shadow:
@@ -407,7 +395,7 @@
   align-items: flex-start;
   background: var(--color-surface-raised);
   border: 1px solid var(--color-border-subtle);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm, 0 1px 2px rgb(0 0 0 / 0.06));
   display: flex;
   gap: 1rem;
@@ -450,7 +438,7 @@
   color: var(--color-ink-primary);
   font-family: var(--font-family-display);
   font-size: 1.15rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
@@ -464,15 +452,13 @@
 
 .practitioner-credit__role {
   font-family: var(--font-family-ui);
-  font-size: 0.72rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
   line-height: 1.3;
-  text-transform: uppercase;
 }
 
 .article-prose--stitch.c-prose .practitioner-credit .practitioner-credit__role {
-  font-size: 0.72rem;
+  font-size: 1rem;
   line-height: 1.3;
 }
 
@@ -498,7 +484,7 @@
 
 .c-prose blockquote,
 blockquote {
-  border-left: 4px solid var(--color-brand);
+  border-left: 1px solid var(--color-border-strong);
   color: var(--color-body);
   font-style: italic;
   margin: 1.5rem 0;
@@ -506,7 +492,7 @@ blockquote {
 }
 
 .c-prose img {
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
   box-shadow:
     0 1px 3px 0 rgb(0 0 0 / 0.1),
     0 1px 2px -1px rgb(0 0 0 / 0.1);
@@ -555,7 +541,7 @@ blockquote {
 .references cite {
   background: var(--color-surface-muted);
   border: 1px solid var(--color-border-subtle);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-lg);
   color: var(--color-ink-secondary);
   display: block;
   font-family: var(--font-family-ui);

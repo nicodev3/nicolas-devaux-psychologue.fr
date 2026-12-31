@@ -57,7 +57,7 @@ const SCALE_OPTIONS = SCALE.map(([value, label]) => ({ value, label }));
     >
       <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
-          <SectionHeading class="mb-1" eyebrow="02 — Synthèse" title="Résultats" />
+          <SectionHeading class="mb-1" title="Résultats" />
           <p class="text-sm text-ink-tertiary">
             CompACT-FR — Flexibilité psychologique<span x-show="completedOn" x-cloak><span x-text="` · ${completedOn}`"></span></span>
           </p>
@@ -101,21 +101,21 @@ const SCALE_OPTIONS = SCALE.map(([value, label]) => ({ value, label }));
 
       <div class="mb-8 grid gap-4 sm:grid-cols-3">
         <div class="rounded-xl border border-border-subtle p-4">
-          <p class="mb-1 text-xs font-medium uppercase tracking-wider text-ink-tertiary">Ouverture à l'expérience</p>
+          <p class="mb-1 text-sm font-medium text-ink-tertiary">Ouverture à l'expérience</p>
           <p class="mb-2 text-sm text-ink-secondary">Acceptation et défusion</p>
           <p class="font-display text-2xl text-ink-primary">
             <span x-text="oeScore"></span><span class="text-base text-ink-tertiary">/60</span>
           </p>
         </div>
         <div class="rounded-xl border border-border-subtle p-4">
-          <p class="mb-1 text-xs font-medium uppercase tracking-wider text-ink-tertiary">Conscience comportementale</p>
+          <p class="mb-1 text-sm font-medium text-ink-tertiary">Conscience comportementale</p>
           <p class="mb-2 text-sm text-ink-secondary">Présence et perspective</p>
           <p class="font-display text-2xl text-ink-primary">
             <span x-text="baScore"></span><span class="text-base text-ink-tertiary">/30</span>
           </p>
         </div>
         <div class="rounded-xl border border-border-subtle p-4">
-          <p class="mb-1 text-xs font-medium uppercase tracking-wider text-ink-tertiary">Action guidée par les valeurs</p>
+          <p class="mb-1 text-sm font-medium text-ink-tertiary">Action guidée par les valeurs</p>
           <p class="mb-2 text-sm text-ink-secondary">Valeurs et engagement</p>
           <p class="font-display text-2xl text-ink-primary">
             <span x-text="vaScore"></span><span class="text-base text-ink-tertiary">/48</span>
